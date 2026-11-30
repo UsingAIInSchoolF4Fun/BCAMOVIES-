@@ -234,9 +234,9 @@ function createEntity(e,kind){
   if(p.beard){let thick=e.name==='CaseOh';ball(head,beard,0,-.15,.102,.145*f,thick?.104:.055,.105);for(let side of [-1,1]){let q=ball(head,beard,side*.116*f,-.092,.09,.045,thick?.09:.045,.056);q.rotation.z=side*.35;let z=ball(head,beard,side*.035,-.075,.192,.042,.018,.019);z.rotation.z=side*.12}if(thick)for(let j=0;j<9;j++)ball(head,beard,(j-4)*.025,-.19+Math.sin(j*1.9)*.012,.136,.028,.047,.034)}
   if(p.style==='beanie'){let cap=new T.MeshStandardMaterial({color:0x292c30,roughness:.99});ball(head,cap,0,.13,-.01,.191,.127,.18);cyl(head,cap,0,.088,0,.189,.19,.045);box(head,mats.amber,0,.092,.19,.055,.035,.012);for(let j=0;j<10;j++){let h=ball(head,hair,-.11+j*.023,.10-j*.008,.148,.042,.10,.05);h.rotation.z=.7}}
   if(p.style==='mateo'){// rounded human head based on supplied fictional character thumbnails
-    ball(head,hair,0,.164,-.038,.196,.081,.164);
+    ball(head,hair,0,.164,-.038,.196,.081,.164);const extraStart=head.children.length;
     for(let side of [-1,1]){ball(head,skin,side*.17,-.085,.115,.105,.113,.092);ball(head,skin,side*.046,-.035,.198,.043,.035,.041);ball(head,hair,side*.09,.088,.172,.066,.013,.019)}
-    ball(head,skin,0,-.169,.10,.19,.072,.13);ball(head,lips,0,-.103,.204,.103,.029,.03);ball(head,skin,0,-.137,.208,.095,.027,.035);
+    ball(head,skin,0,-.169,.10,.19,.072,.13);ball(head,lips,0,-.103,.204,.103,.029,.03);ball(head,skin,0,-.137,.208,.095,.027,.035);faceParts.push(...head.children.slice(extraStart));
   }
   applyPhotoHead(skull,head,e.name,skin,.39*f,faceParts);
   // Open-front EVA helmet with a transparent outer shell and side hinges.
