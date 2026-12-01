@@ -760,8 +760,7 @@ function roll() {
         refreshJourney();
         if (baseOdds > 2500) reveal(win,wonOdds,newAura,personalBest);
         else if(newAura){showReward(personalBest?"NEW PERSONAL BEST":"AURA DISCOVERED",auraDisplayName(win)+" · 1 in "+wonOdds.toLocaleString(),hex(auraColor(win)));gameSound("discovery");}
-        checkMilestones();updateTutorial("roll");if(!$("merchantPanel").hidden)renderMerchant();
-        busy = false;
+        checkMilestones();updateTutorial("roll");busy = false;if(!$("merchantPanel").hidden)renderMerchant();
         $("rollButton").disabled = false;
         if (auto&&!menuOpen) autoTimer=setTimeout(()=>{if(auto)roll();}, baseOdds > 2500 ? 4900 : Math.max(220,800/speedUsed))
     }
@@ -6395,11 +6394,11 @@ function animate() {
 
     if(mapPanel.style.display!=="none"&&frameN%8===0)drawWorldMap();
     // Keep dynamic shadows near the active character, not fixed at spawn.
-    if(renderer.shadowMap.enabled&&frameN%(hudPrefs.performance?3:1)===0){
+    if(frameN%(hudPrefs.performance?3:1)===0){
       const step=250/sun.shadow.mapSize.x;
       shadowCenter.set(Math.round(player.position.x/step)*step,Math.round(player.position.y/step)*step,Math.round(player.position.z/step)*step);
       sun.target.position.copy(shadowCenter);sun.position.copy(shadowCenter).addScaledVector(lightDirection,185);
-      sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;
+      sun.target.updateMatrixWorld();if(renderer.shadowMap.enabled)renderer.shadowMap.needsUpdate=true;
     }
     // V14 smooth walking orbit and cinematic flight chase camera.
     const eye=new T.Vector3(player.position.x,player.position.y+(gliding?2.55:2.05),player.position.z);
