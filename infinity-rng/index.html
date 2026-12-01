@@ -1146,7 +1146,7 @@ const approachPlans={
  forest:{flight:[[-100,289],[-83,267],[-65,263]],parkour:[[50,272],[43,308],[65,340]]},
  crystal:{flight:[[202,81],[198,82]],parkour:[[285,120],[316,85],[340,65]]},
  ember:{flight:[[216,-183],[225,-169]],parkour:[[285,-211],[320,-183],[347,-177]]},
- astral:{flight:[[-155,-153],[-113,-198],[-85,-221]],parkour:[[-85,-269],[-85,-305],[-85,-340]]},
+ astral:{flight:[[-155,-153],[-113,-198],[-85,-221]],parkour:[[-85,-221],[-114,-237],[-114,-266],[-85,-305],[-85,-340]]},
  desert:{flight:[[207,216],[241,225]],parkour:[[306,298],[329,330],[350,350]]}
 };
 for(const [theme,plan] of Object.entries(approachPlans))for(const [type,points] of Object.entries(plan)){
@@ -4053,12 +4053,12 @@ function animateCliffBeacons(t){
 }
 
 const launchTowers=[{x:-137,z:-81,h:65,c:0xffd589,a:.9,name:"Origin"},...ASCENSION_REGIONS.map((region,i)=>({x:WORLD_LAYOUT[region.id].fx,z:WORLD_LAYOUT[region.id].fz,h:72+i%3*4,c:region.color,a:Math.atan2(-WORLD_LAYOUT[region.id].fx,-WORLD_LAYOUT[region.id].fz),name:region.name,id:region.id}))];
-const launchFloors=[];
+const launchFloors=[],launchEntrances=[];
 function buildSpiralRamp(group,tower,turns,radius,railMat){
  // Tangential, overlapping deck segments: the ramp is a continuous walkable helix.
  const steps=Math.ceil(turns*40);tower.rampTurns=turns;tower.rampRadius=radius;
  for(let i=0;i<steps;i++){
-  const u=i/(steps-1),a=u*Math.PI*2*turns,h=1.2+u*(tower.h-1.8);
+  const u=i/(steps-1),a=(tower.startAngle||0)+u*Math.PI*2*turns,h=1.2+u*(tower.h-1.8);
   const px=Math.cos(a)*radius,pz=Math.sin(a)*radius;
   const deck=box(6,.55,5,mats.wood,group,px,h-.275,pz);
   deck.rotation.y=-a;
@@ -4103,7 +4103,8 @@ for(const tower of launchTowers){
  tower.base=pad.top;const depth=tower.base-pad.bottom;
  cyl(tower.name==="Origin"?21:16.4,tower.name==="Origin"?22:17,depth,mats.stoneDark,scene,tower.x,pad.bottom+depth/2,tower.z,24).castShadow=false;
  const startRadius=tower.name==="Origin"?13.8:13.2;
- for(let j=0;j<8;j++){const u=j/7,xx=tower.x+startRadius+(1-u)*11,zz=tower.z;const surface=ground(xx,zz),top=surface*(1-u)+(tower.base+1.2)*u;const h=Math.max(.3,top-surface+.4);box(1.9,h,5,mats.stone,scene,xx,top-h/2,zz).castShadow=false;launchFloors.push({x:xx,z:zz,y:top,tower:tower.name,entry:true});}
+ const approach=tower.id?approachPlans[tower.id].flight.at(-1):[-106,-64];tower.startAngle=Math.atan2(approach[1]-tower.z,approach[0]-tower.x);
+ for(let j=0;j<8;j++){const u=j/7,rr=startRadius+(1-u)*11,xx=tower.x+Math.cos(tower.startAngle)*rr,zz=tower.z+Math.sin(tower.startAngle)*rr;const surface=ground(xx,zz),top=surface*(1-u)+(tower.base+1.2)*u;const h=Math.max(.3,top-surface+.4);const step=box(1.9,h,5,mats.stone,scene,xx,top-h/2,zz);step.rotation.y=-tower.startAngle;step.castShadow=false;launchEntrances.push({x:xx,z:zz,y:top,angle:tower.startAngle});}
  if(tower.name==="Origin")buildOriginTower(tower);else buildStandardTower(tower);
  // Core is solid while ramp radius remains clear. Previously players
  // could walk straight through the entire 65–82-unit tower.
@@ -5901,11 +5902,11 @@ function animate() {
     // The plaza and the broad staircase are real walkable collision surfaces.
     floor=Math.max(floor,hubWalkHeight(player.position.x,player.position.z));
     floor=Math.max(floor,gameArenaWalkHeight(player.position.x,player.position.z));
-    for(const entry of launchFloors){if(entry.entry&&Math.abs(player.position.x-entry.x)<1.2&&Math.abs(player.position.z-entry.z)<2.6&&player.position.y>=entry.y-2.4)floor=Math.max(floor,entry.y);}
+    for(const entry of launchEntrances){const dx=player.position.x-entry.x,dz=player.position.z-entry.z,c=Math.cos(entry.angle),s=Math.sin(entry.angle);if(Math.abs(dx*c+dz*s)<1.25&&Math.abs(-dx*s+dz*c)<2.6&&player.position.y>=entry.y-2.4)floor=Math.max(floor,entry.y);}
     for(const tw of launchTowers){
       const dx=player.position.x-tw.x,dz=player.position.z-tw.z,r=Math.hypot(dx,dz);
       if(Math.abs(r-tw.rampRadius)>3.4)continue;
-      let angle=Math.atan2(dz,dx);if(angle<0)angle+=Math.PI*2;
+      let angle=(Math.atan2(dz,dx)-(tw.startAngle||0)+Math.PI*4)%(Math.PI*2);
       const rise=(tw.h-1.8)/tw.rampTurns;
       const current=(player.position.y-tw.base-1.2)/rise;
       const turn=Math.max(0,Math.min(Math.ceil(tw.rampTurns),Math.round(current-angle/(2*Math.PI))));
@@ -5914,7 +5915,7 @@ function animate() {
       const ramp=tw.base+1.2+progress*(tw.h-1.8);
       if(player.position.y>=ramp-2.7&&player.position.y<=ramp+3.2&&velocityY<=0)floor=Math.max(floor,ramp);
     }
-    for(const tw of launchTowers)if(Math.hypot(player.position.x-tw.x,player.position.z-tw.z)<10.5&&Math.abs(player.position.y-tw.top)<3.5)floor=Math.max(floor,tw.top);
+    for(const tw of launchTowers)if(Math.hypot(player.position.x-tw.x,player.position.z-tw.z)<(tw.name==="Origin"?16.5:14.5)&&Math.abs(player.position.y-tw.top)<3.5)floor=Math.max(floor,tw.top);
     // Actual jumping: a raised stage only supports the player if the feet
     // descend onto its top. No walking into a 1.7-unit rise to auto-step up.
     for(const p of trialPlatforms){
