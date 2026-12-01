@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V20.0 ASCENSION</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V20.1 AURA ARCHIVE</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -87,7 +87,15 @@ body:not(.compact-ui) #challengeStatus{display:block}
 #questClaim{width:100%;margin-top:10px}
 #questButton{border-color:#d0b7ff88}
 @media(max-width:620px){.top .actions{flex-wrap:wrap;justify-content:flex-end}.top .actions button{font-size:10px}}
-</style></head><body><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V20.0 · ASCENSION</span></div><div class="stats" id="stats"></div><div class="actions"><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="settingsButton" title="Settings and redeem codes">⚙ Settings</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
+#archiveFilters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}#archiveFilters select{min-width:0;background:#11162c;color:#f2eafa;border:1px solid #70619b;border-radius:8px;padding:7px;font:11px system-ui}
+.archive-card{position:relative;min-width:0}.archive-card .item{width:100%;padding-right:27px}.archive-card .item:disabled{opacity:.7}.archive-card .favorite{position:absolute;right:5px;top:5px;padding:3px 6px;font-size:15px;background:#211b39;border:0;border-radius:7px}.archive-card .favorite.marked{color:#ffe1a1}.rarity-text{font-size:9px;font-weight:900;color:var(--color);margin-bottom:4px}
+#rollHistory{position:absolute;bottom:15px;left:14px;width:min(235px,27vw);padding:10px 12px;font-size:10px;line-height:1.55}#rollHistory div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#quickRespawn{position:absolute;left:14px;top:180px;font-size:10px;padding:7px 10px;background:#17162ddf}
+#reveal.cinematic{background:radial-gradient(ellipse at 50% 45%,var(--burst),#14152f 34%,#050613f5 73%)}#reveal.cinematic .reveal{animation:archiveReveal .7s ease-out both}
+@keyframes archiveReveal{from{opacity:0;transform:scale(.85);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+body.reduce-motion .burst,body.reduce-motion .reveal,body.reduce-motion .rolling,body.reduce-motion .rolling-value,body.reduce-motion .v17-landed{animation:none!important;transition:none!important}body.reduce-motion .burst{display:none}
+@media(max-width:700px){#rollHistory{display:none}#quickRespawn{top:152px}}
+</style></head><body><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V20.1 · AURA ARCHIVE</span></div><div class="stats" id="stats"></div><div class="actions"><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="settingsButton" title="Settings and redeem codes">⚙ Settings</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="all">All auras</option><option value="missing">Missing</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>⚙ Settings</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
  <h3>DISPLAY</h3>
@@ -97,11 +105,13 @@ body:not(.compact-ui) #challengeStatus{display:block}
  <label class="settings-line"><input type="checkbox" id="settingParkour"> Show parkour tracker</label>
  <label class="settings-line"><input type="checkbox" id="settingAuraFX" checked> Detailed aura effects and poses</label>
  <label class="settings-line"><input type="checkbox" id="settingPerformance"> Performance Mode (less lag)</label>
+ <label class="settings-line"><input type="checkbox" id="settingSound"> Sound effects</label>
+ <label class="settings-line"><input type="checkbox" id="settingReduced"> Reduced motion</label>
  <h3>GAMES & CHALLENGES</h3>
- <p>Find the towering glowing gateways marked ✦ (rune challenges) and P (sky parkour) on the world map.</p>
+ <p>Find the six Only Up towers marked on the map. Gold diamonds mark uncollected fragments.</p>
  <button id="settingsGamesMap" class="ghost" style="width:100%;padding:8px 10px">SHOW ALL GAMES ON THE MAP</button>
  <h3>BIOME EXPEDITIONS</h3>
- <p>Find a glowing shrine in every region. Press <b>F</b> to start. Jump into four numbered runes in 75 seconds and return to press F. The shrine awards a rare regional aura and one ×5 luck roll. Each shrine has a 20-minute cooldown.</p>
+ <p>Approach a regional tower and press <b>F</b> to start. Climb the stages, use checkpoints, and reach the summit for a themed aura and one ×5 luck roll. No time limit.</p>
  <div id="trialWinsSummary" style="font-size:11px;color:#b6dff8"></div>
  <h3>GAME CONTROLS</h3>
  <div class="settings-actions">
@@ -118,7 +128,7 @@ body:not(.compact-ui) #challengeStatus{display:block}
  </form>
  <div id="codeStatus" aria-live="polite"></div>
  <button id="closeSettings" class="ghost" style="width:100%;margin-top:12px">Close Settings</button>
- </div><div class="side panel" id="questPanel" role="dialog" aria-label="Ascension journey"><h2>THE ASCENSION</h2><p>The Origin has lost six fragments of infinity. Explore the realms, recover the fragments, conquer their towers and restore the core.</p><div id="questPercent" class="eyebrow"></div><div class="quest-track"><span id="questBar"></span></div><div id="questTasks"></div><h3>THE SIX LOST FRAGMENTS</h3><div id="questRegions"></div><p id="questNote" style="color:#ffe4a5"></p><button id="questClaim" disabled>Restore the Origin</button><button id="questClose" class="ghost" style="width:100%;margin-top:8px">Close journal</button></div><div class="toast panel" id="toast"></div><div class="overlay" id="reveal"><div class="burst"></div><div class="burst two"></div><div class="reveal" id="revealName"></div><div class="revealodds" id="revealOdds"></div><div class="revealhint">A NEW AURA HAS BEEN DISCOVERED</div></div></div>
+ </div><div class="side panel" id="questPanel" role="dialog" aria-label="Ascension journey"><h2>THE ASCENSION</h2><p>The Origin has lost six fragments of infinity. Explore the realms, recover the fragments, conquer their towers and restore the core.</p><div id="questPercent" class="eyebrow"></div><div class="quest-track"><span id="questBar"></span></div><div id="questTasks"></div><h3>THE SIX LOST FRAGMENTS</h3><div id="questRegions"></div><p id="questNote" style="color:#ffe4a5"></p><button id="questClaim" disabled>Restore the Origin</button><button id="questClose" class="ghost" style="width:100%;margin-top:8px">Close journal</button></div><button id="quickRespawn" title="Return to Origin">Return to Origin</button><div class="panel" id="rollHistory" aria-label="Recent rolls"></div><div class="toast panel" id="toast"></div><div class="overlay" id="reveal"><div class="burst"></div><div class="burst two"></div><div class="reveal" id="revealName"></div><div class="revealodds" id="revealOdds"></div><div class="revealhint">A NEW AURA HAS BEEN DISCOVERED</div></div></div>
 <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script><script>
 "use strict";
 const A = [
@@ -248,6 +258,9 @@ const state = {
     skyWins: stored.skyWins && typeof stored.skyWins==="object"?stored.skyWins:{},
     skyCooldowns: stored.skyCooldowns && typeof stored.skyCooldowns==="object"?stored.skyCooldowns:{},
     skyBest: stored.skyBest && typeof stored.skyBest==="object"?stored.skyBest:{},
+    saveVersion:2,
+    favorites: Array.isArray(stored.favorites)?stored.favorites.filter(n=>auraLookup.has(n)):[],
+    recent:Array.isArray(stored.recent)?stored.recent.filter(x=>x&&auraLookup.has(x.name)&&Number.isFinite(x.odds)).slice(0,5):[],
     journey:{visited:stored.journey?.visited||{},fragments:stored.journey?.fragments||{},completed:!!stored.journey?.completed,best:Math.max(0,Number(stored.journey?.best)||0)}
 };
 const hudPrefs={
@@ -256,6 +269,8 @@ const hudPrefs={
     tips: !!stored.hudPrefs?.tips,
     parkour: !!stored.hudPrefs?.parkour,
     auraFX: stored.hudPrefs?.auraFX!==false,
+    sound:stored.hudPrefs?.sound===true,
+    reduced:stored.hudPrefs?.reduced===true,
     performance: stored.hudPrefs?.performance??!!(navigator.deviceMemory&&navigator.deviceMemory<=4)
 };
 luckBoost = stored.luckBoost || 1;
@@ -281,11 +296,33 @@ function save() {
 }
 
 function updateHUD() {
+    renderRollHistory();
     $("stats").innerHTML = "<b>" + state.rolls.toLocaleString() + "</b> ROLLS<br><b>" + Object.keys(state.owned).length + "/" + A.length.toLocaleString() + "</b> DISCOVERED";
     $("equipped").textContent = "EQUIPPED · " + (state.owned[state.equipped] ? auraDisplayName(A[auraLookup.get(state.equipped)??0]) : "None")
 }
 
 let inventoryVisible=80;
+const baseArchiveOdds=buildRollTable(1).odds;
+function archiveOdds(a){return a[0]===ASCENDANT?Infinity:baseArchiveOdds[auraLookup.get(a[0])];}
+function archiveTheme(a){const region=BIOME_REWARDS.find(b=>b.names.includes(a[0]));return a[0]===ASCENDANT?"Ascension":region?region.name:a.length>3?themes[a[3]]:"Original";}
+function renderRollHistory(){
+ const root=$("rollHistory");root.replaceChildren();
+ const heading=document.createElement("strong");heading.textContent="LAST FIVE ROLLS";root.appendChild(heading);
+ for(const item of state.recent){const a=A[auraLookup.get(item.name)],row=document.createElement("div");row.textContent=auraDisplayName(a)+" · 1 in "+item.odds.toLocaleString();row.style.color=hex(a[2]);root.appendChild(row);}
+ if(!state.recent.length){const row=document.createElement("div");row.textContent="Your first roll awaits.";root.appendChild(row);}
+}
+let soundContext=null;
+function gameSound(kind){
+ if(!hudPrefs.sound)return;
+ try{
+ const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+ soundContext=soundContext||new Audio();if(soundContext.state==="suspended")soundContext.resume().catch(()=>{});
+ const now=soundContext.currentTime,notes=({roll:[220,330],rare:[392,523,659,784],fragment:[523,659,880],jump:[160,240]})[kind]||[330];
+ notes.forEach((freq,i)=>{const o=soundContext.createOscillator(),g=soundContext.createGain();const t=now+i*.105;o.type="sine";o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g);g.connect(soundContext.destination);o.start(t);o.stop(t+.25);});
+ }catch(e){}
+}
+for(const v of ["COMMON","UNCOMMON","RARE","LEGENDARY","MYTHIC","DIVINE","INFINITE"])$("archiveRarity").add(new Option(v,v));
+for(const v of ["Original",...themes,...BIOME_REWARDS.map(r=>r.name),"Ascension"])$("archiveTheme").add(new Option(v,v));
 function renderAuraInventoryPreview(){
     const data=A[auraLookup.get(state.equipped)??0];
     const profile=auraVisualProfile(data);
@@ -315,32 +352,37 @@ function inventory(){
     if(!$("inventory").classList.contains("open"))return;
     renderAuraInventoryPreview();
     root.replaceChildren();
-    const owned=A.filter(a=>state.owned[a[0]]&&(a[0].toLowerCase().includes(query)||auraDisplayName(a).toLowerCase().includes(query)))
-        .sort((a,b)=>displayOdds(b)-displayOdds(a));
+    const status=$("archiveStatus").value,rarity=$("archiveRarity").value,theme=$("archiveTheme").value,sort=$("archiveSort").value;
+    const owned=A.filter(a=>{
+      const name=a[0],has=!!state.owned[name];
+      return (status==="all"||status==="owned"&&has||status==="missing"&&!has||status==="favorites"&&state.favorites.includes(name)||status==="recent"&&state.recent.some(r=>r.name===name))&&
+       (!rarity||auraRarity(a)===rarity)&&(!theme||archiveTheme(a)===theme)&&(name.toLowerCase().includes(query)||auraDisplayName(a).toLowerCase().includes(query));
+    }).sort((a,b)=>status==="recent"?state.recent.findIndex(r=>r.name===a[0])-state.recent.findIndex(r=>r.name===b[0]):sort==="name"?auraDisplayName(a).localeCompare(auraDisplayName(b)):sort==="common"?archiveOdds(a)-archiveOdds(b):archiveOdds(b)-archiveOdds(a));
     const displayed=owned.slice(0,inventoryVisible),fragment=document.createDocumentFragment();
     for(const a of displayed){
-        const n=state.owned[a[0]],button=document.createElement("button");
-        button.className="item"+(state.equipped===a[0]?" active":"");
-        button.style.setProperty("--color",hex(auraColor(a)));
-        const strong=document.createElement("strong"),small=document.createElement("small");
-        strong.textContent=auraDisplayName(a);
-        small.textContent=(a[0]===ASCENDANT?"Journey exclusive":"1 in "+displayOdds(a).toLocaleString())+" · Owned: "+n+(state.equipped===a[0]?" · EQUIPPED":"");
-        button.append(strong,small);
-        button.onclick=()=>{
-            state.equipped=a[0];save();updateHUD();renderAura();inventory();
-        };
-        fragment.appendChild(button);
+        const n=state.owned[a[0]]||0,wrap=document.createElement("div"),button=document.createElement("button");
+        wrap.className="archive-card";button.className="item"+(state.equipped===a[0]&&n?" active":"");
+        button.style.setProperty("--color",hex(auraColor(a)));button.disabled=!n;
+        const strong=document.createElement("strong"),small=document.createElement("small"),tier=document.createElement("div");
+        tier.className="rarity-text";tier.textContent=auraRarity(a)+" · "+archiveTheme(a);strong.textContent=auraDisplayName(a);
+        small.textContent=(a[0]===ASCENDANT?"Journey exclusive":"Base 1 in "+archiveOdds(a).toLocaleString())+" · "+(n?"Owned: "+n:"Undiscovered")+(state.equipped===a[0]&&n?" · EQUIPPED":"");
+        button.append(tier,strong,small);
+        button.onclick=()=>{if(!n)return;state.equipped=a[0];save();updateHUD();renderAura();inventory();};
+        wrap.appendChild(button);
+        if(n){const favorite=document.createElement("button"),marked=state.favorites.includes(a[0]);favorite.className="favorite"+(marked?" marked":"");favorite.textContent=marked?"★":"☆";favorite.title=marked?"Remove favorite":"Add favorite";favorite.setAttribute("aria-label",favorite.title);favorite.onclick=()=>{state.favorites=marked?state.favorites.filter(x=>x!==a[0]):[...state.favorites,a[0]];save();inventory();};wrap.appendChild(favorite);}
+        fragment.appendChild(wrap);
     }
     root.appendChild(fragment);
     if(!owned.length){
         const empty=document.createElement("div");
-        empty.className="empty";empty.textContent=query?"No auras match your search.":"No auras yet. Make your first roll!";
+        empty.className="empty";empty.textContent="No auras match these filters.";
         root.appendChild(empty);
     }
     $("inventoryCount").textContent=owned.length.toLocaleString()+" matching · showing "+displayed.length.toLocaleString();
     $("inventoryMore").style.display=displayed.length<owned.length?"block":"none";
 }
 $("inventorySearch").addEventListener("input",()=>{inventoryVisible=80;inventory();});
+for(const id of ["archiveStatus","archiveRarity","archiveTheme","archiveSort"])$(id).addEventListener("change",()=>{inventoryVisible=80;inventory();});
 $("inventoryMore").onclick=()=>{inventoryVisible+=80;inventory();};
 function openInventory(){
     $("settingsPanel").classList.remove("open");$("questPanel").classList.remove("open");
@@ -365,11 +407,13 @@ function applyHudPrefs(){
     $("settingParkour").checked=hudPrefs.parkour;
     $("settingAuraFX").checked=hudPrefs.auraFX;
     $("settingPerformance").checked=hudPrefs.performance;
+    $("settingSound").checked=hudPrefs.sound;$("settingReduced").checked=hudPrefs.reduced;
+    document.body.classList.toggle("reduce-motion",hudPrefs.reduced);
 }
 const settingsFields=[["settingCompact","compact"],["settingCoords","coords"],
-    ["settingTips","tips"],["settingParkour","parkour"],["settingAuraFX","auraFX"],["settingPerformance","performance"]];
+    ["settingTips","tips"],["settingParkour","parkour"],["settingAuraFX","auraFX"],["settingPerformance","performance"],["settingSound","sound"],["settingReduced","reduced"]];
 for(const [id,key] of settingsFields){
-    $(id).addEventListener("change",()=>{hudPrefs[key]=$(id).checked;applyHudPrefs();save();if(key==="auraFX")renderAura();if(key==="performance")applyPerformanceMode();});
+    $(id).addEventListener("change",()=>{hudPrefs[key]=$(id).checked;applyHudPrefs();save();if(key==="auraFX"||key==="reduced")renderAura();if(key==="sound"&&hudPrefs.sound)gameSound("fragment");if(key==="performance")applyPerformanceMode();});
 }
 applyHudPrefs();
 $("settingsButton").onclick=()=>{
@@ -434,13 +478,15 @@ function randomAura() {
 let revealTimer = 0;
 
 function reveal(a, rolledOdds=displayOdds(a)) {
+    gameSound("rare");
     const rare = rolledOdds > 2500;
     const color = hex(auraColor(a)),
         overlay = $("reveal");
     overlay.style.setProperty("--burst", color);
     clearTimeout(revealTimer);
     overlay.classList.add("show");
-    if (rare) {
+    overlay.classList.toggle("cinematic",rolledOdds>=10000&&!hudPrefs.reduced);
+    if (rare&&!hudPrefs.reduced) {
         overlay.classList.add("tease");
         $("revealName").textContent = rolledOdds >= 5000 ? "✦ IMPOSSIBLE ENERGY ✦" : "✦ RARE ENERGY DETECTED ✦";
         $("revealOdds").textContent = "SOMETHING INCREDIBLE IS COMING…";
@@ -453,7 +499,7 @@ function finishReveal(a,rolledOdds=displayOdds(a)) {
     const overlay = $("reveal");
     overlay.classList.remove("tease");
     $("revealName").textContent = auraDisplayName(a).toUpperCase();
-    $("revealOdds").textContent = "1 IN " + rolledOdds.toLocaleString();
+    $("revealOdds").textContent = auraRarity(a)+" · 1 IN " + rolledOdds.toLocaleString();
     overlay.querySelector(".revealhint").textContent = "AURA OBTAINED";
     revealTimer = setTimeout(() => overlay.classList.remove("show"), rolledOdds > 2500 ? 3100 : 1700)
 }
@@ -462,7 +508,7 @@ function roll() {
     if (busy) return;
     clearTimeout(autoTimer);
     if($("reveal").classList.contains("show")){if(auto)autoTimer=setTimeout(()=>{if(auto)roll();},500);return;}
-    busy = true;
+    busy = true;gameSound("roll");
     $("rollButton").disabled = true;
     $("rollButton").classList.add("rolling");
     $("result").classList.remove("v17-landed");
@@ -489,6 +535,7 @@ function roll() {
         if(state.pendingLuck>1){state.pendingLuck=1;refreshLuck();}
         state.rolls++;
         state.journey.best=Math.max(state.journey.best,wonOdds);
+        state.recent.unshift({name:win[0],odds:wonOdds});state.recent=state.recent.slice(0,5);
         state.owned[win[0]] = (state.owned[win[0]] || 0) + 1;
         if (state.rolls === 1) state.equipped = win[0];
         $("result").textContent = auraDisplayName(win).toUpperCase();
@@ -526,13 +573,13 @@ if (!window.THREE) {
 }
 window.addEventListener("error",e=>{
  const l=document.getElementById("loading");
- if(l){const message=e.message||"Unknown error";l.innerHTML="<strong>V20.0 BROWSER ERROR</strong><div style='font-size:12px;white-space:pre-wrap;text-align:left;max-width:80vw;max-height:50vh;overflow:auto;margin:8px 0'>"+
+ if(l){const message=e.message||"Unknown error";l.innerHTML="<strong>V20.1 BROWSER ERROR</strong><div style='font-size:12px;white-space:pre-wrap;text-align:left;max-width:80vw;max-height:50vh;overflow:auto;margin:8px 0'>"+
  [message, "at "+(e.filename||"inline script")+":"+(e.lineno||"?")+":"+(e.colno||"?"), e.error&&e.error.stack?e.error.stack:""].join("\n").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))+
  "</div><a style='color:#bcfaff' href='./'>Play stable version</a>";l.classList.remove("hidden");}
 });
 window.addEventListener("unhandledrejection",e=>{
  const l=document.getElementById("loading");
- if(l){l.textContent="V20.0 async error: "+String(e.reason);l.classList.remove("hidden");}
+ if(l){l.textContent="V20.1 async error: "+String(e.reason);l.classList.remove("hidden");}
 });
 const T = THREE,
     scene = new T.Scene();
@@ -4565,7 +4612,7 @@ renderAura = () => {
         // hundreds of one-off materials, ideal for Chromebook rendering.
         const geometry=shape==="shard"?sparkShard:shape==="leaf"?sparkLeaf:sparkOrb;
         const rarityTier=equippedAuraProfile.tier;
-        const particles=Math.min(count,hudPrefs.auraFX?
+        const particles=Math.min(count,hudPrefs.auraFX&&!hudPrefs.reduced?
            (lowPowerDevice||hudPrefs.performance?11+rarityTier*3:13+rarityTier*6):8);
         for(let i=0;i<particles;i++){
             const palette=i%11===0?3:i%3===0?1:i%5===0?2:0;
@@ -4751,7 +4798,7 @@ renderAura = () => {
     }
 
     function addSignature(){
-      if(!hudPrefs.auraFX||!state.owned[state.equipped]||
+      if(!hudPrefs.auraFX||hudPrefs.reduced||!state.owned[state.equipped]||
          equippedAuraProfile.rarity<12)return;
       const profile=equippedAuraProfile,rank=profile.rank,theme=profile.theme;
       const lower=name.toLowerCase();
@@ -5082,6 +5129,17 @@ renderAura = () => {
         }
     }
     addSignature();
+    if(hudPrefs.auraFX&&!hudPrefs.reduced&&equippedAuraProfile.tier>=3&&name!==ASCENDANT){
+      const tier=equippedAuraProfile.tier,crest=new T.Group();aura.add(crest);
+      const m=new T.MeshStandardMaterial({color:activeColor,emissive:accentColor,emissiveIntensity:.85,roughness:.26,metalness:.48});
+      const segments=tier>=5?8:tier===4?5:3;
+      for(let i=0;i<segments;i++){
+       const a=i*Math.PI*2/segments;
+       const o=new T.Mesh(tier>=5?new T.OctahedronGeometry(.32,0):new T.ConeGeometry(.18,.66,5),m);
+       o.position.set(Math.cos(a)*(tier>=5?2.15:1.5),.3,Math.sin(a)*(tier>=5?2.15:1.5));o.scale.y=tier>=5?2.4:1;crest.add(o);
+      }
+      crest.position.y=tier>=5?4.4:tier===4?2.6:.35;crest.userData.homeY=crest.position.y;part(crest,"tierCrest",tier);
+    }
 };
 renderAura();
 
@@ -5506,6 +5564,7 @@ function awardTrial(site){
  site.discovered=true;
  $("challengeStatus").textContent=site.name+" discovered! Climb the Only Up tower for rare auras and luck.";
 }
+let jumpBufferUntil=0,lastGroundAt=-1000;
 const keys = {},
     clock = new T.Clock();
 let yaw = 0,
@@ -5526,6 +5585,7 @@ window.addEventListener("keydown", e => {
       else if(!e.repeat&&e.code==="KeyX")giveUpAdventure();
       return;
     }
+    if(e.code==="Space"&&!e.repeat&&!gliding)jumpBufferUntil=performance.now()+120;
     if(e.code==="KeyE"&&!e.repeat)document.getElementById("sprintButton").click();
     // Deployment is an input action, not something that can be missed when
     // a slow Chromebook drops render frames.
@@ -5548,6 +5608,7 @@ sprintButton.onclick = () => {
     sprintButton.classList.toggle("active", sprintToggle)
 };
 const respawnButton=$("respawnButton");
+$("quickRespawn").onclick=()=>{if(activeAdventure&&!confirm("Leave your current tower attempt and return to Origin?"))return;respawnButton.click();};
 respawnButton.onclick=()=>{
  if(activeAdventure)giveUpAdventure();
  if(gliding)finishGlide();player.position.set(0,spawnHub.topY+2,35);
@@ -5810,12 +5871,12 @@ function animate() {
     }
     // Walking off a floating platform must begin a real fall; no infinite
     // midair jumping after leaving an edge.
+    if(onGround)lastGroundAt=performance.now();
     if(activeAdventure&&onGround&&player.position.y>floor+.38)onGround=false;
     // Climb low obstacles and ramp boards without being forced inside their geometry.
     if(onGround&&floor>player.position.y&&floor-player.position.y<4.5){player.position.y=floor;velocityY=0;}
-    if (keys.Space && onGround && !gliding && !activeAdventure?.paused) {
-        velocityY = 14.5;
-        onGround = false
+    if (jumpBufferUntil>performance.now()&&(onGround||performance.now()-lastGroundAt<100)&&!gliding&&!activeAdventure?.paused) {
+        velocityY=14.5;onGround=false;lastGroundAt=-1000;jumpBufferUntil=0;gameSound("jump");
     }
     if(!gliding)velocityY -= 22 * dt;
     if(!gliding)player.position.y += velocityY * dt;
@@ -5924,6 +5985,8 @@ function animate() {
             o.rotation.y=t*1.25+i;
             o.rotation.z=Math.sin(t+i)*.48;
             o.scale.setScalar(.76+Math.sin(t*2.4+i)*.18);
+        } else if(kind==="tierCrest"){
+            o.rotation.y=t*(i>=5?.4:.22);o.position.y=o.userData.homeY+.15*Math.sin(t*1.5);o.scale.setScalar(1+.05*Math.sin(t*2));
         } else if(kind==="ascensionGem"){
             const a=t*.60+i*Math.PI/3;
             o.position.set(Math.cos(a)*2.65,2.3+Math.sin(t*1.5+i)*.78,Math.sin(a)*2.65);
@@ -6054,18 +6117,18 @@ function journeyCounts(){
  const fragments=ASCENSION_REGIONS.filter(r=>state.journey.fragments[r.id]).length;
  const towers=ASCENSION_REGIONS.filter(r=>state.trialWins[r.id]>0).length;
  const owned=Object.keys(state.owned).length,rolls=state.rolls;
- return {visited,fragments,towers,owned,rolls,ready:visited===6&&fragments===6&&towers===6&&owned>=25&&rolls>=100};
+ return {visited,fragments,towers,owned,rolls,ready:visited===6&&fragments===6&&towers===6&&owned>=18&&rolls>=50};
 }
 function atJourneyHub(){return Math.hypot(player.position.x,player.position.z-35)<30&&!gliding&&!activeAdventure;}
 function refreshJourney(){
  const c=journeyCounts(),completed=state.journey.completed;
- const progress=Math.round(100*(c.visited/6+c.fragments/6+c.towers/6+Math.min(1,c.owned/25)+Math.min(1,c.rolls/100))/5);
+ const progress=Math.round(100*(c.visited/6+c.fragments/6+c.towers/6+Math.min(1,c.owned/18)+Math.min(1,c.rolls/50))/5);
  $("questObjective").textContent=completed?"Ascended · free exploration":c.ready?"Return to Origin to ascend":"Journey · "+progress+"% · "+c.fragments+"/6 fragments";
  if(!questPanel.classList.contains("open"))return;
  $("questPercent").textContent=completed?"ASCENSION COMPLETE":progress+"% OF JOURNEY COMPLETE";
  $("questBar").style.width=progress+"%";
  const row=(name,n,max)=>'<div class="quest-line '+(n>=max?'done':'')+'"><span>'+name+'</span><span>'+Math.min(n,max)+' / '+max+'</span></div>';
- $("questTasks").innerHTML=row("Explore the six realms",c.visited,6)+row("Recover lost fragments",c.fragments,6)+row("Conquer the Only Up towers",c.towers,6)+row("Discover unique auras",c.owned,25)+row("Roll the universe",c.rolls,100);
+ $("questTasks").innerHTML=row("Explore the six realms",c.visited,6)+row("Recover lost fragments",c.fragments,6)+row("Conquer the Only Up towers",c.towers,6)+row("Discover unique auras",c.owned,18)+row("Roll the universe",c.rolls,50);
  $("questRegions").innerHTML=ASCENSION_REGIONS.map(r=>'<div class="quest-line '+(state.journey.fragments[r.id]?'done':'')+'"><span>'+r.name+'</span><span>'+(state.journey.fragments[r.id]?'Recovered':'Near tower approach')+(state.trialWins[r.id]?' · Tower cleared':'')+'</span></div>').join("");
  $("questNote").textContent=completed?"You restored the Origin. Infinity Ascendant is yours; keep exploring.":c.ready?(atJourneyHub()?"The core is ready. Restore the Origin to complete the story.":"Return to the spawn plaza to restore the core."):"Gold diamonds on the map mark uncollected fragments. Best roll: "+(state.journey.best?"1 in "+state.journey.best.toLocaleString():"not recorded yet")+".";
  $("questClaim").disabled=completed||!c.ready||!atJourneyHub();
@@ -6102,13 +6165,13 @@ for(const site of adventureCourses){
 }
 function updateJourney(t){
  let changed=false;const p=player.position,region=ASCENSION_REGIONS.find(r=>r.name===biomeAt(p.x,p.z));
- if(region&&!state.journey.visited[region.id]){state.journey.visited[region.id]=true;changed=true;}
+ if(region&&!state.journey.visited[region.id]){state.journey.visited[region.id]=true;changed=true;const lore={frost:"The frost remembers the first silence.",forest:"The grove guarded a shard of creation.",crystal:"The canyon echoes with a broken light.",ember:"The flame kept one fragment alive.",astral:"The stars fell when the Origin fractured.",desert:"The dunes conceal the last golden echo."};trialNotification(region.name.toUpperCase()+"\n"+lore[region.id]);}
  for(const relic of journeyRelics){
   if(state.journey.fragments[relic.id]){relic.root.visible=false;continue;}
   relic.root.position.y=relic.y+Math.sin(t*1.9+relic.x)*.28;relic.crystal.rotation.y=t*.85;relic.ring.rotation.z=t*.3;
   if(!gliding&&Math.hypot(p.x-relic.x,p.z-relic.z)<3.8&&Math.abs(p.y-relic.y)<5){
    state.journey.fragments[relic.id]=true;state.journey.visited[relic.id]=true;relic.root.visible=false;changed=true;
-   trialNotification("FRAGMENT RECOVERED · "+relic.name+"\n"+journeyCounts().fragments+" / 6 lost fragments");
+   gameSound("fragment");trialNotification("FRAGMENT RECOVERED · "+relic.name+"\n"+journeyCounts().fragments+" / 6 lost fragments");
   }
  }
  if(changed){save();refreshJourney();}else if(questPanel.classList.contains("open")&&frameN%30===0)refreshJourney();
