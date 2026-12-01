@@ -129,7 +129,7 @@ body.reduce-motion .title-art:after{animation:none!important}@media(prefers-redu
 .profile-card.character{min-height:238px;padding:11px;align-items:center;text-align:center;gap:5px}.profile-card.character svg{width:100%;max-width:112px;height:142px;animation:avatarFloat 3s ease-in-out infinite;animation-delay:var(--delay)}.profile-card.character.selected{border:2px solid var(--accent);box-shadow:0 0 26px #b890ff44}.profile-card.character strong{font-size:14px}.profile-card.character small{font-size:10px}.profile-confirm{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;color:#c4bbd5;font-size:12px}.profile-confirm button{padding:13px 25px;border-radius:8px}.profile-exit{animation:profileExit .28s both!important}
 @keyframes profileEnter{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes cardEnter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes slotFloat{50%{transform:translateY(-5px) rotate(45deg)}}@keyframes avatarFloat{50%{transform:translateY(-5px)}}@keyframes profileExit{to{opacity:0;transform:scale(1.025);filter:blur(7px)}}
 @media(max-width:700px){.profile-grid.characters{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-card.character{min-height:178px}.profile-card.character svg{height:100px}.profile-grid{gap:7px}.profile-card{padding:11px}.profile-card strong{font-size:14px}.profile-content{margin:auto}}
-@media(prefers-reduced-motion:reduce){#profileScreen *{animation:none!important}}body.reduce-motion #profileScreen *{animation:none!important}
+body.reduce-motion #profileScreen *,#profileScreen.profile-still *{animation:none!important}
 /* V22 organized HUD and overlay navigation */
 .top.panel{background:#0d1122e5;border:1px solid #9d82d13d;box-shadow:0 5px 18px #0004;border-radius:10px;max-width:850px;left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 24px);padding:7px 10px}.top .brand{font-size:13px;letter-spacing:.06em;text-shadow:none}.top .version{font-size:9px}.top .stats{font-size:10px;line-height:1.25}.top .actions button{background:#1c2037;border-radius:6px;font-size:10px;padding:6px 9px}.top .actions #inventoryButton{border-color:#8e75c2}.location.panel{background:#0e1323d9;border-radius:8px;box-shadow:none;top:65px;min-width:145px}.location #questObjective{font-size:9px}#rollHistory,#quickRespawn{display:none!important}body.show-history #rollHistory{display:block!important}.bottom.panel{background:#101427e8;border-radius:10px;box-shadow:0 6px 22px #0005;width:min(310px,calc(100vw - 16px));padding:7px 10px}.bottom .equipline{font-size:9px}.bottom .eyebrow{font-size:8px}
 body.focus-hud .location,body.focus-hud #rollHistory,body.focus-hud .hint,body.focus-hud #mouseHint,body.focus-hud .parkour-hud{display:none!important}body.focus-hud .top .stats{display:none}body.focus-hud .top{width:auto;max-width:calc(100vw - 16px)}body.focus-hud .top .brand{display:none}
@@ -517,7 +517,7 @@ $("inventorySearch").addEventListener("input",()=>{inventoryVisible=80;inventory
 for(const id of ["archiveStatus","archiveRarity","archiveTheme","archiveSort"])$(id).addEventListener("change",()=>{inventoryVisible=80;inventory();});
 $("inventoryMore").onclick=()=>{inventoryVisible+=80;inventory();};
 function openInventory(){
-    closeWorldMap();$("settingsPanel").classList.remove("open");$("questPanel").classList.remove("open");
+    closeWorldMap();clearGameKeys();$("settingsPanel").classList.remove("open");$("questPanel").classList.remove("open");
     if(document.pointerLockElement)document.exitPointerLock?.();
     $("inventory").classList.add("open");
     inventoryVisible=80;inventory();
@@ -568,7 +568,7 @@ $("settingsButton").onclick=()=>{
     closeWorldMap();$("inventory").classList.remove("open");$("questPanel").classList.remove("open");
     $("settingsPanel").classList.toggle("open");
     if($("settingsPanel").classList.contains("open")){
-        if(document.pointerLockElement)document.exitPointerLock();
+        clearGameKeys();if(document.pointerLockElement)document.exitPointerLock();
         $("codeStatus").textContent=state.redeemedCodes.HOMOPHOBIC?"HOMOPHOBIC was already redeemed on this save.":"";
     }
 };
@@ -4246,7 +4246,7 @@ mapPanel.width=mapPanel.height=720;mapPanel.id="worldMapPanel";mapPanel.style.di
 const mapWindow=document.createElement("div");mapWindow.id="mapWindow";mapWindow.hidden=true;mapWindow.setAttribute("role","dialog");mapWindow.setAttribute("aria-label","World map");
 mapWindow.innerHTML='<header><span>WORLD MAP</span><button id="closeMap">Close (M)</button></header><div id="mapFilters"><label><input type="checkbox" id="mapClimbs" checked> Parkour</label><label><input type="checkbox" id="mapFlights" checked> Flight</label><label><input type="checkbox" id="mapRelics" checked> Fragments</label><label><input type="checkbox" id="mapPlaces" checked> Landmarks</label></div>';
 mapWindow.appendChild(mapPanel);const legend=document.createElement("div");legend.id="mapLegend";legend.textContent="White: You  ·  Square: Parkour  ·  Cyan: Flight  ·  Gold: Fragment";mapWindow.appendChild(legend);document.body.appendChild(mapWindow);
-const mapCtx=mapPanel.getContext("2d");
+const mapCtx=mapPanel.getContext("2d");let mapBiomeCache=null;
 function closeWorldMap(){mapPanel.style.display="none";mapWindow.hidden=true;}
 function toggleWorldMap(){
  if(!mapWindow.hidden){closeWorldMap();return;}
@@ -4268,10 +4268,10 @@ function drawWorldMap(){
  c.font="bold 18px Arial";c.textAlign="left";c.fillStyle="#f0dfff";c.fillText("∞ WORLD MAP",17,24);
  c.fillStyle="#242c37";c.fillRect(edge,edge+10,size,size);
  // Tidy geographic zones, muted enough for roads to stand out.
- const zones=[];
+ 
  c.save();c.beginPath();c.rect(edge,edge+10,size,size);c.clip();
  const zoneColors={"The Origin":"#3c3856","Frozen Expanse":"#45647b","Whispering Forest":"#385d4a","Amethyst Canyon":"#614a79","Ember Wastes":"#714d4b","Astral Highlands":"#494669","Sunstone Desert":"#84714c"};
- for(let y=0;y<51;y++)for(let x=0;x<51;x++){const wx=-440+(x+.5)*880/51,wz=-440+(y+.5)*880/51;c.fillStyle=zoneColors[biomeAt(wx,wz)]||"#282c43";c.fillRect(edge+x*6,edge+10+y*6,6.1,6.1);}
+ if(!mapBiomeCache){mapBiomeCache=document.createElement("canvas");mapBiomeCache.width=mapBiomeCache.height=306;const layer=mapBiomeCache.getContext("2d");for(let y=0;y<51;y++)for(let x=0;x<51;x++){const wx=-440+(x+.5)*880/51,wz=-440+(y+.5)*880/51;layer.fillStyle=zoneColors[biomeAt(wx,wz)]||"#282c43";layer.fillRect(x*6,y*6,6.1,6.1);}}c.drawImage(mapBiomeCache,edge,edge+10);
  c.globalAlpha=1;
  const px=(x)=>edge+((x+440)/880)*size;
  const py=(z)=>edge+10+((z+440)/880)*size;
@@ -5931,7 +5931,7 @@ function animate() {
     if (turnMode&&keys.KeyR) yaw -= dt * 1.8;
     let x = Number(!!(keys.KeyD || keys.ArrowRight)) - Number(!!(keys.KeyA || keys.ArrowLeft)),
         z = Number(!!(keys.KeyS || keys.ArrowDown)) - Number(!!(keys.KeyW || keys.ArrowUp));
-    let moving = x !== 0 || z !== 0; if(gliding||activeAdventure?.paused||$("questPanel").classList.contains("open")){moving=false;}
+    let moving = x !== 0 || z !== 0; if(gliding||activeAdventure?.paused||!mapWindow.hidden||["questPanel","inventory","settingsPanel"].some(id=>$(id).classList.contains("open"))){moving=false;}
     if (moving) {
         let dx = x * Math.cos(yaw) + z * Math.sin(yaw),
             dz = z * Math.cos(yaw) - x * Math.sin(yaw),
@@ -6394,7 +6394,7 @@ function updateJourney(t){
 document.addEventListener("keydown",e=>{if(!menuOpen&&e.code==="KeyH"&&!e.repeat&&!e.target?.matches?.("input,textarea,select,[contenteditable]")){hudPrefs.focus=!hudPrefs.focus;applyHudPrefs();save();}});
 function updateTitleStats(){
  const c=journeyCounts();
- $("titleStats").textContent=state.rolls.toLocaleString()+" rolls · "+c.owned.toLocaleString()+" auras · "+c.fragments+"/6 fragments"+(state.journey.completed?" · ASCENDED":"");
+ $("titleStats").textContent="3 SAVE SLOTS · 5 CHARACTERS · 6 REALMS";
  $("titlePlay").textContent="PLAY";
 }
 function clearGameKeys(){for(const k of Object.keys(keys))keys[k]=false;jumpBufferUntil=0;}
@@ -6418,6 +6418,8 @@ function portrait(c){
 }
 function profileHeader(title,sub,back){
  const root=$("profileContent");root.classList.remove("profile-exit");root.replaceChildren();
+ $("profileScreen").classList.toggle("profile-still",$("menuMotion").getAttribute("aria-pressed")==="false");
+ root.style.animation="none";void root.offsetWidth;root.style.animation="";
  const header=document.createElement("div");header.className="profile-header";const b=document.createElement("button");b.textContent="BACK";b.onclick=back;const wrap=document.createElement("div");const k=document.createElement("div");k.className="profile-kicker";k.textContent="INFINITY RNG / PROFILES";const h=document.createElement("h2");h.textContent=title;wrap.append(k,h);header.append(b,wrap);const p=document.createElement("p");p.className="profile-sub";p.textContent=sub;root.append(header,p);
  const grid=document.createElement("div");grid.className="profile-grid";root.append(grid);return grid;
 }
