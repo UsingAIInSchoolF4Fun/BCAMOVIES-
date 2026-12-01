@@ -130,6 +130,12 @@ body.reduce-motion .title-art:after{animation:none!important}@media(prefers-redu
 @keyframes profileEnter{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes cardEnter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes slotFloat{50%{transform:translateY(-5px) rotate(45deg)}}@keyframes avatarFloat{50%{transform:translateY(-5px)}}@keyframes profileExit{to{opacity:0;transform:scale(1.025);filter:blur(7px)}}
 @media(max-width:700px){.profile-grid.characters{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-card.character{min-height:178px}.profile-card.character svg{height:100px}.profile-grid{gap:7px}.profile-card{padding:11px}.profile-card strong{font-size:14px}.profile-content{margin:auto}}
 @media(prefers-reduced-motion:reduce){#profileScreen *{animation:none!important}}body.reduce-motion #profileScreen *{animation:none!important}
+/* V22 organized HUD and overlay navigation */
+.top.panel{background:#0d1122e5;border:1px solid #9d82d13d;box-shadow:0 5px 18px #0004;border-radius:10px;max-width:850px;left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 24px);padding:7px 10px}.top .brand{font-size:13px;letter-spacing:.06em;text-shadow:none}.top .version{font-size:9px}.top .stats{font-size:10px;line-height:1.25}.top .actions button{background:#1c2037;border-radius:6px;font-size:10px;padding:6px 9px}.top .actions #inventoryButton{border-color:#8e75c2}.location.panel{background:#0e1323d9;border-radius:8px;box-shadow:none;top:65px;min-width:145px}.location #questObjective{font-size:9px}#rollHistory,#quickRespawn{display:none!important}body.show-history #rollHistory{display:block!important}.bottom.panel{background:#101427e8;border-radius:10px;box-shadow:0 6px 22px #0005;width:min(310px,calc(100vw - 16px));padding:7px 10px}.bottom .equipline{font-size:9px}.bottom .eyebrow{font-size:8px}
+body.focus-hud .location,body.focus-hud #rollHistory,body.focus-hud .hint,body.focus-hud #mouseHint,body.focus-hud .parkour-hud{display:none!important}body.focus-hud .top .stats{display:none}body.focus-hud .top{width:auto;max-width:calc(100vw - 16px)}body.focus-hud .top .brand{display:none}
+.settings-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 12px}.settings-tabs button{flex:1;background:#1b2036;border-radius:6px;font-size:10px;padding:7px 5px}.settings-tabs button.active{background:#6345ac;border-color:#b9a3f1}.settings-section[hidden]{display:none}.settings-section h3{margin-top:10px}.settings-section p{font-size:12px;line-height:1.5;color:#bbb3d0}
+#mapWindow{position:fixed;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,94vw,78vh);max-height:94vh;overflow:auto;background:#10162bef;border:1px solid #9c87d4;border-radius:12px;padding:12px;box-shadow:0 12px 50px #000b}#mapWindow[hidden]{display:none}#mapWindow header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:14px;font-weight:800}#mapWindow header button{padding:5px 10px;background:#24223f;font-size:11px}#mapWindow canvas{width:100%;height:auto;border:1px solid #76659d55;border-radius:7px}#mapLegend{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;color:#cfc6e7;font-size:10px;margin-top:8px}#mapFilters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px;color:#e3daf3;font-size:11px}#mapFilters input{accent-color:#bda2ff}
+@media(max-width:700px){.top .brand{display:none}.top .actions{margin-left:auto}.top .actions button{padding:6px}.top .stats{font-size:9px}}
 </style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V22.0 — PROFILES</div><p>Beyond the Origin, six fractured realms hold the secrets of infinity. Discover your aura. Find your own destiny.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 REALMS · 2,089 AURAS · ONE ORIGIN</div></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V22.0 · PROFILES</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="settingsButton" title="Settings and redeem codes">⚙ Settings</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="all">All auras</option><option value="missing">Missing</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>⚙ Settings</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
@@ -142,6 +148,8 @@ body.reduce-motion .title-art:after{animation:none!important}@media(prefers-redu
  <label class="settings-line"><input type="checkbox" id="settingPerformance"> Performance Mode (less lag)</label>
  <label class="settings-line"><input type="checkbox" id="settingSound"> Sound effects</label>
  <label class="settings-line"><input type="checkbox" id="settingReduced"> Reduced motion</label>
+ <label class="settings-line"><input type="checkbox" id="settingFocus"> Focus HUD (hide exploration details)</label>
+ <label class="settings-line"><input type="checkbox" id="settingHistory"> Show recent roll history</label>
  <h3>GAMES & CHALLENGES</h3>
  <p>Find the six Only Up towers marked on the map. Gold diamonds mark uncollected fragments.</p>
  <button id="settingsGamesMap" class="ghost" style="width:100%;padding:8px 10px">SHOW ALL GAMES ON THE MAP</button>
@@ -392,6 +400,8 @@ const hudPrefs={
     auraFX: stored.hudPrefs?.auraFX!==false,
     sound:stored.hudPrefs?.sound===true,
     reduced:stored.hudPrefs?.reduced===true,
+    focus:stored.hudPrefs?.focus===true,
+    history:stored.hudPrefs?.history===true,
     performance: stored.hudPrefs?.performance??!!(navigator.deviceMemory&&navigator.deviceMemory<=4)
 };
 luckBoost = stored.luckBoost || 1;
@@ -507,7 +517,7 @@ $("inventorySearch").addEventListener("input",()=>{inventoryVisible=80;inventory
 for(const id of ["archiveStatus","archiveRarity","archiveTheme","archiveSort"])$(id).addEventListener("change",()=>{inventoryVisible=80;inventory();});
 $("inventoryMore").onclick=()=>{inventoryVisible+=80;inventory();};
 function openInventory(){
-    $("settingsPanel").classList.remove("open");$("questPanel").classList.remove("open");
+    closeWorldMap();$("settingsPanel").classList.remove("open");$("questPanel").classList.remove("open");
     if(document.pointerLockElement)document.exitPointerLock?.();
     $("inventory").classList.add("open");
     inventoryVisible=80;inventory();
@@ -520,6 +530,8 @@ $("closeInventory").onclick=()=>$("inventory").classList.remove("open");
 
 function applyHudPrefs(){
     document.body.classList.toggle("compact-ui",hudPrefs.compact);
+    document.body.classList.toggle("focus-hud",hudPrefs.focus);document.body.classList.toggle("show-history",hudPrefs.history);
+    $("settingFocus").checked=hudPrefs.focus;$("settingHistory").checked=hudPrefs.history;
     document.body.classList.toggle("show-coords",hudPrefs.coords);
     document.body.classList.toggle("show-tips",hudPrefs.tips);
     document.body.classList.toggle("show-parkour",hudPrefs.parkour);
@@ -533,15 +545,27 @@ function applyHudPrefs(){
     document.body.classList.toggle("reduce-motion",hudPrefs.reduced);
 }
 const settingsFields=[["settingCompact","compact"],["settingCoords","coords"],
-    ["settingTips","tips"],["settingParkour","parkour"],["settingAuraFX","auraFX"],["settingPerformance","performance"],["settingSound","sound"],["settingReduced","reduced"]];
+    ["settingTips","tips"],["settingParkour","parkour"],["settingAuraFX","auraFX"],["settingPerformance","performance"],["settingSound","sound"],["settingReduced","reduced"],["settingFocus","focus"],["settingHistory","history"]];
 for(const [id,key] of settingsFields){
     $(id).addEventListener("change",()=>{hudPrefs[key]=$(id).checked;applyHudPrefs();save();if(key==="auraFX"||key==="reduced")renderAura();if(key==="sound"&&hudPrefs.sound)gameSound("fragment");if(key==="performance")applyPerformanceMode();});
 }
 applyHudPrefs();
+function organizeSettings(){
+ const panel=$("settingsPanel"),headings=[...panel.querySelectorAll(":scope > h3")],sections=[];
+ for(const heading of headings){
+  const section=document.createElement("div");section.className="settings-section";heading.before(section);
+  let node=heading;while(node&&node.id!=="closeSettings"&&(node===heading||node.tagName!=="H3")){const next=node.nextElementSibling;section.appendChild(node);node=next;}sections.push(section);
+ }
+ const tabs=document.createElement("div");tabs.className="settings-tabs";panel.insertBefore(tabs,sections[0]);
+ const names=["Display","Explore","Realms","Controls","Codes"];
+ for(let i=0;i<sections.length;i++){const b=document.createElement("button");b.textContent=names[i]||"Other";tabs.appendChild(b);b.onclick=()=>{sections.forEach((v,j)=>{v.hidden=j!==i;tabs.children[j].classList.toggle("active",j===i);});};}
+ tabs.firstElementChild?.click();
+}
+organizeSettings();
 $("settingsButton").onclick=()=>{
     $("trialWinsSummary").textContent="Regions conquered: "+
       ASCENSION_REGIONS.filter(c=>(state.trialWins[c.id]||0)>0).length+" / "+ASCENSION_REGIONS.length;
-    $("inventory").classList.remove("open");$("questPanel").classList.remove("open");
+    closeWorldMap();$("inventory").classList.remove("open");$("questPanel").classList.remove("open");
     $("settingsPanel").classList.toggle("open");
     if($("settingsPanel").classList.contains("open")){
         if(document.pointerLockElement)document.exitPointerLock();
@@ -559,7 +583,7 @@ $("settingsMapButton").onclick=()=>{
 };
 document.addEventListener("keydown",e=>{
     if(e.code==="Escape"){
-        $("settingsPanel").classList.remove("open");$("inventory").classList.remove("open");$("questPanel").classList.remove("open");
+        closeWorldMap();$("settingsPanel").classList.remove("open");$("inventory").classList.remove("open");$("questPanel").classList.remove("open");
     }
 });
 $("codesForm").addEventListener("submit",e=>{
@@ -4218,11 +4242,20 @@ const player=new T.Group();scene.add(player);
 
 // Compact, toggleable navigation map reflecting the actual designed routes.
 const mapPanel=document.createElement("canvas");
-mapPanel.width=mapPanel.height=360;mapPanel.id="worldMapPanel";
-mapPanel.style.cssText="display:none;position:fixed;bottom:87px;right:15px;width:min(340px,70vw);height:auto;border:2px solid #9c7ab9;border-radius:15px;background:#14132eec;box-shadow:0 12px 38px #000b;z-index:8;pointer-events:none;";
-document.body.appendChild(mapPanel);
+mapPanel.width=mapPanel.height=720;mapPanel.id="worldMapPanel";mapPanel.style.display="none";
+const mapWindow=document.createElement("div");mapWindow.id="mapWindow";mapWindow.hidden=true;mapWindow.setAttribute("role","dialog");mapWindow.setAttribute("aria-label","World map");
+mapWindow.innerHTML='<header><span>WORLD MAP</span><button id="closeMap">Close (M)</button></header><div id="mapFilters"><label><input type="checkbox" id="mapClimbs" checked> Parkour</label><label><input type="checkbox" id="mapFlights" checked> Flight</label><label><input type="checkbox" id="mapRelics" checked> Fragments</label><label><input type="checkbox" id="mapPlaces" checked> Landmarks</label></div>';
+mapWindow.appendChild(mapPanel);const legend=document.createElement("div");legend.id="mapLegend";legend.textContent="White: You  ·  Square: Parkour  ·  Cyan: Flight  ·  Gold: Fragment";mapWindow.appendChild(legend);document.body.appendChild(mapWindow);
 const mapCtx=mapPanel.getContext("2d");
-function toggleWorldMap(){mapPanel.style.display=mapPanel.style.display==="none"?"block":"none";}
+function closeWorldMap(){mapPanel.style.display="none";mapWindow.hidden=true;}
+function toggleWorldMap(){
+ if(!mapWindow.hidden){closeWorldMap();return;}
+ if(menuOpen)return;
+ for(const id of ["inventory","settingsPanel","questPanel"])$(id).classList.remove("open");
+ clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();mapPanel.style.display="block";mapWindow.hidden=false;drawWorldMap();
+}
+$("closeMap").onclick=closeWorldMap;
+for(const id of ["mapClimbs","mapFlights","mapRelics","mapPlaces"])$(id).onchange=drawWorldMap;
 document.getElementById("mapButton").onclick=toggleWorldMap;
 document.addEventListener("keydown",e=>{
  if(e.target?.matches?.("input,textarea,select,[contenteditable]"))return;
@@ -4230,21 +4263,20 @@ document.addEventListener("keydown",e=>{
 });
 function drawWorldMap(){
  const c=mapCtx,w=360,edge=27,size=306;
+ c.setTransform(2,0,0,2,0,0);
  c.clearRect(0,0,w,w);c.fillStyle="#16172e";c.fillRect(0,0,w,w);
  c.font="bold 18px Arial";c.textAlign="left";c.fillStyle="#f0dfff";c.fillText("∞ WORLD MAP",17,24);
  c.fillStyle="#242c37";c.fillRect(edge,edge+10,size,size);
  // Tidy geographic zones, muted enough for roads to stand out.
- const zones=[
-  [0,0,154,306,"#496a81"],[154,0,152,154,"#564253"],
-  [154,145,152,85,"#594477"],[154,222,152,84,"#a78252"],
-  [80,186,155,120,"#3a6e53"],[48,0,105,175,"#65618c"]
- ];
+ const zones=[];
  c.save();c.beginPath();c.rect(edge,edge+10,size,size);c.clip();
- for(const z of zones){c.fillStyle=z[4];c.globalAlpha=.67;c.fillRect(edge+z[0],edge+10+z[1],z[2],z[3]);}
+ const zoneColors={"The Origin":"#3c3856","Frozen Expanse":"#45647b","Whispering Forest":"#385d4a","Amethyst Canyon":"#614a79","Ember Wastes":"#714d4b","Astral Highlands":"#494669","Sunstone Desert":"#84714c"};
+ for(let y=0;y<51;y++)for(let x=0;x<51;x++){const wx=-440+(x+.5)*880/51,wz=-440+(y+.5)*880/51;c.fillStyle=zoneColors[biomeAt(wx,wz)]||"#282c43";c.fillRect(edge+x*6,edge+10+y*6,6.1,6.1);}
  c.globalAlpha=1;
  const px=(x)=>edge+((x+440)/880)*size;
  const py=(z)=>edge+10+((z+440)/880)*size;
  const ink={forest:"#a4e2a1",frost:"#e3f5ff",desert:"#ffdd9a",ember:"#ff9a77",crystal:"#d1a2ff",astral:"#b7b0fc"};
+ c.beginPath();for(let i=0;i<=90;i++){const x=-440+i*880/90,z=riverPathZ(x);if(i===0)c.moveTo(px(x),py(z));else c.lineTo(px(x),py(z));}c.strokeStyle="#5b9bb6";c.lineWidth=6;c.stroke();
  for(const route of authoredRoutes){
   c.beginPath();c.lineJoin="round";c.lineCap="round";
   route.points.forEach((p,i)=>{if(i===0)c.moveTo(px(p[0]),py(p[1]));else c.lineTo(px(p[0]),py(p[1]));});
@@ -4259,20 +4291,20 @@ function drawWorldMap(){
   [-137,-81,"GLIDE","#ffecaa"]
  ];
  c.font="bold 9px Arial";c.textAlign="center";
- for(const p of places){
+ if($("mapPlaces").checked)for(const p of places){
   const x=px(p[0]),z=py(p[1]);
   c.fillStyle="#13132c";c.beginPath();c.arc(x,z,5.7,0,Math.PI*2);c.fill();
   c.fillStyle=p[3];c.beginPath();c.arc(x,z,3.2,0,Math.PI*2);c.fill();
   c.fillStyle="#f8f0ff";c.fillText(p[2],x,z-8.2);
  }
- for(const trial of BIOME_REWARDS.filter(s=>s.id!=="origin")){
+ if($("mapClimbs").checked)for(const trial of BIOME_REWARDS.filter(s=>s.id!=="origin")){
   const xx=px(trial.x),zz=py(trial.z);
   c.fillStyle="#1c1838";c.fillRect(xx-4.4,zz-4.4,8.8,8.8);
   c.strokeStyle="#ffffff";c.lineWidth=1;c.strokeRect(xx-4.4,zz-4.4,8.8,8.8);
   c.fillStyle=state.trialWins[trial.id]?"#84e9ad":"#f8dbff";c.font="bold 9px Arial";c.textAlign="center";c.fillText(state.trialWins[trial.id]?"✓":"✦",xx,zz+3);
  }
- for(const tw of launchTowers){const x=px(tw.x),y=py(tw.z);c.fillStyle="#18253f";c.beginPath();c.arc(x,y,5.4,0,Math.PI*2);c.fill();c.fillStyle="#7de6ef";c.font="bold 11px Arial";c.textAlign="center";c.fillText("↑",x,y+3.6);}
- for(const relic of journeyRelics){if(state.journey.fragments[relic.id])continue;const x=px(relic.x),y=py(relic.z);c.fillStyle="#ffe1a1";c.beginPath();c.moveTo(x,y-5);c.lineTo(x+4,y);c.lineTo(x,y+5);c.lineTo(x-4,y);c.closePath();c.fill();}
+ if($("mapFlights").checked)for(const tw of launchTowers){const x=px(tw.x),y=py(tw.z);c.fillStyle="#18253f";c.beginPath();c.arc(x,y,5.4,0,Math.PI*2);c.fill();c.fillStyle="#7de6ef";c.font="bold 11px Arial";c.textAlign="center";c.fillText("↑",x,y+3.6);}
+ if($("mapRelics").checked)for(const relic of journeyRelics){if(state.journey.fragments[relic.id])continue;const x=px(relic.x),y=py(relic.z);c.fillStyle="#ffe1a1";c.beginPath();c.moveTo(x,y-5);c.lineTo(x+4,y);c.lineTo(x,y+5);c.lineTo(x-4,y);c.closePath();c.fill();}
  c.fillStyle="#dbc2fa";c.font="10px Arial";c.textAlign="right";
  c.fillText("✦ CLIMB · ↑ FLIGHT · ◆ RELIC",337,29);
  // Each ✦ marks one 30-stage regional tower; no duplicate parkour icons.
@@ -4281,7 +4313,7 @@ function drawWorldMap(){
  c.beginPath();c.arc(x,z,4.4,0,Math.PI*2);c.fillStyle="#ffffff";c.fill();
  c.restore();
  c.textAlign="center";c.font="11px Arial";c.fillStyle="#bdb3d2";
- c.fillText("M to close  •  Your position is white",180,352);
+ c.fillText(biomeAt(player.position.x,player.position.z)+"  ·  M to close",180,352);
 }
 
 // Start on the front of the raised plaza rather than inside the crystal.
@@ -5758,7 +5790,7 @@ let yaw = 0,
     walkPhase = 0,
     onGround = true;
 window.addEventListener("keydown", e => {
-    if(menuOpen||e.target?.matches?.("input,textarea,select,[contenteditable]")||$("questPanel").classList.contains("open")||$("inventory").classList.contains("open")||$("settingsPanel").classList.contains("open"))return;
+    if(menuOpen||!mapWindow.hidden||e.target?.matches?.("input,textarea,select,[contenteditable]")||$("questPanel").classList.contains("open")||$("inventory").classList.contains("open")||$("settingsPanel").classList.contains("open"))return;
     if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();
     keys[e.code] = true;
     if(activeAdventure?.paused){
@@ -6319,7 +6351,7 @@ function refreshJourney(){
 }
 function toggleJourney(){
  if(questPanel.classList.contains("open")){questPanel.classList.remove("open");return;}
- $("inventory").classList.remove("open");$("settingsPanel").classList.remove("open");
+ closeWorldMap();$("inventory").classList.remove("open");$("settingsPanel").classList.remove("open");
  for(const k of Object.keys(keys))keys[k]=false;
  if(document.pointerLockElement)document.exitPointerLock?.();
  questPanel.classList.add("open");refreshJourney();
@@ -6359,6 +6391,7 @@ function updateJourney(t){
  }
  if(changed){save();refreshJourney();}else if(questPanel.classList.contains("open")&&frameN%30===0)refreshJourney();
 }
+document.addEventListener("keydown",e=>{if(!menuOpen&&e.code==="KeyH"&&!e.repeat&&!e.target?.matches?.("input,textarea,select,[contenteditable]")){hudPrefs.focus=!hudPrefs.focus;applyHudPrefs();save();}});
 function updateTitleStats(){
  const c=journeyCounts();
  $("titleStats").textContent=state.rolls.toLocaleString()+" rolls · "+c.owned.toLocaleString()+" auras · "+c.fragments+"/6 fragments"+(state.journey.completed?" · ASCENDED":"");
@@ -6370,7 +6403,7 @@ function showMainMenu(){
  auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";
  clearTimeout(revealTimer);$("reveal").classList.remove("show","tease","cinematic");
  for(const id of ["questPanel","inventory","settingsPanel"])$(id).classList.remove("open");
- mapPanel.style.display="none";clearGameKeys();
+ closeWorldMap();clearGameKeys();
  if(document.pointerLockElement)document.exitPointerLock?.();
  menuOpen=true;document.body.classList.add("title-open");$("titleScreen").hidden=false;$("titleInfo").hidden=true;updateTitleStats();save();
 }
@@ -6417,7 +6450,7 @@ function loadChosenProfile(){
 }
 $("titlePlay").onclick=openSlots;$("titleMenuButton").onclick=showMainMenu;
 $("titleControls").onclick=()=>{
- const info=$("titleInfo");info.hidden=false;info.innerHTML="<b>CONTROLS</b><br>WASD — Move · Mouse — Look<br>Space — Jump · Shift — Sprint<br>F — Enter a tower · G — Deploy glider from height<br>J — Journey · M — World map<br>Esc — Release mouse · Menu — Return here<br>Roll to discover auras, explore the six realms, and restore the Origin.";
+ const info=$("titleInfo");info.hidden=false;info.innerHTML="<b>CONTROLS</b><br>WASD — Move · Mouse — Look<br>Space — Jump · Shift — Sprint<br>F — Enter a tower · G — Deploy glider from height<br>J — Journey · M — World map · H — Focus HUD<br>Esc — Release mouse · Menu — Return here<br>Roll to discover auras, explore the six realms, and restore the Origin.";
 };
 $("titleOptions").onclick=()=>{
  const info=$("titleInfo");info.hidden=false;info.replaceChildren();
