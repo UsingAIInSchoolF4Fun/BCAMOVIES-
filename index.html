@@ -696,9 +696,11 @@ setInterval(()=>{
   if(owner.style.display!=="none")loadPosts();
 },5000);
 
+const ownerIdentityDigests=["5a6f447f2940bc7cda9215c99f8ff973cf401dc778d1507c8c6455f153ba7683","4533845f4e72cf39a47de064d452af6da58967490e1ec9f967aea755586ae7d2"];
+async function bcaIsOwner(email){if(!email)return false;try{const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(email.trim().toLowerCase()));return ownerIdentityDigests.includes(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join(""));}catch{return false;}}
 async function applyMoviePermissions(){
   const {data}=await sb.auth.getSession();
-  const isOwner=["jonathan.pollard@bcaroyals.com","jonathanspollard11@gmail.com"].includes((data.session?.user?.email||"").toLowerCase());
+  const isOwner=await bcaIsOwner(data.session?.user?.email);
   const vm=document.getElementById("viewMode");if(vm){vm.textContent=isOwner?"OWNER MODE":"VIEWER MODE";vm.style.color=isOwner?"#86efac":"#fda4af";}
   try{
     const d=movies.contentDocument;if(!d)return;
@@ -820,7 +822,7 @@ movies.addEventListener("load",()=>{watchMoviePage();setTimeout(watchMoviePage,5
 sb.auth.onAuthStateChange(()=>setTimeout(watchMoviePage,0));
 async function refreshCommunityAuth(){const {data}=await sb.auth.getSession();const u=(typeof bcaGuestMode!=="undefined"&&bcaGuestMode)?null:data.session?.user;document.getElementById("communityAuth").classList.toggle("hidden",!!u);const local=bcaLocalProfile();
  document.getElementById("communityUser").classList.toggle("hidden",!(u||local));
- if(u||local)document.getElementById("cWho").textContent="Chatting as "+(local?.name||(u.user_metadata?.display_name||u.email));
+ if(u||local)document.getElementById("cWho").textContent="Chatting as "+((await bcaIsOwner(u?.email))?"Owner":(local?.name||(u?.user_metadata?.display_name||"Movie Fan")));
  document.getElementById("cLogout").style.display=local?"none":"";
  bcaPublishPresence().catch(()=>{});}
 document.getElementById("cSignup").onclick=async()=>{const email=document.getElementById("cEmail").value.trim(),password=document.getElementById("cPass").value,name=document.getElementById("cName").value.trim();const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name||"Movie Fan"}}});document.getElementById("cAuthMsg").textContent=error?friendlyAuthError(error):"If this is a new email, check your inbox to confirm it. Already registered? Use Log In instead; the Owner Dashboard uses the same account.";if(data.user&&!error)refreshCommunityAuth();};
@@ -842,7 +844,7 @@ document.getElementById("cSend").onclick=async()=>{
    u=result.data.user;
   }
   if(!u)throw Error("No chat session");
-  const row={user_id:u.id,display_name:local?.name||(u.user_metadata?.display_name||"Movie Fan"),message,type:document.getElementById("cType").value};
+  const row={user_id:u.id,display_name:(await bcaIsOwner(u.email))?"Owner":(local?.name||(u.user_metadata?.display_name||"Movie Fan")),message,type:document.getElementById("cType").value};
   const {error}=await sb.from("community_messages").insert(row);
   if(error)throw error;
   status.textContent="Posted!";document.getElementById("cMessage").value="";loadCommunity();
@@ -1312,7 +1314,7 @@ async function bcaPublishPresence(){
  const local=bcaGuestMode?bcaLocalProfile():null;
  const id=user?.id||local?.id||"guest-"+bcaPresenceTabId;
  const avatar=local?(localStorage.getItem("bca-player-"+local.id+"-avatar")||defaultAvatar):user?(localStorage.getItem("bca-player-"+user.id+"-avatar")||defaultAvatar):defaultAvatar;
- const name=local?.name||(user?(user.user_metadata?.display_name||user.email?.split("@")[0]||"Movie Fan"):"Guest");
+ const name=(await bcaIsOwner(user?.email))?"Owner":(local?.name||(user?(user.user_metadata?.display_name||"Movie Fan"):"Guest"));
  const seconds=Number(localStorage.getItem("bca-player-"+id+"-seconds")||0);
  await bcaPresenceChannel.track({id,name,avatar,seconds:Math.max(0,seconds),tab:bcaPresenceTabId,updated:Date.now()});
 }
@@ -1346,9 +1348,9 @@ async function syncProfile(){
  const {data}=await sb.auth.getSession(),u=bcaGuestMode?null:data.session?.user;
  const local=bcaGuestMode?bcaLocalProfile():null;
  bcaProfileKey=u?"bca-player-"+u.id:local?"bca-player-"+local.id:null;
- document.getElementById("profileName").textContent=local?.name||(u?(u.user_metadata?.display_name||u.email?.split("@")[0]||"Movie Fan"):"Guest Player");
- document.getElementById("profileEmail").textContent=local?"Saved on this browser · No email required":u?u.email:"Sign in to unlock chat and your profile";
- document.getElementById("profileUsername").value=local?.name||(u?(u.user_metadata?.display_name||""):"");
+ document.getElementById("profileName").textContent=(await bcaIsOwner(u?.email))?"Owner":(local?.name||(u?(u.user_metadata?.display_name||"Movie Fan"):"Guest Player"));
+ document.getElementById("profileEmail").textContent=local?"Saved on this browser · No email required":u?((await bcaIsOwner(u.email))?"Owner account":u.email):"Sign in to unlock chat and your profile";
+ document.getElementById("profileUsername").value=(await bcaIsOwner(u?.email))?"Owner":(local?.name||(u?(u.user_metadata?.display_name||""):""));
  document.querySelector(".profile-rename").style.display=(u||local)?"block":"none";
  document.getElementById("profileAvatar").src=(bcaProfileKey&&localStorage.getItem(bcaProfileKey+"-avatar"))||defaultAvatar;
  document.getElementById("navProfileAvatar").src=document.getElementById("profileAvatar").src;
@@ -1359,7 +1361,7 @@ async function syncProfile(){
  guestNotice.style.display=(u||local)?"none":"block";
  document.getElementById("communityAuth").classList.toggle("hidden",!!u);
  document.getElementById("communityUser").classList.toggle("hidden",!(u||local));
- if(u||local)document.getElementById("cWho").textContent="Chatting as "+(local?.name||(u.user_metadata?.display_name||u.email));
+ if(u||local)document.getElementById("cWho").textContent="Chatting as "+((await bcaIsOwner(u?.email))?"Owner":(local?.name||(u?.user_metadata?.display_name||"Movie Fan")));
  document.getElementById("cLogout").style.display=local?"none":"";
 }
 profileBtn.onclick=()=>{profilePanel.hidden=!profilePanel.hidden;profileBtn.setAttribute("aria-expanded",String(!profilePanel.hidden));if(!profilePanel.hidden)syncProfile()};

@@ -13,6 +13,9 @@ const cors = {
 const json = (status: number, data: unknown) =>
   new Response(JSON.stringify(data), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
+const ownerIdentityDigests=["5a6f447f2940bc7cda9215c99f8ff973cf401dc778d1507c8c6455f153ba7683","4533845f4e72cf39a47de064d452af6da58967490e1ec9f967aea755586ae7d2"];
+async function bcaIsOwner(email?: string | null){if(!email)return false;try{const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(email.trim().toLowerCase()));return ownerIdentityDigests.includes(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join(""));}catch{return false;}}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "GET") return json(405, { error: "Method not allowed" });
@@ -25,7 +28,7 @@ Deno.serve(async (req) => {
   const publicClient = createClient(url, anon, { auth: { persistSession: false } });
   const { data: userData, error: authError } = await publicClient.auth.getUser(auth.slice(7));
   if (authError || !userData.user) return json(401, { error: "Invalid session" });
-  if (!["jonathan.pollard@bcaroyals.com", "jonathanspollard11@gmail.com"].includes(userData.user.email?.toLowerCase() || "")) {
+  if (!(await bcaIsOwner(userData.user.email))) {
     return json(403, { error: "Owner access only" });
   }
   const admin = createClient(url, serviceRole, { auth: { persistSession: false } });
@@ -36,8 +39,8 @@ Deno.serve(async (req) => {
       if (error) throw error;
       for (const u of data.users) {
         accounts.push({
-          username: String(u.user_metadata?.display_name || u.email?.split("@")[0] || "Movie Fan"),
-          email: u.email || "",
+          username: (await bcaIsOwner(u.email)) ? "Owner" : String(u.user_metadata?.display_name || "Movie Fan"),
+          email: (await bcaIsOwner(u.email)) ? "" : (u.email || ""),
           created_at: u.created_at,
         });
       }
