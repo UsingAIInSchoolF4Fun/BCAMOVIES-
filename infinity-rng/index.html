@@ -205,6 +205,7 @@ function buildRollTable(boost = BASE_BOOST) {
         sum += weights[i] / total;
         cumulative[i] = sum
     }
+    cumulative[cumulative.length - 2] = 1;
     cumulative[cumulative.length - 1] = 1;
     return {
         weights,
@@ -5001,6 +5002,31 @@ renderAura = () => {
             }
             for (let i = 0; i < 12; i++) spike(Math.sin(i * 2.4) * 1.5, 2.1, Math.cos(i * 2.4) * 1.5, 1.8);
             break;
+        case "Infinity Ascendant": {
+            // Six orbiting realm crystals, gold celestial crown and flowing infinity seal.
+            orbitParticles(90,"shard",2.2);
+            const gold=new T.MeshStandardMaterial({color:0xffd786,emissive:0xffb33d,emissiveIntensity:1.25,metalness:.55,roughness:.24});
+            const seal=new T.Group();aura.add(seal);seal.position.y=.28;
+            for(const side of [-1,1]){
+              const loop=new T.Mesh(new T.TorusGeometry(1.2,.075,8,48),gold);
+              loop.rotation.x=Math.PI/2;loop.position.x=side*1.05;seal.add(loop);
+            }
+            part(seal,"ascensionSeal");
+            const crown=new T.Group();crown.position.y=4.65;aura.add(crown);
+            const halo=new T.Mesh(new T.TorusGeometry(1.15,.075,8,48),gold);
+            halo.rotation.x=Math.PI/2;crown.add(halo);
+            for(let j=0;j<8;j++){
+              const gem=new T.Mesh(new T.OctahedronGeometry(.20,0),gold);
+              const angle=j*Math.PI/4;gem.position.set(Math.cos(angle)*1.15,.18,Math.sin(angle)*1.15);gem.scale.y=2.5;crown.add(gem);
+            }
+            part(crown,"ascensionCrown");
+            for(let j=0;j<6;j++){
+              const color=ASCENSION_REGIONS[j].color;
+              const m=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.35,metalness:.3,roughness:.22});
+              const gem=new T.Mesh(new T.OctahedronGeometry(.42,0),m);gem.scale.y=1.8;aura.add(gem);part(gem,"ascensionGem",j);
+            }
+            break;
+        }
         case "INFINITY":
             orbitParticles(260, "shard", 2.7);
             for (let i = 0; i < 8; i++) {
@@ -5234,8 +5260,10 @@ function finishBiomeTrial(course){
  trialWinPanel.style.whiteSpace="pre-line";
  trialNotification(text);
  // Display a special mini-roll animation without blocking the underlying game.
+ if(busy||auto)return;
  const time=performance.now(),duration=1250;
  const frame=(now)=>{
+  if(busy||auto)return;
   const progress=(now-time)/duration;
   if(progress<1){
    const idx=Math.floor(now/110)%4;
@@ -5490,7 +5518,7 @@ let yaw = 0,
     walkPhase = 0,
     onGround = true;
 window.addEventListener("keydown", e => {
-    if(e.target?.matches?.("input,textarea,select,[contenteditable]")||$("questPanel").classList.contains("open"))return;
+    if(e.target?.matches?.("input,textarea,select,[contenteditable]")||$("questPanel").classList.contains("open")||$("inventory").classList.contains("open")||$("settingsPanel").classList.contains("open"))return;
     if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();
     keys[e.code] = true;
     if(activeAdventure?.paused){
@@ -5896,6 +5924,14 @@ function animate() {
             o.rotation.y=t*1.25+i;
             o.rotation.z=Math.sin(t+i)*.48;
             o.scale.setScalar(.76+Math.sin(t*2.4+i)*.18);
+        } else if(kind==="ascensionGem"){
+            const a=t*.60+i*Math.PI/3;
+            o.position.set(Math.cos(a)*2.65,2.3+Math.sin(t*1.5+i)*.78,Math.sin(a)*2.65);
+            o.rotation.y=-t*.8+i;o.rotation.z=.22*Math.sin(t+i);
+        } else if(kind==="ascensionSeal"){
+            o.rotation.y=t*.24;o.scale.setScalar(1+.08*Math.sin(t*2));
+        } else if(kind==="ascensionCrown"){
+            o.rotation.y=-t*.35;o.position.y=4.65+.15*Math.sin(t*1.6);
         } else if (kind === "ring") {
             o.rotation.z += dt * (.12 + auraTier*.075 + i*.018);
             o.rotation.y += dt * .18;
