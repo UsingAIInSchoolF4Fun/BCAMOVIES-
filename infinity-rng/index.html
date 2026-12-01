@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V22.1 THE MERCHANT</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V22.2 CROSSROADS</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -148,7 +148,9 @@ body.focus-hud .location,body.focus-hud #rollHistory,body.focus-hud .hint,body.f
 #creditGain{position:fixed;z-index:7;left:50%;bottom:152px;transform:translateX(-50%);pointer-events:none;opacity:0;color:#ffe4a0;font-size:15px;font-weight:900;text-shadow:0 2px 10px #000}#creditGain.earned{animation:creditRise 1.25s ease-out both}
 @keyframes creditRise{0%{opacity:0;transform:translate(-50%,8px) scale(.85)}18%{opacity:1;transform:translate(-50%,-4px) scale(1.12)}65%{opacity:1}100%{opacity:0;transform:translate(-50%,-35px)}}
 body.reduce-motion #creditGain.earned{animation:none}#merchantPrompt:not([hidden]){animation:merchantPromptIn .2s ease-out both}@keyframes merchantPromptIn{from{opacity:0}to{opacity:1}}
-</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V22.1 — THE MERCHANT</div><p>Beyond the Origin, six fractured realms hold the secrets of infinity. Discover your aura. Find your own destiny.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 REALMS · 2,089 AURAS · ONE ORIGIN</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="creditGain" aria-hidden="true"></div><div id="tutorialPanel" hidden></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V22.1 · THE MERCHANT</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="settingsButton" title="Settings and redeem codes">⚙ Settings</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="all">All auras</option><option value="missing">Missing</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
+#merchantPanel[data-store="shop"]{--store:#e8be72;border-color:#e8be72}#merchantPanel[data-store="upgrades"]{--store:#8bd8ef;border-color:#8bd8ef}.merchant-category{font-size:10px;letter-spacing:.14em;color:var(--store);margin:12px 0}.merchant-emblem{width:48px;height:48px;border:1px solid var(--store);background:#1f243a;display:grid;place-items:center;border-radius:8px;color:var(--store);font-weight:800;font-size:13px;flex-shrink:0}.merchant-row button{background:#273047;border:1px solid var(--store)}.upgrade-progress{height:4px;margin-top:8px;background:#34384c;border-radius:4px;overflow:hidden}.upgrade-progress span{display:block;height:100%;background:var(--store);border-radius:4px}
+#waypoint{position:fixed;z-index:6;top:64px;left:50%;transform:translateX(-50%);background:#13192ce8;border:1px solid #c4aeef77;border-radius:7px;padding:6px 10px;font-size:11px;display:flex;align-items:center;gap:8px;pointer-events:none}#waypoint[hidden]{display:none}#waypointArrow{display:inline-block;color:#ffe2a0;font-size:17px;line-height:1}#mapDestination{background:#1e2740;color:#f4edff;padding:6px;border:1px solid #8f7ca4;border-radius:5px;max-width:65%;font:inherit}#mapNav{display:flex;gap:7px;align-items:center;margin:6px 0;font-size:11px}#mapNav button{padding:5px 8px;font-size:10px}
+</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V22.2 — CROSSROADS</div><p>Beyond the Origin, six fractured realms hold the secrets of infinity. Discover your aura. Find your own destiny.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 REALMS · 2,089 AURAS · ONE ORIGIN</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="tutorialPanel" hidden></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V22.2 · CROSSROADS</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="settingsButton" title="Settings and redeem codes">⚙ Settings</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="all">All auras</option><option value="missing">Missing</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>⚙ Settings</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
  <h3>DISPLAY</h3>
@@ -158,6 +160,7 @@ body.reduce-motion #creditGain.earned{animation:none}#merchantPrompt:not([hidden
  <label class="settings-line"><input type="checkbox" id="settingParkour"> Show parkour tracker</label>
  <label class="settings-line"><input type="checkbox" id="settingAuraFX" checked> Detailed aura effects and poses</label>
  <label class="settings-line"><input type="checkbox" id="settingPerformance"> Performance Mode (less lag)</label>
+ <label class="settings-line"><input type="checkbox" id="settingShadows"> Dynamic shadows</label>
  <label class="settings-line"><input type="checkbox" id="settingSound"> Sound effects</label>
  <label class="settings-line"><input type="checkbox" id="settingReduced"> Reduced motion</label>
  <label class="settings-line"><input type="checkbox" id="settingFocus"> Focus HUD (hide exploration details)</label>
@@ -418,6 +421,7 @@ const hudPrefs={
     sound:stored.hudPrefs?.sound===true,
     reduced:stored.hudPrefs?.reduced===true,
     focus:stored.hudPrefs?.focus===true,
+    shadows:stored.hudPrefs?.shadows!==false,
     history:stored.hudPrefs?.history===true,
     performance: stored.hudPrefs?.performance??!!(navigator.deviceMemory&&navigator.deviceMemory<=4)
 };
@@ -564,14 +568,14 @@ function applyHudPrefs(){
     $("settingTips").checked=hudPrefs.tips;
     $("settingParkour").checked=hudPrefs.parkour;
     $("settingAuraFX").checked=hudPrefs.auraFX;
-    $("settingPerformance").checked=hudPrefs.performance;
+    $("settingPerformance").checked=hudPrefs.performance;$("settingShadows").checked=hudPrefs.shadows;
     $("settingSound").checked=hudPrefs.sound;$("settingReduced").checked=hudPrefs.reduced;
     document.body.classList.toggle("reduce-motion",hudPrefs.reduced);
 }
 const settingsFields=[["settingCompact","compact"],["settingCoords","coords"],
-    ["settingTips","tips"],["settingParkour","parkour"],["settingAuraFX","auraFX"],["settingPerformance","performance"],["settingSound","sound"],["settingReduced","reduced"],["settingFocus","focus"],["settingHistory","history"]];
+    ["settingTips","tips"],["settingParkour","parkour"],["settingAuraFX","auraFX"],["settingPerformance","performance"],["settingShadows","shadows"],["settingSound","sound"],["settingReduced","reduced"],["settingFocus","focus"],["settingHistory","history"]];
 for(const [id,key] of settingsFields){
-    $(id).addEventListener("change",()=>{hudPrefs[key]=$(id).checked;applyHudPrefs();save();if(key==="auraFX"||key==="reduced")renderAura();if(key==="sound"&&hudPrefs.sound)gameSound("fragment");if(key==="performance")applyPerformanceMode();});
+    $(id).addEventListener("change",()=>{hudPrefs[key]=$(id).checked;applyHudPrefs();save();if(key==="auraFX"||key==="reduced")renderAura();if(key==="sound"&&hudPrefs.sound)gameSound("fragment");if(key==="performance"||key==="shadows")applyPerformanceMode();});
 }
 applyHudPrefs();
 function organizeSettings(){
@@ -784,7 +788,7 @@ const lowPowerDevice=!!(navigator.deviceMemory&&navigator.deviceMemory<=4);
 let renderScale=Math.min(devicePixelRatio,hudPrefs.performance?.85:lowPowerDevice?1:1.18);
 renderer.setPixelRatio(renderScale);
 renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = !lowPowerDevice&&!hudPrefs.performance;
+renderer.shadowMap.enabled = hudPrefs.shadows;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 function applyPerformanceMode(){
@@ -792,7 +796,8 @@ function applyPerformanceMode(){
  renderScale=Math.min(devicePixelRatio,requested);
  renderer.setPixelRatio(renderScale);
  renderer.setSize(innerWidth,innerHeight);
- renderer.shadowMap.enabled=!lowPowerDevice&&!hudPrefs.performance;
+ renderer.shadowMap.enabled=hudPrefs.shadows;
+ const shadowSize=hudPrefs.performance||lowPowerDevice?512:1536;if(sun.shadow.mapSize.x!==shadowSize){sun.shadow.mapSize.set(shadowSize,shadowSize);sun.shadow.map?.dispose();sun.shadow.map=null;}
  renderer.shadowMap.needsUpdate=true;
  // Rebuild only the equipped aura with the cheaper particle budget.
  if(typeof renderAura==="function")renderAura();
@@ -802,7 +807,7 @@ renderer.outputEncoding = T.sRGBEncoding;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;
 document.body.prepend(renderer.domElement);
-scene.add(new T.HemisphereLight(0x9bbbd2, 0x263c38, 0.43));
+scene.add(new T.HemisphereLight(0x9bbbd2, 0x263c38, 0.33));
 const sun = new T.DirectionalLight(0xffd4a8, 1.05);
 sun.position.set(-80, 150, 90);
 sun.castShadow = true;
@@ -818,14 +823,14 @@ scene.add(sun.target); // moving shadow frustum stays with the player.
 const skylineRim=new T.DirectionalLight(0x8aaad9,.18);
 skylineRim.position.set(155,85,-140);
 skylineRim.castShadow=false;scene.add(skylineRim);
-const ambient = new T.AmbientLight(0x68708a, 0.21);
+const ambient = new T.AmbientLight(0x68708a, 0.14);
 scene.add(ambient);
 scene.background.setHex(0x415574);
 scene.fog.color.setHex(0x667a8b);
 sun.color.setHex(0xffca9b);
-sun.intensity = 1.07;
+sun.intensity = 1.22;
 sun.position.set(-110,130,78);
-sun.shadow.mapSize.set(lowPowerDevice?512:1536,lowPowerDevice?512:1536);
+sun.shadow.mapSize.set(hudPrefs.performance||lowPowerDevice?512:1536,hudPrefs.performance||lowPowerDevice?512:1536);sun.shadow.normalBias=.035;
 renderer.toneMappingExposure = .88;
 
 // A continuous painted twilight sky replaces the featureless solid horizon.
@@ -2050,7 +2055,14 @@ function buildSpawnHub(){
   box(w,.12,2.85,paving,root,0,y+.03,z);
   box(w,.09,.17,trim,root,0,y+.1,z+1.38);
  }
- box(24,.22,26,paving,root,0,.05,59);
+ // Solid foundations beneath the approach and raised galleries.
+ function groundPaving(x,z,w,d,upper,mat=paving){
+  const samples=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)samples.push((ground((x+i*w/2)*hubScale,(z+j*d/2)*hubScale)-base)/hubY);
+  const low=Math.min(...samples)-.22,depth=Math.max(.20,upper-low);
+  box(w,depth,d,edge,root,x,upper-depth/2,z);box(w,.10,d,mat,root,x,upper+.05,z);
+ }
+ for(let i=0;i<13;i++){const z=47+i*2,upper=Math.max((ground(0,z*hubScale)-base)/hubY+.07,1.21*(1-i/12));groundPaving(0,z,24,2.06,upper);}
+
  for(const side of [-1,1]){
   box(.9,2.1,17.5,stone,root,side*13.5,1.1,36.5);
   box(.42,.18,17.7,trim,root,side*13.5,2.2,36.5);
@@ -2187,8 +2199,11 @@ function buildSpawnHub(){
  // porch counters, warm lit windows, readable neon signs.
  function shopBuilding(x,label){
   const g=new T.Group();g.position.set(x,.35,-6);root.add(g);
+  const shop=label==="SHOP",accent=shop?0xe4b759:0x75c8e4,accentMat=material(accent,.45,accent,.16),roofMat=slate.clone();roofMat.color.setHex(shop?0xd7b18c:0x9ecde8);
   const baseY=(ground(x*hubScale,-6*hubScale)-base)/hubY+.05;g.position.y=baseY;
-  box(23,1.1,17,edge,g,0,.55,0);
+  groundPaving(x,-6,24,18,baseY+.10);box(23,1.1,17,edge,g,0,.55,0);
+  for(let z=6;z<25;z+=2)groundPaving(x,z,8,2.06,(ground(x*hubScale,z*hubScale)-base)/hubY+.08);
+  box(18,.42,4.6,accentMat,g,0,1.25,10);for(let i=0;i<4;i++)box(10-i*.35,.25,1.3,stone,g,0,.15+i*.25,14.8-i*1.1);
   box(21.5,8.1,15.5,plaster,g,0,5.4,0);
   for(const sx of [-1,1]){
    box(.75,9,.82,timber,g,sx*10.7,5.6,7.9);
@@ -2209,7 +2224,7 @@ function buildSpawnHub(){
   box(3.9,5.15,.3,timber,g,0,4.0,8.29);
   box(2.8,3.7,.12,material(0x371f3c,.5),g,0,3.8,8.48);
   for(const side of [-1,1]){
-   const roof=box(13.5,.72,19.9,slate,g,side*5.6,11,0);
+   const roof=box(13.5,.72,19.9,roofMat,g,side*5.6,11,0);
    roof.rotation.z=-side*.53;
    box(.65,12.3,.65,timber,g,side*7,6.1,8.5);
    box(.6,3.4,.6,timber,g,side*10.5,1.9,10.8);
@@ -2217,23 +2232,25 @@ function buildSpawnHub(){
   }
   cyl(.45,.5,19.8,timber,g,0,14.1,0,6).rotation.x=Math.PI/2;
   box(21,.4,5.5,timber,g,0,8.25,10.8);
-  box(21,.28,5.5,violet,g,0,8.48,10.8);
+  box(21,.28,5.5,accentMat,g,0,8.48,10.8);
+  for(let i=0;i<7;i++){const px=(i-3)*2.8;box(1.3,.09,4.6,i%2?accentMat:edge,g,px,8.65,10.8);}
+  for(const sx of [-1,1]){box(2.5,5,.24,accentMat,g,sx*9.8,5,8.51);box(1.8,4.1,.12,edge,g,sx*9.8,5,8.67);const emblem=mesh(new T.OctahedronGeometry(.65),accentMat,g,sx*9.8,5.1,8.82);emblem.scale.y=1.45;}
   box(18,.35,3.2,timber,g,0,3.1,10.5);
+  for(const px of [-7,7])box(.72,2.4,.72,timber,g,px,1.9,10.5);
   for(let i=0;i<6;i++){
    const px=-7.7+i*3.05;
    box(1.85,1.0,1.7,edge,g,px,4.05,10.5);
-   let gem=mesh(new T.OctahedronGeometry(.52,0),i%2?cyan:glow,g,px,4.9,10.5);
+   let gem=mesh(new T.OctahedronGeometry(.52,0),shop?(i%2?goldLight:accentMat):(i%2?cyan:accentMat),g,px,4.9,10.5);
    gem.scale.y=1.7;
   }
   // Legible, illuminated sign on the front gable.
   const signCanvas=document.createElement("canvas");signCanvas.width=512;signCanvas.height=192;
   const c=signCanvas.getContext("2d");c.clearRect(0,0,512,192);
-  c.textAlign="center";c.shadowColor="#ab58ff";c.shadowBlur=23;
-  c.font="bold 104px Arial";c.fillStyle="#e5bdff";c.fillText("∞",256,85);
-  c.font=label==="UPGRADES"?"bold 58px Arial":"bold 80px Arial";
-  c.fillStyle="#ffffff";c.shadowBlur=19;c.fillText(label,256,164);
+  c.fillStyle="#111827";c.fillRect(3,4,506,184);c.strokeStyle=shop?"#edc46e":"#98e1fa";c.lineWidth=7;c.strokeRect(7,8,498,176);
+   c.textAlign="center";c.fillStyle=shop?"#ffe1a0":"#a4eaff";c.font="bold 35px Arial";c.fillText(shop?"LUCK BOOSTS":"PERMANENT LUCK",256,48);
+   c.font=shop?"bold 87px Arial":"bold 69px Arial";c.fillStyle="#ffffff";c.fillText(shop?"SHOP":"UPGRADES",256,133);c.font="bold 22px Arial";c.fillText("APPROACH · PRESS F",256,167);
   const signTex=new T.CanvasTexture(signCanvas);signTex.encoding=T.sRGBEncoding;
-  const sign=mesh(new T.PlaneGeometry(13.5,5.1),new T.MeshBasicMaterial({map:signTex,transparent:true,depthWrite:false,side:T.DoubleSide}),g,0,11.3,10.6);
+  const sign=mesh(new T.PlaneGeometry(17,6.3),new T.MeshBasicMaterial({map:signTex,transparent:true,depthWrite:false,side:T.DoubleSide}),g,0,11.3,10.6);
   sign.castShadow=false;
   const lamp=new T.PointLight(0xffb36d,1.5,22,2);lamp.position.set(0,6,9);g.add(lamp);
   // Beds and trimmed shrubs are placed in matching pairs, away from walkways.
@@ -2247,8 +2264,8 @@ function buildSpawnHub(){
  shopBuilding(-55,"SHOP");shopBuilding(55,"UPGRADES");
  // Keep the character out of the fountain and building walls.
  registerCollider(0,-4*hubScale,8.1*hubScale,24);
- registerCollider(-55*hubScale,-6*hubScale,13.5*hubScale,22);
- registerCollider(55*hubScale,-6*hubScale,13.5*hubScale,22);
+ registerBoxCollider(-55*hubScale,-6*hubScale,22*hubScale,16*hubScale,22);
+ registerBoxCollider(55*hubScale,-6*hubScale,22*hubScale,16*hubScale,22);
 
  // Removed unsupported rear decorative falls and puddles. These appeared to
  // start out of nowhere beside shops, separate from the mountain-fed river.
@@ -2293,6 +2310,7 @@ function buildSpawnHub(){
    const px=(i-5)*1.25;
    const plank=box(1.19,.34,8.5,timber,bridgeGroup,px,1.08+Math.cos(px/6.4*Math.PI/2)*.24,0);
    plank.rotation.z=.008*Math.sin(i*2);
+    if(i%2===0)for(const pz of [-3.1,3.1]){const low=(ground((cx+px)*hubScale,(cz+pz)*hubScale)-base)/hubY-bridgeGroup.position.y-.3,high=1.05;const depth=Math.max(.25,high-low);box(.65,depth,.65,stone,bridgeGroup,px,high-depth/2,pz);}
   }
   for(const front of [-1,1]){
    for(const px of [-5.6,-2.8,0,2.8,5.6]){
@@ -2310,8 +2328,7 @@ function buildSpawnHub(){
  // Both are walkable, mirrored, and deliberately leave a generous main avenue.
  for(const side of [-1,1]){
   const tx=side*45;
-  box(25.5,2.5,30,edge,root,tx,1.25,10);
-  box(25.5,.22,30,paving,root,tx,2.52,10);
+  groundPaving(tx,10,25.5,30,2.63);
   box(25.8,.2,.42,trim,root,tx,2.64,25);
   for(const zz of [-1,21]){
    for(const dx of [-9,9]){
@@ -2337,8 +2354,7 @@ function buildSpawnHub(){
   }
  }
  // Wider central arrival courtyard extends out toward the long main road.
- box(34,1.05,24,edge,root,0,.53,49);
- box(33.7,.15,23.6,paving,root,0,1.14,49);
+ groundPaving(0,49,34,24,1.29);
  for(const side of [-1,1]){
   for(const zz of [38,46,56]){
    const bx=side*16.5;
@@ -2874,7 +2890,8 @@ function hubWalkHeight(x,z){
  if(Math.abs(Math.abs(lx)-45)<12.55&&lz>-4.6&&lz<25.1)
   return base+2.63*Y;
  if(Math.abs(lx)<16.8&&lz>37.1&&lz<60.8)
-  return base+1.29*Y;
+  return base+1.39*Y;
+ if(Math.abs(lx)<12&&lz>=60.8&&lz<72.1){const i=Math.max(0,Math.min(12,Math.round((lz-47)/2))),zz=47+i*2;return Math.max(ground(0,zz*S)+.17*Y,base+(1.21*(1-i/12)+.1)*Y);}
  // The broad six-step entrance, aligned with its physical stone geometry.
  if(Math.abs(lx)<12.4&&lz>=28.6&&lz<46.1){
   const step=Math.max(0,Math.min(5,Math.floor((45.5-lz)/2.65)));
@@ -4280,6 +4297,7 @@ const mapPanel=document.createElement("canvas");
 mapPanel.width=mapPanel.height=720;mapPanel.id="worldMapPanel";mapPanel.style.display="none";
 const mapWindow=document.createElement("div");mapWindow.id="mapWindow";mapWindow.hidden=true;mapWindow.setAttribute("role","dialog");mapWindow.setAttribute("aria-label","World map");
 mapWindow.innerHTML='<header><span>WORLD MAP</span><button id="closeMap">Close (M)</button></header><div id="mapFilters"><label><input type="checkbox" id="mapClimbs" checked> Parkour</label><label><input type="checkbox" id="mapFlights" checked> Flight</label><label><input type="checkbox" id="mapRelics" checked> Fragments</label><label><input type="checkbox" id="mapPlaces" checked> Landmarks</label></div>';
+const nav=document.createElement("div");nav.id="mapNav";nav.innerHTML='<label for="mapDestination">Navigate to:</label><select id="mapDestination"><option value="">Choose destination</option></select><button id="clearWaypoint">Clear</button>';mapWindow.appendChild(nav);
 mapWindow.appendChild(mapPanel);const legend=document.createElement("div");legend.id="mapLegend";legend.textContent="White: You  ·  Square: Parkour  ·  Cyan: Flight  ·  Gold: Fragment";mapWindow.appendChild(legend);document.body.appendChild(mapWindow);
 const mapCtx=mapPanel.getContext("2d");let mapBiomeCache=null;
 function closeWorldMap(){mapPanel.style.display="none";mapWindow.hidden=true;}
@@ -4287,7 +4305,7 @@ function toggleWorldMap(){
  if(!mapWindow.hidden){closeWorldMap();return;}
  if(menuOpen)return;
  closeMerchant();for(const id of ["inventory","settingsPanel","questPanel"])$(id).classList.remove("open");
- clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();mapPanel.style.display="block";mapWindow.hidden=false;drawWorldMap();updateTutorial("map");
+ clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();mapPanel.style.display="block";mapWindow.hidden=false;populateDestinations();drawWorldMap();updateTutorial("map");
 }
 $("closeMap").onclick=closeWorldMap;
 for(const id of ["mapClimbs","mapFlights","mapRelics","mapPlaces"])$(id).onchange=drawWorldMap;
@@ -4296,6 +4314,10 @@ document.addEventListener("keydown",e=>{
  if(e.target?.matches?.("input,textarea,select,[contenteditable]"))return;
  if(!menuOpen&&e.code==="KeyM"&&!e.repeat)toggleWorldMap();
 });
+let waypoint=null;
+function populateDestinations(){const select=$("mapDestination");select.replaceChildren(new Option("Choose destination",""));const points=[{name:"Origin hub",x:0,z:35},{name:"Luck Shop",x:-85.8,z:18},{name:"Upgrade Store",x:85.8,z:18},{name:"Volcano",x:318,z:-210},...adventureCourses.map(t=>({name:t.name+" · Parkour",x:t.entry[0],z:t.entry[1]})),...launchTowers.map(t=>({name:t.name+" · Flight",x:t.x,z:t.z})),...journeyRelics.filter(t=>!state.journey.fragments[t.id]).map(t=>({name:t.name+" · Fragment",x:t.x,z:t.z}))];for(const v of points)select.add(new Option(v.name,JSON.stringify(v)));if(waypoint){const found=[...select.options].find(o=>o.value&&JSON.parse(o.value).name===waypoint.name);if(found)select.value=found.value;}}
+$("mapDestination").onchange=()=>{waypoint=$("mapDestination").value?JSON.parse($("mapDestination").value):null;drawWorldMap();updateWaypoint();};$("clearWaypoint").onclick=()=>{waypoint=null;$("mapDestination").value="";drawWorldMap();updateWaypoint();};
+function updateWaypoint(){const node=$("waypoint");if(!waypoint||menuOpen){node.hidden=true;return;}const dx=waypoint.x-player.position.x,dz=waypoint.z-player.position.z,dist=Math.hypot(dx,dz);if(dist<9){waypoint=null;node.hidden=true;return;}node.hidden=false;const angle=Math.atan2(dx,dz)-Math.atan2(Math.sin(yaw),Math.cos(yaw))-Math.PI;$("waypointArrow").style.transform="rotate("+(-angle*180/Math.PI)+"deg)";$("waypointText").textContent=waypoint.name+" · "+Math.round(dist)+"m";}
 function drawWorldMap(){
  const c=mapCtx,w=360,edge=27,size=306;
  c.setTransform(2,0,0,2,0,0);
@@ -4344,6 +4366,7 @@ function drawWorldMap(){
  c.fillText("✦ CLIMB · ↑ FLIGHT · ◆ RELIC",337,29);
  // Each ✦ marks one 30-stage regional tower; no duplicate parkour icons.
  const x=px(player.position.x),z=py(player.position.z);
+ if(waypoint){c.setLineDash([3,3]);c.strokeStyle="#ffe2a0";c.lineWidth=1.2;c.beginPath();c.moveTo(x,z);c.lineTo(px(waypoint.x),py(waypoint.z));c.stroke();c.setLineDash([]);c.strokeStyle="#fff0c7";c.beginPath();c.arc(px(waypoint.x),py(waypoint.z),7,0,Math.PI*2);c.stroke();}
  c.beginPath();c.arc(x,z,7,0,Math.PI*2);c.fillStyle="#1c1332";c.fill();
  c.beginPath();c.arc(x,z,4.4,0,Math.PI*2);c.fillStyle="#ffffff";c.fill();
  c.restore();
@@ -5945,7 +5968,7 @@ function animate() {
     setWorldUniformTime(skyDomeMaterial,t,'sky');
     for(const mist of mountainMistMaterials)setWorldUniformTime(mist,t,'mountain mist');
     if(!hudPrefs.performance||frameN%2===0){animateBiomeGeometry(t);animateRealmGateBanners(t);animateWaystations(t);animateWaterwheels(t);animateScenicFlocks(t);animateCliffBeacons(t);}
-    handleAdventureInteraction(t);if(frameN%3===0)updateMerchant();
+    handleAdventureInteraction(t);if(frameN%3===0){updateMerchant();updateWaypoint();}
     if(!hudPrefs.reduced&&frameN%2===0)for(const {marker,y} of merchantMarkers){marker.position.y=y+Math.sin(t*1.8)*.45;marker.rotation.y=t*.65;}
     animateCheckpointSignal(dt);
     animateGameLandmarks(t);
@@ -6319,7 +6342,7 @@ function animate() {
 
     if(mapPanel.style.display!=="none"&&frameN%8===0)drawWorldMap();
     // Keep dynamic shadows near the active character, not fixed at spawn.
-    if(renderer.shadowMap.enabled&&frameN%8===0){
+    if(renderer.shadowMap.enabled&&frameN%(hudPrefs.performance?15:8)===0){
       sun.position.set(player.position.x-110,player.position.y+130,player.position.z+78);
       sun.target.position.set(player.position.x,player.position.y,player.position.z);
       sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;
@@ -6433,16 +6456,16 @@ let merchantTab="shop",merchantLatch=false,tutorialStep=-1;
 function closeMerchant(){ $("merchantPanel").hidden=true; }
 function showCreditGain(amount){const node=$("creditGain");node.textContent="+"+amount+" CR";node.classList.remove("earned");void node.offsetWidth;node.classList.add("earned");}
 function renderMerchant(){
- const root=$("merchantPanel");root.replaceChildren();const header=document.createElement("div");header.className="merchant-head";const title=document.createElement("h2");title.textContent=merchantTab==="shop"?"The Merchant":"Permanent Upgrades";const close=document.createElement("button");close.textContent="Close";close.onclick=closeMerchant;header.append(title,close);root.appendChild(header);
+ const root=$("merchantPanel");root.replaceChildren();const header=document.createElement("div");header.className="merchant-head";const title=document.createElement("h2");title.textContent=merchantTab==="shop"?"Luck Shop":"Upgrade Store";const close=document.createElement("button");close.textContent="Close";close.onclick=closeMerchant;header.append(title,close);root.appendChild(header);
  const wallet=document.createElement("div");wallet.className="merchant-wallet";wallet.textContent=state.credits.toLocaleString()+" credits · Base luck ×"+permanentLuck().toFixed(2);root.appendChild(wallet);
- const tabs=document.createElement("div");tabs.className="merchant-tabs";for(const [id,label] of [["shop","Luck boosts"],["upgrades","Collection upgrades"]]){const b=document.createElement("button");b.className=merchantTab===id?"active":"";b.textContent=label;b.onclick=()=>{merchantTab=id;renderMerchant();};tabs.appendChild(b);}root.appendChild(tabs);
+ root.dataset.store=merchantTab;const category=document.createElement("div");category.className="merchant-category";category.textContent=merchantTab==="shop"?"ORIGIN MARKET / TEMPORARY BOOSTS":"ORIGIN ACADEMY / COLLECTION REWARDS";root.appendChild(category);
  const note=document.createElement("p");note.className="merchant-note";note.textContent=merchantTab==="shop"?(state.boostRolls>0?"Active: ×"+state.shopBoost+" for "+state.boostRolls+" rolls. Stronger trial boosts take priority.":"Earn credits from duplicates. Boosts use rolls, not time. Your first copy always stays in your collection."):"Discover unique auras to claim permanent luck. These upgrades are free; their bonuses add together.";root.appendChild(note);
  const count=Object.keys(state.owned).length;
  for(const item of merchantTab==="shop"?SHOP_ITEMS:LUCK_UPGRADES){
   const row=document.createElement("div");row.className="merchant-row";const info=document.createElement("div"),name=document.createElement("strong"),detail=document.createElement("small"),b=document.createElement("button");
   if(merchantTab==="shop"){name.textContent=item.name;detail.textContent="×"+item.boost+" luck · "+item.rolls+" boosted rolls";b.textContent=item.cost+" CR";b.disabled=state.credits<item.cost||state.boostRolls>0;b.onclick=()=>{if(state.credits<item.cost||state.boostRolls>0)return;state.credits-=item.cost;state.shopBoost=item.boost;state.boostRolls=item.rolls;refreshLuck();save();updateHUD();renderMerchant();gameSound("discovery");};}
   else{const claimed=state.claimedUpgrades.includes(item.id);name.textContent="Collection "+item.need;detail.textContent="+"+Math.round(item.bonus*100)+"% permanent luck · "+Math.min(count,item.need)+"/"+item.need+" auras";b.textContent=claimed?"CLAIMED":count>=item.need?"CLAIM":"LOCKED";b.disabled=claimed||count<item.need;row.classList.toggle("claimed",claimed);b.onclick=()=>{if(state.claimedUpgrades.includes(item.id)||Object.keys(state.owned).length<item.need)return;state.claimedUpgrades.push(item.id);refreshLuck();save();renderMerchant();showReward("PERMANENT UPGRADE","Base luck ×"+permanentLuck().toFixed(2),"#ffe2a0");gameSound("milestone");};}
-  info.append(name,detail);row.append(info,b);root.appendChild(row);
+  info.append(name,detail);const emblem=document.createElement("span");emblem.className="merchant-emblem";emblem.textContent=merchantTab==="shop"?"×"+item.boost:"+"+Math.round(item.bonus*100)+"%";if(merchantTab==="upgrades"){const track=document.createElement("div");track.className="upgrade-progress";const bar=document.createElement("span");bar.style.width=Math.min(100,count/item.need*100)+"%";track.appendChild(bar);info.appendChild(track);}row.append(emblem,info,b);root.appendChild(row);
  }
 }
 function openMerchant(tab){
@@ -6475,7 +6498,7 @@ function showMainMenu(){
  auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";
  clearTimeout(revealTimer);$("reveal").classList.remove("show","tease","cinematic");
  for(const id of ["questPanel","inventory","settingsPanel"])$(id).classList.remove("open");
- closeWorldMap();closeMerchant();$("tutorialPanel").hidden=true;$("merchantPrompt").hidden=true;clearGameKeys();
+ closeWorldMap();closeMerchant();$("waypoint").hidden=true;$("tutorialPanel").hidden=true;$("merchantPrompt").hidden=true;clearGameKeys();
  if(document.pointerLockElement)document.exitPointerLock?.();
  menuOpen=true;document.body.classList.add("title-open");$("titleScreen").hidden=false;$("titleInfo").hidden=true;updateTitleStats();save();
 }
