@@ -1741,9 +1741,33 @@ stems.instanceMatrix.needsUpdate = true;
 // Removed unplanned randomly scattered scenery.
 
 // Landmarks with individual architecture and silhouettes: observatory, bridge, watchtowers, shrines and village.
+// Terrain-colored, sloped aprons around foundations. No new walls or floating ledges.
+const gradedFoundations=[];
+function gradeAt(f,x,z){
+ const d=Math.hypot(x-f.x,z-f.z);if(d>f.outer)return -Infinity;
+ const natural=ground(x,z),u=Math.max(0,Math.min(1,(f.outer-d)/(f.outer-f.radius))),blend=u*u*(3-2*u);
+ // Keep rivers carved and let roads remain visible rather than burying them.
+ const roadBlend=Math.max(0,Math.min(1,(pathDistance(x,z)-4)/5));
+ const dry=Math.max(0,Math.min(1,(Math.abs(z-riverPathZ(x))-10)/8));
+ return natural+Math.max(0,f.top-natural)*blend*roadBlend*dry;
+}
+function addFoundationGrade(x,z,radius,top){
+ const f={x,z,radius,top,outer:radius+Math.max(9,Math.min(25,radius*.85+5))};
+ gradedFoundations.push(f);
+ const p=[],u=[],colors=[],indices=[],steps=48,rings=9;
+ for(let j=0;j<=rings;j++)for(let i=0;i<=steps;i++){
+  const a=i/steps*Math.PI*2,d=radius+(f.outer-radius)*j/rings,xx=x+Math.cos(a)*d,zz=z+Math.sin(a)*d,yy=gradeAt(f,xx,zz);
+  p.push(xx,yy+.018*(1-j/rings),zz);u.push((xx/SIZE+.5)*45,(zz/SIZE+.5)*45);
+  const ix=Math.max(0,Math.min(GRID,Math.round((xx/SIZE+.5)*GRID))),iz=Math.max(0,Math.min(GRID,Math.round((zz/SIZE+.5)*GRID))),k=(iz*(GRID+1)+ix)*3;colors.push(groundColors[k],groundColors[k+1],groundColors[k+2]);
+  if(j<rings&&i<steps){const k=j*(steps+1)+i;indices.push(k,k+1,k+steps+1,k+1,k+steps+2,k+steps+1);}
+ }
+ const geometry=new T.BufferGeometry();geometry.setAttribute("position",new T.Float32BufferAttribute(p,3));geometry.setAttribute("uv",new T.Float32BufferAttribute(u,2));geometry.setAttribute("color",new T.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();
+ const obj=mesh(geometry,terrainMat);obj.castShadow=false;
+}
+function gradedWalkHeight(x,z){let top=-Infinity;for(const f of gradedFoundations)if(Math.abs(x-f.x)<f.outer&&Math.abs(z-f.z)<f.outer)top=Math.max(top,gradeAt(f,x,z));return top;}
 function landmarkGroup(x, z,radius=10) {
     let g = new T.Group();
-    const pad=landmarkFoundation(x,z,radius),depth=pad.top-pad.bottom;
+    const pad=landmarkFoundation(x,z,radius),depth=pad.top-pad.bottom;addFoundationGrade(x,z,radius,pad.top-.12);
     cyl(radius,radius+.35,depth,mats.stoneDark,scene,x,pad.bottom+depth/2,z,16).castShadow=false;
     g.position.set(x,pad.top,z);
     scene.add(g);
@@ -1809,6 +1833,9 @@ function cottage(x, z, scale = 1) {
     let g = landmarkGroup(x,z,6.3*scale);
     g.scale.setScalar(scale);
     box(8, 5, 7, mats.wood, g, 0, 2.5, 0);
+    for(const zf of [-3.55,3.55]){for(const xw of [-3.8,0,3.8])box(.18,4.95,.18,mats.stoneDark,g,xw,2.5,zf);for(const yw of [.45,2.75,4.82])box(8.1,.14,.19,mats.stoneDark,g,0,yw,zf);}
+    for(const xf of [-4.06,4.06]){for(const zw of [-3.3,0,3.3])box(.19,4.9,.17,mats.stoneDark,g,xf,2.5,zw);for(const yw of [.45,4.82])box(.19,.15,7,mats.stoneDark,g,xf,yw,0);}
+    box(2.1,.24,.45,mats.stone,g,0,.24,-3.82);
     box(8.3, .3, 7.3, mats.stone, g, 0, .2, 0);
     let roof1 = box(6, .45, 9, mats.stoneDark, g, -2.2, 6.5, 0),
         roof2 = box(6, .45, 9, mats.stoneDark, g, 2.2, 6.5, 0);
@@ -1888,7 +1915,7 @@ function lantern(parent,x,z,y=0){
 // District designs are authored around the established gameplay landmarks.
 function district(x,z,kind){
  const g=scenicAt(x,z),base=ground(x,z);
- const basePad=landmarkFoundation(x,z,12),padDepth=Math.max(.6,base+.2-basePad.bottom);cyl(12,12.4,padDepth,mats.stoneDark,scene,x,base+.2-padDepth/2,z,20).castShadow=false;
+ const basePad=landmarkFoundation(x,z,12);addFoundationGrade(x,z,12,base+.16);const padDepth=Math.max(.6,base+.2-basePad.bottom);cyl(12,12.4,padDepth,mats.stoneDark,scene,x,base+.2-padDepth/2,z,20).castShadow=false;
  const localY=(dx,dz)=>ground(x+dx,z+dz)-base;
  // Decorative towers and flowerbeds must stay off road and water.
  const clearDecor=(dx,dz,r=2)=>towerClear(x+dx,z+dz,r)&&!worldColliders.some(o=>Math.hypot(x+dx-o.x,z+dz-o.z)<o.r+r+2)&&pathDistance(x+dx,z+dz)>r+8&&
@@ -2056,6 +2083,9 @@ function buildSpawnHub(){
  cyl(38.5,38.5,2.36,edge,root,0,1.18,0,72);
  cyl(37.8,37.8,.23,stone,root,0,2.35,0,72);
  cyl(37.45,37.45,.1,paving,root,0,2.46,0,72);
+ // Stone rim seams and horizontal trim give the Origin a crisp silhouette.
+ for(const y of [.48,1.48,2.31]){const line=torus(38.51,.065,edge,root,0,y,0);line.castShadow=false;}
+ for(let i=0;i<48;i++){const a=i*Math.PI*2/48;const seam=box(.075,2.15,.10,edge,root,Math.cos(a)*38.52,1.14,Math.sin(a)*38.52);seam.rotation.y=-a;seam.castShadow=false;}
  for(const [radius,thickness,mat] of [[36.6,.28,trim],[33.6,.14,violet],[25.9,.15,trim],[19.9,.2,violet]]){
   const tor=torus(radius,thickness,mat,root,0,2.54,0);tor.rotation.x=Math.PI/2;
  }
@@ -2217,6 +2247,10 @@ function buildSpawnHub(){
   for(let j=0;j<6;j++){const xx=side*(37+j*2.8),zz=-6;hubLantern(xx,zz+6,(ground(xx*hubScale,(zz+6)*hubScale)-base)/hubY+.1,2.5);}
   box(18,.42,4.6,accentMat,g,0,1.25,10);for(let i=0;i<4;i++)box(10-i*.35,.25,1.3,stone,g,0,.15+i*.25,14.8-i*1.1);
   box(21.5,8.1,15.5,plaster,g,0,5.4,0);
+  // Crisp masonry courses, window sills and vertical framing.
+  for(const sx of [-1,1])for(const yy of [1.75,2.9,4.05,5.2,6.35,7.5,8.65]){box(.10,.055,15.6,edge,g,sx*10.8,yy,0);}
+  for(const zz of [-7.82,7.82]){box(21.8,.22,.20,edge,g,0,1.6,zz);box(21.8,.18,.20,edge,g,0,9.12,zz);for(const xx of [-10.4,-3.4,3.4,10.4])box(.23,7.6,.21,timber,g,xx,5.4,zz);}
+  for(const xx of [-6.6,6.6]){box(4.4,.27,.77,stone,g,xx,3.42,8.2);box(4.4,.24,.68,trim,g,xx,6.87,8.19);}
   for(const sx of [-1,1]){
    box(.75,9,.82,timber,g,sx*10.7,5.6,7.9);
    box(.6,9,.82,timber,g,sx*10.7,5.6,-7.9);
@@ -2235,6 +2269,7 @@ function buildSpawnHub(){
   box(4.5,5.7,.38,edge,g,0,4.1,8.03);
   box(3.9,5.15,.3,timber,g,0,4.0,8.29);
   box(2.8,3.7,.12,material(0x371f3c,.5),g,0,3.8,8.48);
+  for(const xx of [-.9,-.3,.3,.9])box(.06,3.62,.10,edge,g,xx,3.8,8.56);box(2.9,.12,.17,trim,g,0,5.56,8.56);sphere(.16,trim,g,.9,3.7,8.65);
   for(const side of [-1,1]){
    const roof=box(13.5,.72,19.9,roofMat,g,side*5.6,11,0);
    roof.rotation.z=-side*.53;
@@ -3504,7 +3539,7 @@ function buildEpicObby(site,color,kind){
  const shaftHeight=site.towerHeight+13;
  cyl(6,7.5,shaftHeight,stone,scene,site.x,gy+shaftHeight*.5,site.z,12).castShadow=false;
  cyl(3.7,4.9,shaftHeight+6,stoneDark,scene,site.x,gy+(shaftHeight+6)*.5,site.z,10).castShadow=false;
- const foundation=landmarkFoundation(site.x,site.z,15);const depth=foundation.top-foundation.bottom+1.6;
+ const foundation=landmarkFoundation(site.x,site.z,15);addFoundationGrade(site.x,site.z,14.8,foundation.top-.15);const depth=foundation.top-foundation.bottom+1.6;
  cyl(13.5,14.8,depth,stone,scene,site.x,foundation.bottom+depth/2,site.z,20).castShadow=false;
  registerCollider(site.x,site.z,8.3,shaftHeight+6);
  for(let k=0;k<8;k++){const a=k*Math.PI/4;const xx=site.x+Math.cos(a)*11,zz=site.z+Math.sin(a)*11;const low=ground(xx,zz)-.9,high=base-1;cyl(.9,1.35,Math.max(1,high-low),stoneDark,scene,xx,(low+high)/2,zz,8).castShadow=false;registerCollider(xx,zz,1.15,Math.max(1,high-low));}
@@ -4234,7 +4269,7 @@ function buildStandardTower(tower){
 }
 for(const tower of launchTowers){
  const pad=landmarkFoundation(tower.x,tower.z,tower.name==="Origin"?21:16);
- tower.base=pad.top;const depth=tower.base-pad.bottom;
+ tower.base=pad.top;addFoundationGrade(tower.x,tower.z,tower.name==="Origin"?22:17,tower.base-.12);const depth=tower.base-pad.bottom;
  cyl(tower.name==="Origin"?21:16.4,tower.name==="Origin"?22:17,depth,mats.stoneDark,scene,tower.x,pad.bottom+depth/2,tower.z,24).castShadow=false;
  const startRadius=tower.name==="Origin"?13.8:13.2;
  const approach=tower.id?approachPlans[tower.id].flight.at(-1):[-106,-64];tower.startAngle=Math.atan2(approach[1]-tower.z,approach[0]-tower.x);
@@ -5454,7 +5489,7 @@ function buildGameLandmark(x,z,name,color,mode){
  });
  const root=new T.Group();
  const levels=landmarkFoundation(x,z,19);
- root.position.set(x,levels.top,z);scene.add(root);
+ root.position.set(x,levels.top,z);scene.add(root);addFoundationGrade(x,z,19,levels.top-.12);
  const foundationHeight=Math.max(.75,levels.top-levels.bottom);
  cyl(18,19,foundationHeight,shapeMat,scene,x,levels.top-foundationHeight*.5,z,28).castShadow=false;
  cyl(17.1,17.7,.24,shapeMat,root,0,.07,0,28).castShadow=false;
@@ -6048,7 +6083,7 @@ function animate() {
       }
       let ny=player.position.y+glideVel.y*dt;
       const water=isRiverWater(nx,nz)&&!bridgeAt(nx,nz)?riverWaterHeight(nx):-Infinity;
-      const landingFloor=Math.max(ground(nx,nz),roadWalkHeight(nx,nz),
+      const landingFloor=Math.max(ground(nx,nz),gradedWalkHeight(nx,nz),roadWalkHeight(nx,nz),
         waystationWalkHeight(nx,nz),hubWalkHeight(nx,nz),gameArenaWalkHeight(nx,nz),water);
       if(!canStand(nx,nz,ny+.35)){
         // Deflect from buildings/trees instead of phasing through them.
@@ -6087,7 +6122,7 @@ function animate() {
     // Crossing a bridge still takes priority via its higher collision surface.
     const riverX=player.position.x,riverZ=player.position.z;
     if(isRiverWater(riverX,riverZ)&&!bridgeAt(riverX,riverZ))floor=Math.max(floor,riverWaterHeight(riverX));
-    floor=Math.max(floor,roadWalkHeight(player.position.x,player.position.z));
+    floor=Math.max(floor,gradedWalkHeight(player.position.x,player.position.z),roadWalkHeight(player.position.x,player.position.z));
     floor=Math.max(floor,waystationWalkHeight(player.position.x,player.position.z));
     // The plaza and the broad staircase are real walkable collision surfaces.
     floor=Math.max(floor,hubWalkHeight(player.position.x,player.position.z));
