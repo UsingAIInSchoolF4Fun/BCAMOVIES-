@@ -823,7 +823,7 @@ renderer.outputEncoding = T.sRGBEncoding;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;
 document.body.prepend(renderer.domElement);
-scene.add(new T.HemisphereLight(0x9bbbd2, 0x263c38, 0.33));
+const hemisphere=new T.HemisphereLight(0x9bbbd2,0x263c38,.33);scene.add(hemisphere);
 const sun = new T.DirectionalLight(0xffd4a8, 1.05);
 sun.position.set(-80, 150, 90);
 sun.castShadow = true;
@@ -852,14 +852,18 @@ renderer.toneMappingExposure = .88;
 // A continuous painted twilight sky replaces the featureless solid horizon.
 // One large background sphere, one shader draw call and no expensive post FX.
 const skyDomeMaterial=new T.ShaderMaterial({
- uniforms:{uTime:{value:0}},
+ uniforms:{uTime:{value:0},uNight:{value:0},uSunDir:{value:new T.Vector3(-.65,.4,.48).normalize()}},
  side:T.BackSide,depthWrite:false,depthTest:false,fog:false,
  vertexShader:"varying vec3 vDirection;void main(){vDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
- fragmentShader:"uniform float uTime;varying vec3 vDirection;void main(){vec3 d=normalize(vDirection);float h=d.y;vec3 peach=vec3(.81,.51,.42);vec3 lilac=vec3(.45,.51,.67);vec3 indigo=vec3(.10,.19,.35);vec3 sky=mix(peach,lilac,smoothstep(-.15,.37,h));sky=mix(sky,indigo,smoothstep(.28,.89,h));float sun=max(dot(d,normalize(vec3(-.65,.21,.48))),0.0);sky+=vec3(.33,.19,.09)*pow(sun,11.0);float haze=sin(d.x*47.0+uTime*.025+sin(d.z*23.0)*1.8)*sin(d.z*31.0-uTime*.012);sky+=vec3(.055,.035,.075)*haze*(1.0-smoothstep(.35,.9,h));gl_FragColor=vec4(sky,1.0);}"
+ fragmentShader:"uniform float uTime;uniform float uNight;uniform vec3 uSunDir;varying vec3 vDirection;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}void main(){vec3 d=normalize(vDirection);float h=d.y;vec3 day=mix(vec3(.85,.68,.52),vec3(.30,.53,.79),smoothstep(-.1,.55,h));day=mix(day,vec3(.16,.32,.65),smoothstep(.45,1.,h));float sol=max(dot(d,uSunDir),0.);day+=vec3(.48,.25,.10)*pow(sol,22.)+vec3(1.,.72,.38)*smoothstep(.997,.9995,sol);vec3 night=mix(vec3(.13,.17,.30),vec3(.021,.039,.12),smoothstep(-.05,.75,h));vec2 uv=vec2(atan(d.z,d.x)/6.283185+.5,asin(d.y)/3.14159+.5)*vec2(440.,220.);float star=hash(floor(uv));float speck=1.-smoothstep(.025,.19,length(fract(uv)-vec2(.5)));night+=vec3(.58,.73,1.)*speck*step(.984,star)*(.7+.3*sin(uTime*.8+star*400.))*smoothstep(.015,.18,h);float moon=max(dot(d,normalize(vec3(.45,.55,-.55))),0.);night+=vec3(.13,.20,.38)*pow(moon,45.)+vec3(.67,.78,.95)*smoothstep(.997,.999,moon);gl_FragColor=vec4(mix(day,night,uNight),1.0);}"
 });
 const skySphere=new T.Mesh(new T.SphereGeometry(1050,36,20),skyDomeMaterial);
 skySphere.renderOrder=-1000;skySphere.frustumCulled=false;skySphere.castShadow=false;
 skySphere.receiveShadow=false;scene.add(skySphere);
+const DAY_SECONDS=300,NIGHT_SECONDS=150,CYCLE_SECONDS=450;let cycleStart=Date.now(),nightAmount=0;
+function cycleAt(seconds){const phase=((seconds%CYCLE_SECONDS)+CYCLE_SECONDS)%CYCLE_SECONDS,isNight=phase>=DAY_SECONDS;return {phase,isNight,remaining:Math.ceil((isNight?CYCLE_SECONDS:DAY_SECONDS)-phase),fraction:isNight?(phase-DAY_SECONDS)/NIGHT_SECONDS:phase/DAY_SECONDS};}
+function smooth01(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
+const dayColor=new T.Color(0xffd1a1),nightColor=new T.Color(0x9dbfff),dayHemi=new T.Color(0x9bbbd2),nightHemi=new T.Color(0x8cadd8),dayGround=new T.Color(0x263c38),nightGround=new T.Color(0x34435f),nightFog=new T.Color(0x26334e),lightDirection=new T.Vector3(),shadowCenter=new T.Vector3();
 
 for (const [c, x, y, z, d] of [
         [0x55aaff, -110, 30, 70, 100],
@@ -2472,6 +2476,7 @@ const roadMats={
  astral:new T.MeshStandardMaterial({color:0xb6a4d4,map:roadPaint,roughness:1,polygonOffset:true,polygonOffsetFactor:-1})
 };
 const routePosts=[];
+let roadLampMaterial=null,roadGlowMesh=null;const roadLightPool=[];
 // Every path is a continuously tessellated, terrain-hugging surface.
 // Wider stone shoulders and thin colored edge-inlays define the route without
 // the visual gaps caused by the old two-vertex-wide ribbons.
@@ -2549,11 +2554,10 @@ function buildRoad(route,id){
    for(const edge of edgeIdx)edge.push(m,m+1,m+2,m+1,m+3,m+2);
   }
   if(i%3===0)recordRoadSample(p.x,p.z,width);
-  if(i>9&&i<count-8&&i%21===3){
+  if(i>4&&i<count-4&&i%12===3){
    const side=(Math.floor(i/21)+id)%2?1:-1;
-   const x=p.x+nx*side*(width*.5+11.2),z=p.z+nz*side*(width*.5+11.2);
-   if(clearForScenery(x,z,1)&&!worldColliders.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+3))
-    routePosts.push({x,y:ground(x,z),z});
+   const x=p.x+nx*side*(width*.5+2.8),z=p.z+nz*side*(width*.5+2.8);
+    if(waterFreeFootprint(x,z,1.8)&&towerClear(x,z,1)&&!reservedSites.some(v=>Math.hypot(x-v.x,z-v.z)<v.r+2)&&!routePosts.some(v=>Math.hypot(x-v.x,z-v.z)<12)&&!worldColliders.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+2))routePosts.push({x,y:ground(x,z),z});
   }
  }
  const make=(positions,tex,index,material)=>{
@@ -2837,10 +2841,12 @@ function animateWaystations(t){
 
 // Instancing keeps dozens of route lights inexpensive on school Chromebooks.
 (function buildWayLights(){
+ for(const side of [-1,1])for(const z of [18,40,62,87,105]){const x=side*(z<60?21:16);routePosts.push({x,z,y:Math.max(ground(x,z),hubWalkHeight(x,z))});}
  const count=routePosts.length;
  const woodPosts=new T.InstancedMesh(new T.CylinderGeometry(.15,.23,3.1,7),mats.wood,count);
- const flames=new T.InstancedMesh(new T.IcosahedronGeometry(.42,0),
-  new T.MeshStandardMaterial({color:0xffd493,emissive:0xffa442,emissiveIntensity:1.5}),count);
+ roadLampMaterial=new T.MeshStandardMaterial({color:0xffd493,emissive:0xffb95b,emissiveIntensity:.65});
+ const flames=new T.InstancedMesh(new T.IcosahedronGeometry(.42,0),roadLampMaterial,count);
+ const canvas=document.createElement("canvas");canvas.width=canvas.height=64;const ctx=canvas.getContext("2d"),grad=ctx.createRadialGradient(32,32,0,32,32,32);grad.addColorStop(0,"rgba(255,206,123,.45)");grad.addColorStop(.4,"rgba(255,193,104,.20)");grad.addColorStop(1,"rgba(255,170,75,0)");ctx.fillStyle=grad;ctx.fillRect(0,0,64,64);const tex=new T.CanvasTexture(canvas);roadGlowMesh=new T.InstancedMesh(new T.PlaneGeometry(14,14),new T.MeshBasicMaterial({map:tex,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1}),count);
  const roofs=new T.InstancedMesh(new T.ConeGeometry(.56,.65,6),mats.stoneDark,count);
  const d=new T.Object3D();
  for(let i=0;i<count;i++){
@@ -2848,8 +2854,10 @@ function animateWaystations(t){
   d.position.set(p.x,p.y+1.55,p.z);d.updateMatrix();woodPosts.setMatrixAt(i,d.matrix);
   d.position.y=p.y+3.15;d.updateMatrix();flames.setMatrixAt(i,d.matrix);
   d.position.y=p.y+3.66;d.updateMatrix();roofs.setMatrixAt(i,d.matrix);
+  d.position.y=p.y+.13;d.rotation.x=-Math.PI/2;d.updateMatrix();roadGlowMesh.setMatrixAt(i,d.matrix);
  }
- [woodPosts,flames,roofs].forEach(o=>{o.instanceMatrix.needsUpdate=true;o.castShadow=false;scene.add(o);});
+ [woodPosts,flames,roofs,roadGlowMesh].forEach(o=>{o.instanceMatrix.needsUpdate=true;o.castShadow=false;scene.add(o);});roadGlowMesh.visible=false;
+ for(let i=0;i<4;i++){const light=new T.PointLight(0xffcb82,0,24,1.5);light.castShadow=false;scene.add(light);roadLightPool.push(light);}
 })();
 function worldSign(x,z,label,color){
  // Keep the signs close to their planned positions, but never in a walkway.
@@ -4325,14 +4333,16 @@ mapPanel.width=mapPanel.height=720;mapPanel.id="worldMapPanel";mapPanel.style.di
 const mapWindow=document.createElement("div");mapWindow.id="mapWindow";mapWindow.hidden=true;mapWindow.setAttribute("role","dialog");mapWindow.setAttribute("aria-label","World map");
 mapWindow.innerHTML='<header><span>WORLD MAP</span><button id="closeMap">Close (M)</button></header><div id="mapFilters"><label><input type="checkbox" id="mapClimbs" checked> Parkour</label><label><input type="checkbox" id="mapFlights" checked> Flight</label><label><input type="checkbox" id="mapRelics" checked> Fragments</label><label><input type="checkbox" id="mapPlaces" checked> Landmarks</label></div>';
 const nav=document.createElement("div");nav.id="mapNav";nav.innerHTML='<label for="mapDestination">Navigate to:</label><select id="mapDestination"><option value="">Choose destination</option></select><button id="clearWaypoint">Clear</button>';mapWindow.appendChild(nav);
+const cyclePanel=document.createElement("div");cyclePanel.id="mapCycle";cyclePanel.innerHTML=uiIcon("sun")+'<strong id="mapCycleLabel">Daytime</strong><span id="mapCycleRemaining">5:00</span><div id="mapCycleTrack"><span></span></div>';mapWindow.appendChild(cyclePanel);
 mapWindow.appendChild(mapPanel);const legend=document.createElement("div");legend.id="mapLegend";legend.textContent="White: You  ·  Square: Parkour  ·  Cyan: Flight  ·  Gold: Fragment";mapWindow.appendChild(legend);document.body.appendChild(mapWindow);
 const mapCtx=mapPanel.getContext("2d");let mapBiomeCache=null;
+function updateMapCycle(){if(mapWindow.hidden)return;const c=cycleAt((Date.now()-cycleStart)/1000),panel=$("mapCycle"),kind=String(c.isNight);if(panel.dataset.night!==kind){panel.dataset.night=kind;panel.querySelector("svg").outerHTML=uiIcon(c.isNight?"moon":"sun");}$("mapCycleLabel").textContent=c.isNight?"Nighttime":"Daytime";$("mapCycleRemaining").textContent=Math.floor(c.remaining/60)+":"+String(c.remaining%60).padStart(2,"0")+" left";$("mapCycleTrack").firstElementChild.style.width=(100*(1-c.fraction))+"%";}
 function closeWorldMap(){mapPanel.style.display="none";mapWindow.hidden=true;}
 function toggleWorldMap(){
  if(!mapWindow.hidden){closeWorldMap();return;}
  if(menuOpen)return;
  closeMerchant();for(const id of ["inventory","settingsPanel","questPanel"])$(id).classList.remove("open");
- clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();mapPanel.style.display="block";mapWindow.hidden=false;populateDestinations();drawWorldMap();updateTutorial("map");
+ clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();mapPanel.style.display="block";mapWindow.hidden=false;populateDestinations();updateMapCycle();drawWorldMap();updateTutorial("map");
 }
 $("closeMap").onclick=closeWorldMap;
 for(const id of ["mapClimbs","mapFlights","mapRelics","mapPlaces"])$(id).onchange=drawWorldMap;
@@ -5970,7 +5980,7 @@ const fogTarget=new T.Color();
 function updateBiomeFog(){
  const biome=biomeAt(player.position.x,player.position.z);
  fogTarget.setHex(biomeFogColors[biome]||0x66758c);
- scene.fog.color.lerp(fogTarget,.038);
+ fogTarget.lerp(nightFog,nightAmount*.85);scene.fog.color.lerp(fogTarget,.075);
  const targetDensity=biome==="Astral Highlands"?.0017:
   biome==="Frozen Expanse"?.0016:.00135;
  scene.fog.density+=(targetDensity-scene.fog.density)*.035;
@@ -5985,11 +5995,27 @@ function setWorldUniformTime(material,t,label){
    missingWorldUniforms.add(label);
  }
 }
+function updateDayNight(dt){
+ const cycle=cycleAt((Date.now()-cycleStart)/1000),p=cycle.phase;
+ const target=p<300?smooth01((p-282)/18):1-smooth01((p-432)/18);
+ nightAmount=target;skyDomeMaterial.uniforms.uNight.value=target;
+ const dayArc=p/450*Math.PI*2,elevation=.65+.25*Math.sin(dayArc);
+ lightDirection.set(Math.cos(dayArc)*.62,elevation,Math.sin(dayArc)*.62).normalize();skyDomeMaterial.uniforms.uSunDir.value.copy(lightDirection);
+ sun.color.copy(dayColor).lerp(nightColor,target);sun.intensity=1.22*(1-target)+.32*target;
+ hemisphere.color.copy(dayHemi).lerp(nightHemi,target);hemisphere.groundColor.copy(dayGround).lerp(nightGround,target);hemisphere.intensity=.33+.21*target;ambient.intensity=.14+.08*target;
+ skylineRim.intensity=.18+.10*target;renderer.toneMappingExposure=.88+.12*target;
+ if(roadLampMaterial)roadLampMaterial.emissiveIntensity=.65+target*2.1;
+ if(roadGlowMesh){roadGlowMesh.visible=target>.025;roadGlowMesh.material.opacity=target*.82;}
+ if(frameN%12===0&&target>.03){const closest=routePosts.map(v=>({v,d:(v.x-player.position.x)**2+(v.z-player.position.z)**2})).sort((a,b)=>a.d-b.d).slice(0,4);for(let i=0;i<roadLightPool.length;i++){const light=roadLightPool[i],v=closest[i]?.v;if(v){light.position.set(v.x,v.y+3.2,v.z);light.userData.active=true;}else light.userData.active=false;}}
+ for(const light of roadLightPool){const d=Math.hypot(light.position.x-player.position.x,light.position.z-player.position.z);light.intensity=target*(light.userData.active?2.35*Math.max(0,Math.min(1,(64-d)/12)):0);}
+ if(frameN%15===0)updateMapCycle();
+}
 function animate() {
     requestAnimationFrame(animate);
     let dt = Math.min(clock.getDelta(), .05),
         t = clock.elapsedTime;
     if(menuOpen)return;
+    updateDayNight(dt);
     if(!hudPrefs.performance||frameN%2===0){animateWind(t);animateSpawnHub(t);}
     if(frameN%8===0)updateBiomeFog();
     setWorldUniformTime(skyDomeMaterial,t,'sky');
@@ -6369,9 +6395,10 @@ function animate() {
 
     if(mapPanel.style.display!=="none"&&frameN%8===0)drawWorldMap();
     // Keep dynamic shadows near the active character, not fixed at spawn.
-    if(renderer.shadowMap.enabled&&frameN%(hudPrefs.performance?15:8)===0){
-      sun.position.set(player.position.x-110,player.position.y+130,player.position.z+78);
-      sun.target.position.set(player.position.x,player.position.y,player.position.z);
+    if(renderer.shadowMap.enabled&&frameN%(hudPrefs.performance?3:1)===0){
+      const step=250/sun.shadow.mapSize.x;
+      shadowCenter.set(Math.round(player.position.x/step)*step,Math.round(player.position.y/step)*step,Math.round(player.position.z/step)*step);
+      sun.target.position.copy(shadowCenter);sun.position.copy(shadowCenter).addScaledVector(lightDirection,185);
       sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;
     }
     // V14 smooth walking orbit and cinematic flight chase camera.
@@ -6532,7 +6559,7 @@ function showMainMenu(){
 }
 function enterWorld(){
  if(!worldReady)return;
- enteredProfile=true;applyCharacter(state.character);save();$("profileScreen").hidden=true;
+ if(!enteredProfile)cycleStart=Date.now();enteredProfile=true;applyCharacter(state.character);save();$("profileScreen").hidden=true;
  menuOpen=false;document.body.classList.remove("title-open");$("titleScreen").hidden=true;clearGameKeys();clock.getDelta();gameSound("discovery");if(!state.tutorialDone)startTutorial();
 }
 let chosenSlot=1,chosenCharacter="wanderer",profileBusy=false;
