@@ -2061,7 +2061,7 @@ function buildSpawnHub(){
   const low=Math.min(...samples)-.22,depth=Math.max(.20,upper-low);
   box(w,depth,d,edge,root,x,upper-depth/2,z);box(w,.10,d,mat,root,x,upper+.05,z);
  }
- for(let i=0;i<13;i++){const z=47+i*2,upper=Math.max((ground(0,z*hubScale)-base)/hubY+.07,1.21*(1-i/12));groundPaving(0,z,24,2.06,upper);}
+ for(let i=7;i<13;i++){const z=47+i*2,upper=Math.max((ground(0,z*hubScale)-base)/hubY+.07,1.21*(1-i/12));groundPaving(0,z,24,2.06,upper);}
 
  for(const side of [-1,1]){
   box(.9,2.1,17.5,stone,root,side*13.5,1.1,36.5);
@@ -2262,6 +2262,17 @@ function buildSpawnHub(){
   }
  }
  shopBuilding(-55,"SHOP");shopBuilding(55,"UPGRADES");
+ // Readable two-sided wayfinding signs beside the central approach.
+ for(const side of [-1,1]){
+  const sx=side*10,sz=31,sy=2.52,c=side<0?0xe4b759:0x75c8e4;
+  const signMat=material(c,.55,c,.12);cyl(.19,.29,3.9,timber,root,sx,sy+1.95,sz,8);
+  box(5.8,1.85,.24,edge,root,sx,sy+3.7,sz);
+  const signCanvas=document.createElement("canvas");signCanvas.width=512;signCanvas.height=160;const ctx=signCanvas.getContext("2d");ctx.fillStyle="#141d30";ctx.fillRect(0,0,512,160);ctx.strokeStyle=side<0?"#e4b759":"#75c8e4";ctx.lineWidth=9;ctx.strokeRect(8,8,496,144);ctx.textAlign="center";ctx.fillStyle="#ffffff";ctx.font="bold 57px Arial";ctx.fillText(side<0?"← SHOP":"UPGRADES →",256,76);ctx.font="bold 27px Arial";ctx.fillStyle=ctx.strokeStyle;ctx.fillText(side<0?"LUCK BOOSTS":"PERMANENT LUCK",256,125);
+  const tex=new T.CanvasTexture(signCanvas);tex.encoding=T.sRGBEncoding;
+  const face=mesh(new T.PlaneGeometry(5.6,1.7),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}),root,sx,sy+3.7,sz+.14);face.castShadow=false;
+  registerCollider(sx*hubScale,sz*hubScale,.34,7);
+ }
+
  // Keep the character out of the fountain and building walls.
  registerCollider(0,-4*hubScale,8.1*hubScale,24);
  registerBoxCollider(-55*hubScale,-6*hubScale,22*hubScale,16*hubScale,22);
@@ -2888,10 +2899,10 @@ function hubWalkHeight(x,z){
  // Full enlarged central plaza and the paired, walkable side galleries.
  if(r<37.3)return spawnHub.topY+.01;
  if(Math.abs(Math.abs(lx)-45)<12.55&&lz>-4.6&&lz<25.1)
-  return base+2.63*Y;
+  return base+2.73*Y;
  if(Math.abs(lx)<16.8&&lz>37.1&&lz<60.8)
   return base+1.39*Y;
- if(Math.abs(lx)<12&&lz>=60.8&&lz<72.1){const i=Math.max(0,Math.min(12,Math.round((lz-47)/2))),zz=47+i*2;return Math.max(ground(0,zz*S)+.17*Y,base+(1.21*(1-i/12)+.1)*Y);}
+ if(Math.abs(lx)<12&&lz>=60.8&&lz<72.1){const i=Math.max(7,Math.min(12,Math.round((lz-47)/2))),zz=47+i*2;return Math.max(ground(0,zz*S)+.17*Y,base+(1.21*(1-i/12)+.1)*Y);}
  // The broad six-step entrance, aligned with its physical stone geometry.
  if(Math.abs(lx)<12.4&&lz>=28.6&&lz<46.1){
   const step=Math.max(0,Math.min(5,Math.floor((45.5-lz)/2.65)));
