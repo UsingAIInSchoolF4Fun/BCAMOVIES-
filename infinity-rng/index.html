@@ -2429,7 +2429,11 @@ let roadLampMaterial=null,roadGlowMesh=null;const roadLightPool=[];
 // the visual gaps caused by the old two-vertex-wide ribbons.
 const roadSpatialIndex=new Map(),ROAD_CELL=22;
 const riverCrossings=[];
-function bridgeDeckTop(x,z){return Math.max(ground(x,z)+.43,riverWaterHeight(x)+1.45);}
+function isRiverWater(x,z){return x>RIVER_START&&x<RIVER_END&&Math.abs(z-riverPathZ(x))<8.75;}
+function bridgeAt(x,z,margin=0){for(const b of riverCrossings){const dx=x-b.x,dz=z-b.z,along=dx*b.tx+dz*b.tz,across=-dx*b.tz+dz*b.tx;if(Math.abs(along)<=b.length*.5+margin&&Math.abs(across)<=b.width*.5+margin)return b;}return null;}
+function bridgeDeckTop(x,z,b){if(!b)return Math.max(ground(x,z)+.43,riverWaterHeight(x)+1.45);const along=(x-b.x)*b.tx+(z-b.z)*b.tz,half=b.length*.5,blend=Math.min(1,Math.max(0,(half-Math.abs(along))/b.ramp));const edge=along<0?b.low:b.high;return edge+(b.deck-edge)*blend;}
+function riverCrossingLegal(x,z,y,airborne=false){if(!isRiverWater(x,z))return true;const b=bridgeAt(x,z,-.15);if(b)return y>=bridgeDeckTop(x,z,b)-1.5;return airborne&&y>riverWaterHeight(x)+1.6;}
+
 function roadCellKey(x,z){return Math.floor(x/ROAD_CELL)+","+Math.floor(z/ROAD_CELL);}
 function recordRoadSample(x,z,width){
  const key=roadCellKey(x,z);
@@ -2437,13 +2441,8 @@ function recordRoadSample(x,z,width){
  roadSpatialIndex.get(key).push({x,z,width});
 }
 function roadWalkHeight(x,z){
- for(const bridge of riverCrossings){
-  const dx=x-bridge.x,dz=z-bridge.z;
-  const along=dx*bridge.tx+dz*bridge.tz;
-  const across=-dx*bridge.tz+dz*bridge.tx;
-  if(Math.abs(along)<bridge.length*.5&&Math.abs(across)<bridge.width*.5+.3)
-    return bridgeDeckTop(x,z);
- }
+ const bridge=bridgeAt(x,z,.05);if(bridge)return bridgeDeckTop(x,z,bridge);
+ if(isRiverWater(x,z))return -Infinity;
  const cx=Math.floor(x/ROAD_CELL),cz=Math.floor(z/ROAD_CELL);
  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
   const samples=roadSpatialIndex.get((cx+i)+","+(cz+j));
@@ -2491,7 +2490,7 @@ function buildRoad(route,id){
     edgeUV[e].push(d<0?0:1,t*length/9);
    }
   }
-  if(i<count){
+  if(i<count&&!isRiverWater(p.x,p.z)){
    for(let l=0;l<lanes;l++){
     const n=i*(lanes+1)+l;
     idx.push(n,n+1,n+lanes+1,n+1,n+lanes+2,n+lanes+1);
@@ -2500,7 +2499,7 @@ function buildRoad(route,id){
    shoulderIdx.push(m,m+1,m+2,m+1,m+3,m+2);
    for(const edge of edgeIdx)edge.push(m,m+1,m+2,m+1,m+3,m+2);
   }
-  if(i%3===0)recordRoadSample(p.x,p.z,width);
+  if(i%3===0&&!isRiverWater(p.x,p.z))recordRoadSample(p.x,p.z,width);
   if(i>4&&i<count-4&&i%12===3){
    const side=(Math.floor(i/21)+id)%2?1:-1;
    const x=p.x+nx*side*(width*.5+2.8),z=p.z+nz*side*(width*.5+2.8);
@@ -2527,50 +2526,43 @@ authoredRoutes.forEach(buildRoad);
 
 // Deliberate footbridges appear only where a real path crosses the world river.
 function finishRiverBridges(){
- const wood=new T.MeshStandardMaterial({color:0xc39566,roughness:.9,map:mats.wood.map,bumpMap:mats.wood.map,bumpScale:.16});
- const rail=new T.MeshStandardMaterial({color:0xe0b67e,metalness:.32,roughness:.55});
+ const wood=new T.MeshStandardMaterial({color:0x9a6b45,roughness:.9,map:mats.wood.map,bumpMap:mats.wood.map,bumpScale:.16});
+ const rail=new T.MeshStandardMaterial({color:0xc4a06c,metalness:.15,roughness:.68});
  const stone=new T.MeshStandardMaterial({color:0x7a7896,map:mats.stone.map,bumpMap:mats.stone.map,roughness:.91});
  const lantern=new T.MeshStandardMaterial({color:0xffcc86,emissive:0xff9b40,emissiveIntensity:1.2});
  for(const route of authoredRoutes){
   const spline=new T.CatmullRomCurve3(route.points.map(p=>new T.Vector3(p[0],0,p[1])),false,"centripetal",.45);
-  const steps=Math.ceil(spline.getLength()/3);
-  let previous=null;
+  const steps=Math.max(24,Math.ceil(spline.getLength()/1.5));let prev=null;
   for(let i=0;i<=steps;i++){
    const u=i/steps,p=spline.getPoint(u),diff=p.z-riverPathZ(p.x);
-   if(previous&&previous.diff*diff<=0&&p.x>RIVER_START+8&&p.x<RIVER_END-8){
-    const crossing=spline.getPoint(Math.max(0,(i-.5)/steps)),tangent=spline.getTangent(u);
-    const len=Math.hypot(tangent.x,tangent.z)||1,tx=tangent.x/len,tz=tangent.z/len;
-    if(riverCrossings.some(v=>Math.hypot(v.x-crossing.x,v.z-crossing.z)<17))break;
-    const length=Math.min(42,Math.max(24,22/Math.max(.5,Math.abs(tz))));
-    const width=route.width+1.1,b={x:crossing.x,z:crossing.z,tx,tz,width:route.width,length};
-    riverCrossings.push(b);
-    const half=length*.5,planks=18,heading=Math.atan2(tx,tz);
-    for(let j=0;j<planks;j++){
-     const along=-half+(j+.5)*length/planks;
-     const px=crossing.x+tx*along,pz=crossing.z+tz*along;
-     const top=bridgeDeckTop(px,pz);
-     const board=box(width,.35,length/planks+.025,wood,scene,px,top-.175,pz);
-     board.rotation.y=heading;board.castShadow=false;
-     if(j%3===0||j===planks-1)for(const side of [-1,1]){
-       const bx=px-tz*side*(width*.5-.65),bz=pz+tx*side*(width*.5-.65),bottom=ground(bx,bz)-1.4,upper=top-.1;
-       if(upper>bottom)cyl(.48,.65,upper-bottom,stone,scene,bx,(upper+bottom)/2,bz,8).castShadow=false;
-       if(j%3===0){const beam=box(.4,.55,length/planks*3+.08,wood,scene,bx,top-.55,bz);beam.rotation.y=heading;beam.castShadow=false;}
-      }
-      if(j%3===0)for(const side of [-1,1]){
-      const sx=px-tz*side*(width*.5+.25),sz=pz+tx*side*(width*.5+.25),sy=bridgeDeckTop(sx,sz);
-      cyl(.22,.27,2.3,stone,scene,sx,sy+1.15,sz,7).castShadow=false;
-       registerCollider(sx,sz,.34,sy-ground(sx,sz)+2.4);
-      sphere(.26,lantern,scene,sx,sy+2.42,sz).castShadow=false;
+   if(prev&&prev.diff*diff<=0&&p.x>RIVER_START+8&&p.x<RIVER_END-8){
+    const ratio=Math.abs(prev.diff)/(Math.abs(prev.diff)+Math.abs(diff)||1),cx=prev.x+(p.x-prev.x)*ratio,cz=riverPathZ(cx);
+    if(riverCrossings.some(v=>Math.hypot(v.x-cx,v.z-cz)<17)){prev={x:p.x,z:p.z,diff};continue;}
+    const tangent=spline.getTangent(u),len=Math.hypot(tangent.x,tangent.z)||1,tx=tangent.x/len,tz=tangent.z/len;
+    const bankSlope=(riverPathZ(cx+1)-riverPathZ(cx-1))*.5,normal=Math.abs(tz-bankSlope*tx);
+    if(normal<.25){prev={x:p.x,z:p.z,diff};continue;}
+    const width=Math.max(8,route.width+1.2),half=Math.max(20,14/normal+8),length=half*2;
+    const lo=ground(cx-tx*half,cz-tz*half)+.28,hi=ground(cx+tx*half,cz+tz*half)+.28;
+    const deck=Math.max(lo,hi,riverWaterHeight(cx)+2.2);
+    const bridge={x:cx,z:cz,tx,tz,width,length,ramp:Math.max(7,half-10/normal),low:lo,high:hi,deck};riverCrossings.push(bridge);
+    const count=Math.ceil(length/1.65),step=length/count,heading=Math.atan2(tx,tz);
+    for(let j=0;j<count;j++){
+     const along=-half+(j+.5)*step,px=cx+tx*along,pz=cz+tz*along,top=bridgeDeckTop(px,pz,bridge);
+     const y0=bridgeDeckTop(px-tx*step*.5,pz-tz*step*.5,bridge),y1=bridgeDeckTop(px+tx*step*.5,pz+tz*step*.5,bridge);
+     const plank=box(width,.38,Math.hypot(step,y1-y0)+.07,wood,scene,px,top-.19,pz);plank.rotation.order="YXZ";plank.rotation.y=heading;plank.rotation.x=-Math.atan2(y1-y0,step);
+     if(j%4===0||j===count-1)for(const side of [-1,1]){
+      const bx=px-tz*side*(width*.5-.65),bz=pz+tx*side*(width*.5-.65),bottom=ground(bx,bz)-.65,upper=top-.18;
+      if(upper>bottom)cyl(.53,.76,upper-bottom,stone,scene,bx,(upper+bottom)/2,bz,8);
      }
-     if(j%2===0)for(const side of [-1,1]){
-      const sx=px-tz*side*(width*.5+.25),sz=pz+tx*side*(width*.5+.25),sy=bridgeDeckTop(sx,sz);
-      const railing=box(.28,.25,length/planks*2+.02,rail,scene,sx,sy+2.18,sz);
-      railing.rotation.y=heading;railing.castShadow=false;
+     for(const side of [-1,1]){
+      const bx=px-tz*side*(width*.5-.16),bz=pz+tx*side*(width*.5-.16);
+      const railBeam=box(.30,.23,Math.hypot(step,y1-y0)+.08,rail,scene,bx,top+1.2,bz);railBeam.rotation.order="YXZ";railBeam.rotation.y=heading;railBeam.rotation.x=-Math.atan2(y1-y0,step);
+      if(j%3===0||j===count-1){box(.32,1.55,.32,stone,scene,bx,top+.78,bz);registerCollider(bx,bz,.26,top-ground(bx,bz)+1.55);}
+      if(j%6===0||j===count-1){sphere(.22,lantern,scene,bx,top+1.72,bz).castShadow=false;routePosts.push({x:bx,z:bz,y:top-1.4});}
      }
     }
-    break;
    }
-   previous={diff};
+   prev={x:p.x,z:p.z,diff};
   }
  }
  return lantern;
@@ -4341,6 +4333,7 @@ function drawWorldMap(){
  c.fillStyle="#dbc2fa";c.font="10px Arial";c.textAlign="right";
  c.fillText("✦ CLIMB · ↑ FLIGHT · ◆ RELIC",337,29);
  // Each ✦ marks one 30-stage regional tower; no duplicate parkour icons.
+ for(const bridge of riverCrossings){c.strokeStyle="#e8c894";c.lineWidth=3.6;c.beginPath();c.moveTo(px(bridge.x-bridge.tx*bridge.length*.5),py(bridge.z-bridge.tz*bridge.length*.5));c.lineTo(px(bridge.x+bridge.tx*bridge.length*.5),py(bridge.z+bridge.tz*bridge.length*.5));c.stroke();}
  const x=px(player.position.x),z=py(player.position.z);
  if(waypoint){c.setLineDash([3,3]);c.strokeStyle="#ffe2a0";c.lineWidth=1.2;c.beginPath();c.moveTo(x,z);c.lineTo(px(waypoint.x),py(waypoint.z));c.stroke();c.setLineDash([]);c.strokeStyle="#fff0c7";c.beginPath();c.arc(px(waypoint.x),py(waypoint.z),7,0,Math.PI*2);c.stroke();}
  c.beginPath();c.arc(x,z,7,0,Math.PI*2);c.fillStyle="#1c1332";c.fill();
@@ -5934,6 +5927,15 @@ function setWorldUniformTime(material,t,label){
    missingWorldUniforms.add(label);
  }
 }
+let riverRecoveryAt=0;
+function recoverRiverLanding(){
+ const x=player.position.x,z=player.position.z,sign=z<riverPathZ(x)?-1:1;
+ for(const side of [sign,-sign])for(const offset of [13,17,22,28]){
+  const nz=riverPathZ(x)+side*offset,y=ground(x,nz)+.3;
+  if(canStand(x,nz,y)){player.position.set(x,y,nz);velocityY=0;onGround=true;if(performance.now()-riverRecoveryAt>1500){showReward("RIVER BANK","Use a bridge to cross the river.","#91cfee");riverRecoveryAt=performance.now();}return;}
+ }
+ player.position.set(0,spawnHub.topY+.5,35);velocityY=0;onGround=true;
+}
 function updateDayNight(dt){
  const cycle=cycleAt((Date.now()-cycleStart)/1000),p=cycle.phase;
  const target=p<300?smooth01((p-282)/18):1-smooth01((p-432)/18);
@@ -5994,7 +5996,7 @@ function animate() {
             nz = player.position.z + dz / len * dt * speed;
         // Impassable water gaps except within the four bridge corridors.
         function legal(px, pz) {
-            return Math.abs(px) <= 420 && Math.abs(pz) <= 420
+            return Math.abs(px)<=420&&Math.abs(pz)<=420&&riverCrossingLegal(px,pz,player.position.y,!onGround)
         }
         if (legal(nx, player.position.z)&&canStand(nx,player.position.z,player.position.y)) player.position.x = nx;
         if (legal(player.position.x, nz)&&canStand(player.position.x,nz,player.position.y)) player.position.z = nz;
@@ -6053,8 +6055,7 @@ function animate() {
         nz=Math.max(-404.7,Math.min(404.7,nz));
       }
       let ny=player.position.y+glideVel.y*dt;
-      const water=nx>RIVER_START&&nx<RIVER_END&&Math.abs(nz-riverPathZ(nx))<8.3?
-        riverWaterHeight(nx)-.65:-Infinity;
+      const water=isRiverWater(nx,nz)&&!bridgeAt(nx,nz)?riverWaterHeight(nx):-Infinity;
       const landingFloor=Math.max(ground(nx,nz),roadWalkHeight(nx,nz),
         waystationWalkHeight(nx,nz),hubWalkHeight(nx,nz),gameArenaWalkHeight(nx,nz),water);
       if(!canStand(nx,nz,ny+.35)){
@@ -6064,7 +6065,7 @@ function animate() {
         glideVel.y=Math.min(-1.4,glideVel.y);
       }else if(ny<=landingFloor+1.15){
         player.position.set(nx,landingFloor,nz);
-        finishGlide();
+        finishGlide();if(isRiverWater(nx,nz)&&!bridgeAt(nx,nz))recoverRiverLanding();
       }else{
         player.position.set(nx,ny,nz);
       }
@@ -6093,8 +6094,7 @@ function animate() {
     // Shallow wading keeps the player from sinking invisibly under the river.
     // Crossing a bridge still takes priority via its higher collision surface.
     const riverX=player.position.x,riverZ=player.position.z;
-    if(riverX>RIVER_START&&riverX<RIVER_END&&Math.abs(riverZ-riverPathZ(riverX))<8.3)
-      floor=Math.max(floor,riverWaterHeight(riverX)-.65);
+    if(isRiverWater(riverX,riverZ)&&!bridgeAt(riverX,riverZ))floor=Math.max(floor,riverWaterHeight(riverX));
     floor=Math.max(floor,roadWalkHeight(player.position.x,player.position.z));
     floor=Math.max(floor,waystationWalkHeight(player.position.x,player.position.z));
     // The plaza and the broad staircase are real walkable collision surfaces.
@@ -6152,6 +6152,7 @@ function animate() {
         player.position.y = floor;
         velocityY = 0;
         onGround = true; if(gliding)finishGlide();
+        if(isRiverWater(player.position.x,player.position.z)&&!bridgeAt(player.position.x,player.position.z))recoverRiverLanding();
     }
     // Volcano slopes are solid: slide outward and downward instead of teleporting
     // into the cone or snapping onto the ramp after a jump.
