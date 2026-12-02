@@ -586,7 +586,7 @@ function archiveTheme(a){const region=BIOME_REWARDS.find(b=>b.names.includes(a[0
 function renderRollHistory(){
  const root=$("rollHistory");root.replaceChildren();
  const heading=document.createElement("strong");heading.textContent="LAST FIVE ROLLS";root.appendChild(heading);
- for(const item of state.recent){const a=A[auraLookup.get(item.name)],row=document.createElement("div"),name=document.createElement("span"),odds=document.createElement("span");name.textContent=auraDisplayName(a);name.title=name.textContent;odds.textContent="1:"+item.odds.toLocaleString();row.style.color=hex(auraColor(a));row.append(name,odds);root.appendChild(row);}
+ for(const item of state.recent){const a=A[auraLookup.get(item.name)],row=document.createElement("div"),name=document.createElement("span"),odds=document.createElement("span");name.textContent=auraDisplayName(a);name.title=name.textContent;odds.textContent="1:"+item.odds.toLocaleString();row.style.color=hex(a[2]);row.append(name,odds);root.appendChild(row);}
  if(!state.recent.length){const row=document.createElement("div");row.textContent="Your first roll awaits.";root.appendChild(row);}
 }
 let soundContext=null;
@@ -6273,6 +6273,7 @@ document.addEventListener("mousemove",e=>{
     pitch=Math.max(-.35,Math.min(1.25,pitch+e.movementY*.0035));
 });
 renderer.domElement.addEventListener("wheel", e => {
+    if(!$("merchantPanel").hidden)return;
     distance = Math.max(5.2, Math.min(17, distance + Math.sign(e.deltaY)))
 }, {
     passive: true
@@ -6280,7 +6281,7 @@ renderer.domElement.addEventListener("wheel", e => {
 window.addEventListener("resize", () => {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
-    if(!previewCanvasActive)renderer.setSize(innerWidth, innerHeight)
+    if(!$("merchantPanel").hidden&&merchantTab==="architect"&&previewCanvasActive)return;renderer.setSize(innerWidth, innerHeight)
 });
 
 let lastBiome = "",
@@ -6901,7 +6902,7 @@ function loadCustomModel(id,level,theme=null){
  function collect(root,forceRoot=false){
   if(!root)return;root.updateWorldMatrix(true,true);
   function walk(o,visible){
-   const show=visible&&(o===root&&forceRoot||o===worldThemeOrnaments&&theme?theme?.id!=="origin"||o===root&&forceRoot:o.visible);
+   const show=visible&&((o===root&&forceRoot)||(o===worldThemeOrnaments&&theme?theme.id!=="origin":o.visible));
    if(!show)return;
    if(o.isMesh&&o.geometry&&!(id!=="theme"&&o.material===projectPathMat)){
     if(id!=="garden"||o.getWorldPosition(new T.Vector3()).x>=0){
@@ -7021,7 +7022,7 @@ function renderTutorial(){
  const skip=document.createElement("button");skip.textContent="Exit guide";skip.onclick=finishTutorial;
  const next=document.createElement("button");next.textContent=visited?"Continue":tutorialStep===TUTORIAL.length-1?"Finish":"Skip step";next.onclick=advanceTutorial;
  actions.append(skip,next);panel.append(h,p,instruction,actions);
- if(merchantStep&&!visited){closeMerchant();closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");waypoint={name:event==="shop"?"Luck Shop":"Upgrade Store",x:event==="shop"?-61.5:61.5,z:ORIGIN_Z-9.36};updateWaypoint();}if(event==="design"){const target=document.querySelector(selector);target?.scrollIntoView({block:"center"});}
+ if(merchantStep&&!visited){closeMerchant();closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");waypoint={name:event==="shop"?"Luck Shop":"Upgrade Store",x:event==="shop"?-61.5:61.5,z:ORIGIN_Z-9.36};updateWaypoint();}if(event==="design"){if(customCategory==="theme"){customCategory="core";customLevel=selectedOriginDesign("core");renderMerchant();}const target=document.querySelector(selector);target?.scrollIntoView({block:"center"});}
  updateGuideLayout(true);
 }
 function finishTutorial(){guideMerchantVisited=false;if(["shop","upgrades"].includes(TUTORIAL[tutorialStep]?.[2])){waypoint=null;updateWaypoint();}tutorialStep=-1;state.tutorialDone=true;save();renderTutorial();}
