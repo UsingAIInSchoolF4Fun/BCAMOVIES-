@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V25.4 FULL DETAIL</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V25.5 ORIGIN POLISH</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -167,7 +167,7 @@ body.store-open .top.panel,body.store-open .bottom.panel,body.store-open #mercha
 #merchantPanel .shop-refresh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #e8be7266;background:#251f31;border-radius:9px;color:#ffe2a0;margin:8px 0;font-size:13px}.shop-refresh strong{font-variant-numeric:tabular-nums;font-size:21px;letter-spacing:.08em}.merchant-row.sold-out{opacity:.62}.merchant-row.sold-out button{color:#c2bacd;border-color:#777184!important}
 .aura-ability{color:#a9e7d2!important;font-size:11px;margin-top:5px;font-weight:600}.origin-rank{padding:12px;border:1px solid #bda2ee70;border-radius:8px;background:#252039;margin:10px 0;color:#e7d2ff}.origin-rank strong{display:block;font-size:18px;margin-bottom:6px}.origin-rank .upgrade-progress{height:7px}
 #merchantPanel .custom-categories,#merchantPanel .custom-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}#merchantPanel .custom-options{grid-template-columns:repeat(2,minmax(0,1fr))}.custom-categories button,.custom-options button{white-space:normal;min-height:40px;background:#242c45;border:1px solid #65718a;color:#cdd9ef}.custom-categories button.active,.custom-options button.active{border-color:#c8a6ff;background:#493563;color:#fff}.custom-preview{position:relative;border:1px solid #9b87c455;border-radius:12px;overflow:hidden;background:#11192c}.custom-preview canvas{display:block;width:100%;height:auto}.custom-preview-label{position:absolute;bottom:10px;left:12px;color:#fff;font-size:15px;font-weight:700;text-shadow:0 2px 5px #000}.custom-buy{width:100%;padding:13px;background:#584377;border:1px solid #c2a4ed}.custom-buy:disabled{opacity:.5}
-/* V25.4 navigation and guided onboarding */
+/* V25.5 navigation and guided onboarding */
 .top.panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;padding:9px 13px!important;pointer-events:auto;z-index:8}
 .top .brand{grid-column:1;grid-row:1;display:block!important;font-size:clamp(13px,1.6vw,19px)!important;overflow:hidden;text-overflow:ellipsis}
 .top .stats{grid-column:2;grid-row:1;font-size:10px;white-space:nowrap}
@@ -177,7 +177,7 @@ body.store-open .top.panel,body.store-open .bottom.panel,body.store-open #mercha
 .top .actions #shopNav{color:#ffe0a0}.top .actions #upgradeNav{color:#b2ebff}.top .actions #customNav{color:#dec3ff}.top .actions #helpNav{color:#c6d8eb}
 body.focus-hud .top.panel{width:auto;max-width:none}
 body.focus-hud .top .brand{display:block!important}
-.location,.side,.parkour-hud,#rollHistory{top:calc(var(--nav-bottom,100px) + 10px)!important}
+.location,.side,.parkour-hud{top:calc(var(--nav-bottom,100px) + 10px)!important}
 .side{max-height:calc(100dvh - var(--nav-bottom,100px) - 18px)!important}
 #waypoint{top:calc(var(--nav-bottom,100px) + 6px)}
 body.store-open .hud{z-index:115}
@@ -195,9 +195,26 @@ body.store-open .top.panel{visibility:visible!important}
 #guideFocus{position:fixed;z-index:129;pointer-events:none;border:2px solid #ffe1a0;border-radius:9px;box-shadow:0 0 0 4px #ffd88b30,0 0 22px #f6c96c88;animation:guidePulse 1.5s ease-in-out infinite}
 #guideFocus[hidden]{display:none} @keyframes guidePulse{50%{box-shadow:0 0 0 6px #ffd88b20,0 0 28px #f6c96caa}}body.reduce-motion #guideFocus{animation:none}
 @media(max-width:650px){.top .actions{gap:4px}.top .actions button{flex:1 0 27%;min-height:28px;padding:5px 6px!important;font-size:10px!important}.top .actions .ui-logo{width:13px;height:13px}.top .stats{font-size:9px}.top .brand .version{font-size:8px}#merchantPanel .store-content{padding-left:12px;padding-right:12px}}
-/* V25.4 compact nav and cheaper guide */
+/* V25.5 compact nav and cheaper guide */
 @media(max-width:650px){.top .actions button{flex:1 0 22%}}
-</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V25.4 — FULL DETAIL</div><p>Beyond the Origin, six fractured realms hold the secrets of infinity. Discover your aura. Find your own destiny.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 REALMS · 2,089 AURAS · ONE ORIGIN</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V25.4 · FULL DETAIL</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Settings and redeem codes">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="all">All auras</option><option value="missing">Missing</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
+/* V25.5 visual polish, compact roll history and full-detail turntable */
+#rollHistory{top:auto!important;bottom:15px;left:14px;height:auto;max-height:160px;width:clamp(165px,23vw,255px);padding:11px 13px;background:linear-gradient(150deg,#1d2038ef,#0d1223f0);border-color:#a897d45c;border-radius:11px;box-shadow:0 5px 22px #0006}
+#rollHistory strong{font-size:10px;color:#c9b8f5;letter-spacing:.12em;display:block;margin-bottom:5px}
+#rollHistory div{display:flex;justify-content:space-between;gap:8px;align-items:center;line-height:1.6;font-size:10px}
+#rollHistory div span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rollHistory div span:last-child{flex-shrink:0;color:#d3cbe4;font-variant-numeric:tabular-nums}
+@media(max-width:700px){body.show-history #rollHistory{display:none!important}}
+.custom-preview{border-color:#ae9bd780;box-shadow:inset 0 1px #ffffff15,0 10px 28px #0004}
+.custom-preview canvas{max-height:380px;width:100%!important;height:auto!important;object-fit:contain;aspect-ratio:5/3}
+.custom-preview-label{letter-spacing:.03em}
+.theme-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px;margin:12px 0}
+.theme-choices button{background:#232a42;border-color:#65718a;min-height:45px;font-size:11px;padding:7px}
+.theme-choices button.active{border-color:#e5caff;background:#4b3569}
+.theme-swatch{display:block;width:20px;height:20px;margin:0 auto 4px;border-radius:50%;background:var(--swatch);box-shadow:0 0 10px var(--swatch)}
+#saveWarning{position:fixed;z-index:160;left:50%;top:10px;transform:translateX(-50%);width:min(460px,90vw);background:#512e25;color:#ffe0ba;padding:12px;border:1px solid #ffd3a2;border-radius:9px;text-align:center;font-size:12px;box-shadow:0 4px 20px #0008}
+#saveWarning[hidden],#performanceReadout[hidden]{display:none}
+#performanceReadout{position:fixed;z-index:20;left:12px;top:calc(var(--nav-bottom,100px) + 140px);padding:9px 12px;background:#111827e8;color:#b9f3dc;border:1px solid #6fae9e70;border-radius:8px;font:11px/1.5 monospace;white-space:pre;pointer-events:none}
+</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V25.5 — ORIGIN POLISH</div><p>Beyond the Origin, six fractured realms hold the secrets of infinity. Discover your aura. Find your own destiny.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 REALMS · 2,089 AURAS · ONE ORIGIN</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V25.5 · ORIGIN POLISH</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Settings and redeem codes">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="all">All auras</option><option value="missing">Missing</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>⚙ Settings</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
  <h3>DISPLAY</h3>
@@ -386,8 +403,9 @@ function buildRollTable(boost=BASE_BOOST){
  const rankNorm=16*Array.from({length:16},(_,word)=>1/(1+word/14)).reduce((x,y)=>x+y,0);
  const legacyMass=1-GENERATED_RANK_MASS.reduce((x,y)=>x+y,0);
  const weights=A.map((a,i)=>{
-  if(i>=legacyCount+2048)return 0;
-  const base=i<legacyCount?legacyMass/a[1]/legacyTotal:GENERATED_RANK_MASS[a[5]]/(1+a[4]/14)/rankNorm;
+  const normalEnd=legacyCount+2048,originReward=i>=normalEnd&&i<normalEnd+4;
+  if(i>=normalEnd&&!originReward)return 0;
+  const base=originReward?1/a[1]:i<legacyCount?legacyMass/a[1]/legacyTotal:GENERATED_RANK_MASS[a[5]]/(1+a[4]/14)/rankNorm;
   const factor=Math.pow(Math.max(1,Math.min(15,boost)),Math.min(1.25,Math.log10(1/base)/5));
   return base*factor;
  });
@@ -440,7 +458,8 @@ const state = {
     skyWins: stored.skyWins && typeof stored.skyWins==="object"?stored.skyWins:{},
     skyCooldowns: stored.skyCooldowns && typeof stored.skyCooldowns==="object"?stored.skyCooldowns:{},
     skyBest: stored.skyBest && typeof stored.skyBest==="object"?stored.skyBest:{},
-    saveVersion:13,
+    saveVersion:14,
+    safePosition:stored.safePosition&&[stored.safePosition.x,stored.safePosition.z,stored.safePosition.yaw].every(Number.isFinite)?{x:stored.safePosition.x,z:stored.safePosition.z,yaw:stored.safePosition.yaw}:null,
     originDesigns:Object.fromEntries(["core","gate","garden","market","academy","museum"].map(k=>[k,Array.isArray(stored.originDesigns?.[k])?[...new Set([0,...stored.originDesigns[k].filter(n=>Number.isInteger(n)&&n>=0&&n<=3)])]:Array.from({length:1+Math.max(0,Math.min(3,Math.floor(Number(stored.originProjects?.[k])||0)))},(_,i)=>i)])),
     originSelected:Object.fromEntries(["core","gate","garden","market","academy","museum"].map(k=>[k,Math.max(0,Math.min(3,Math.floor(Number(stored.originSelected?.[k]??stored.originProjects?.[k])||0)))])),
     originProjects:Object.fromEntries(["core","gate","garden","market","academy","museum"].map(k=>[k,Math.max(0,Math.min(3,Math.floor(Number(stored.originProjects?.[k])||0)))])),
@@ -493,6 +512,7 @@ let auto = false,
 
 function save() {
     if(!enteredProfile)return;
+    rememberSafePosition();
     try {
         localStorage.setItem(saveKey, JSON.stringify({
             ...state,
@@ -500,8 +520,8 @@ function save() {
             luckBoost,
             luckExpires,
             lavaSlowUntil
-        }))
-    } catch (e) {}
+        }));$("saveWarning").hidden=true;
+    } catch (e) {$("saveWarning").hidden=false;console.warn("Infinity RNG save failed",e);}
 }
 
 function updateHUD() {
@@ -547,7 +567,7 @@ function permanentSpeed(){return 1+SPEED_UPGRADES.reduce((sum,u)=>sum+(state.cla
 function activeRollSpeed(){return permanentSpeed()*(state.speedRolls>0?state.speedBoost:1)*(1+equippedPower().speed+state.originProjects.market*.025);}
 function permanentLuck(){return 1+LUCK_UPGRADES.reduce((sum,u)=>sum+(state.claimedUpgrades.includes(u.id)?u.bonus:0),0);}
 function auraPower(a){
- const tier=auraVisualProfile(a).tier,amount=[.025,.04,.065,.09,.13,.18,.24][tier],power={luck:0,speed:0,credits:0,move:0,glide:0};
+ const tier=rarityTier(Math.max(1,a[1])),amount=[.025,.04,.065,.09,.13,.18,.24][tier],power={luck:0,speed:0,credits:0,move:0,glide:0};
  if(a[0]===ASCENDANT){return {luck:.15,speed:.12,credits:.20,move:.08,glide:.10};}
  const type=a.length>3?["speed","luck","glide","credits","speed","luck","glide","credits","luck","speed","move","move","credits","luck","credits","glide"][a[3]]:({Dust:"credits",Spark:"speed",Breeze:"move",Frost:"glide",Flame:"speed",Storm:"move",Venom:"credits",Astral:"glide",Celestial:"credits",Void:"luck",Eternity:"speed",INFINITY:"luck"}[a[0]]||"luck");
  power[type]=amount*(type==="credits"?1.6:type==="move"||type==="glide"?.55:1);return power;
@@ -559,14 +579,14 @@ function duplicateCredits(a){const rarity=archiveOdds(a);return Math.max(1,Math.
 function grantAura(a){const duplicate=!!state.owned[a[0]];const base=duplicate?duplicateCredits(a):0,bonus=base*(equippedPower().credits+state.originProjects.academy*.05)+state.creditBonusCarry;const extra=duplicate?Math.floor(bonus):0,credits=base+extra;if(duplicate)state.creditBonusCarry=bonus-extra;state.owned[a[0]]=(state.owned[a[0]]||0)+1;state.credits=Math.min(1000000000,state.credits+credits);return credits;}
 if(Number(stored.saveVersion||0)<5){for(const [name,count] of Object.entries(state.owned)){if(count>1)state.credits=Math.min(1000000000,state.credits+(count-1)*duplicateCredits(A[auraLookup.get(name)]));}}
 
-function shrineChance(a){const region=BIOME_REWARDS.find(b=>b.names.includes(a[0]));if(!region)return null;const weights=[65,24,7,.8].map((w,i)=>w*Math.pow(5,i*.72));return weights[region.names.indexOf(a[0])]/weights.reduce((x,y)=>x+y,0);}
+function shrineChance(a){const region=BIOME_REWARDS.find(b=>b.id!=="origin"&&b.names.includes(a[0]));if(!region)return null;const weights=[65,24,7,.8].map((w,i)=>w*Math.pow(5,i*.72));return weights[region.names.indexOf(a[0])]/weights.reduce((x,y)=>x+y,0);}
 function archiveOdds(a){return a[0]===ASCENDANT?Infinity:shrineChance(a)!==null?a[1]:baseArchiveOdds[auraLookup.get(a[0])];}
 function auraOddsLabel(a){const chance=shrineChance(a);return a[0]===ASCENDANT?"Journey exclusive":chance!==null?"Shrine reward · "+(chance*100).toFixed(1)+"% per trial":"Base 1 in "+archiveOdds(a).toLocaleString();}
 function archiveTheme(a){const region=BIOME_REWARDS.find(b=>b.names.includes(a[0]));return a[0]===ASCENDANT?"Ascension":region?region.name:a.length>3?themes[a[3]]:"Original";}
 function renderRollHistory(){
  const root=$("rollHistory");root.replaceChildren();
  const heading=document.createElement("strong");heading.textContent="LAST FIVE ROLLS";root.appendChild(heading);
- for(const item of state.recent){const a=A[auraLookup.get(item.name)],row=document.createElement("div");row.textContent=auraDisplayName(a)+" · 1 in "+item.odds.toLocaleString();row.style.color=hex(a[2]);root.appendChild(row);}
+ for(const item of state.recent){const a=A[auraLookup.get(item.name)],row=document.createElement("div"),name=document.createElement("span"),odds=document.createElement("span");name.textContent=auraDisplayName(a);name.title=name.textContent;odds.textContent="1:"+item.odds.toLocaleString();row.style.color=hex(auraColor(a));row.append(name,odds);root.appendChild(row);}
  if(!state.recent.length){const row=document.createElement("div");row.textContent="Your first roll awaits.";root.appendChild(row);}
 }
 let soundContext=null;
@@ -2504,7 +2524,7 @@ function buildSpawnHub(){
    if(o.isMesh&&o.geometry&&o.geometry.boundingSphere&&o.geometry.boundingSphere.radius<1.3)o.castShadow=false;
  });
  for(let i=firstCollider;i<worldColliders.length;i++)worldColliders[i].z+=ORIGIN_Z;
- return {baseY:base,topY:top,themeMaterials:{crystalMat,innerMat,paving,trim,leaves,glow,violet},crystal:animations.crystal,halo:animations.halo,banners:animations.banners,
+ return {root,baseY:base,topY:top,themeMaterials:{crystalMat,innerMat,paving,trim,leaves,glow,violet},crystal:animations.crystal,halo:animations.halo,banners:animations.banners,
   waterfalls:animations.waterfalls,lights:animations.lights,motes:animations.motes,
   orbiters:animations.orbiters,
   spray:animations.spray,foam:animations.foam,magicalLight};
@@ -4979,8 +4999,8 @@ function auraReach(profile){return [1.08,1.23,1.45,1.72,2.02,2.36,2.72][Math.max
 function auraVisualProfile(data){
  const name=data[0].toLowerCase(),theme=data.length>3?data[3]:-1;
  const rank=data.length>3?data[5]:Math.max(0,A.indexOf(data)-3);
- const rarity=Math.max(1,data[1]);
- const tier=rarity>=1600000?6:rarity>=100000?5:rarity>=10000?4:rarity>=1000?3:rarity>=100?2:rarity>=20?1:0;
+ const rarity=auraRarityOdds(data);
+ const tier=rarityTier(rarity);
  let pose="ready";
  if(/dust|breeze|forest/i.test(name))pose="drift";
  if(/flame|ember|inferno|phoenix|solar|crimson|storm|thunder|venom|warden/i.test(name)
@@ -4997,10 +5017,9 @@ function auraVisualProfile(data){
     &&rarity>=5000;
  return {pose,hover,rank,rarity,theme,tier};
 }
-function auraRarity(data){
- const n=Math.max(1,data[1]);
- return n>=1600000?"INFINITE":n>=100000?"DIVINE":n>=10000?"MYTHIC":n>=1000?"LEGENDARY":n>=100?"RARE":n>=20?"UNCOMMON":"COMMON";
-}
+function auraRarityOdds(data){const n=archiveOdds(data);return Number.isFinite(n)?Math.max(1,shrineChance(data)!==null?data[1]:n):Math.max(1,data[1]);}
+function rarityTier(n){return n>=1600000?6:n>=100000?5:n>=10000?4:n>=1000?3:n>=100?2:n>=20?1:0;}
+function auraRarity(data){return ["COMMON","UNCOMMON","RARE","LEGENDARY","MYTHIC","DIVINE","INFINITE"][rarityTier(auraRarityOdds(data))];}
 function refreshAuraTag(data){
  const ctx=auraTagCtx,c="#"+auraColor(data).toString(16).padStart(6,"0");
  ctx.clearRect(0,0,512,128);
@@ -6261,7 +6280,7 @@ renderer.domElement.addEventListener("wheel", e => {
 window.addEventListener("resize", () => {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight)
+    if(!previewCanvasActive)renderer.setSize(innerWidth, innerHeight)
 });
 
 let lastBiome = "",
@@ -6333,7 +6352,13 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
   frontierBlend=hudPrefs.reduced||u<0||u>=1?0:Math.sin(Math.PI*u)**.65;
   if(u>=1)frontierOverlay.classList.remove("active");
  }
- let lastShopTick=0,lastProjectCount=Object.keys(state.owned).length;
+ let lastShopTick=0,lastProjectCount=Object.keys(state.owned).length,lastPositionSave=0,perfCount=0,perfStarted=performance.now();
+function safeSaveFloor(x,z){return Math.max(ground(x,z),gradedWalkHeight(x,z),roadWalkHeight(x,z),waystationWalkHeight(x,z),hubWalkHeight(x,z),gameArenaWalkHeight(x,z));}
+function safeSavePoint(x,z){if(!worldWalkable(x,z)||isRiverWater(x,z)&&!bridgeAt(x,z))return null;const y=safeSaveFloor(x,z);return Number.isFinite(y)&&canStand(x,z,y+.4)?y:null;}
+function rememberSafePosition(){if(!worldReady||!enteredProfile||gliding||activeAdventure||activeBiomeTrial||!onGround)return;const {x,y,z}=player.position,floor=safeSavePoint(x,z);if(floor!==null&&Math.abs(y-floor)<2)state.safePosition={x,z,yaw};}
+function restoreSafePosition(){const p=state.safePosition;if(!p)return;const floor=safeSavePoint(p.x,p.z);if(floor===null)return;player.position.set(p.x,floor+.1,p.z);yaw=p.yaw;velocityY=0;onGround=false;wasInOrigin=p.z<-420;}
+function updatePerfReadout(now){if(now-perfStarted<1000){perfCount++;return;}const node=$("performanceReadout");if(!node.hidden){const info=renderer.info;node.textContent=Math.round(perfCount*1000/(now-perfStarted))+" FPS\n"+info.render.calls.toLocaleString()+" draw calls\n"+info.render.triangles.toLocaleString()+" triangles\n"+info.memory.geometries+" geometries · "+info.memory.textures+" textures";}perfStarted=now;perfCount=0;}
+window.addEventListener("pagehide",()=>{if(enteredProfile)save();});
  function animate() {
     requestAnimationFrame(animate);
     if(menuOpen||document.hidden){clock.getDelta();return;}
@@ -6344,7 +6369,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
       else if(now-lastShopTick>500){lastShopTick=now;updateShopCountdown();}
       return;
     }
-    const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+    const dt=Math.min(clock.getDelta(),.10),t=clock.elapsedTime;
     updateGuideLayout();
     updateDayNight(dt);
     if(!hudPrefs.performance||frameN%2===0){animateWind(t);animateSpawnHub(t);}
@@ -6381,14 +6406,12 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
             dz = z * Math.cos(yaw) - x * Math.sin(yaw),
             len = Math.hypot(dx, dz),
             speed = ((sprintToggle || keys.ShiftLeft || keys.ShiftRight) ? 17 : 10)*(1+(activeAdventure||activeBiomeTrial?0:equippedPower().move));
-        let nx = player.position.x + dx / len * dt * speed,
-            nz = player.position.z + dz / len * dt * speed;
+        const steps=Math.max(1,Math.ceil(dt/.025)),stepX=dx/len*dt*speed/steps,stepZ=dz/len*dt*speed/steps;
         // Impassable water gaps except within the four bridge corridors.
         function legal(px, pz) {
             return worldWalkable(px,pz)&&riverCrossingLegal(px,pz,player.position.y,!onGround)
         }
-        if (legal(nx, player.position.z)&&canStand(nx,player.position.z,player.position.y)) player.position.x = nx;
-        if (legal(player.position.x, nz)&&canStand(player.position.x,nz,player.position.y)) player.position.z = nz;
+        for(let step=0;step<steps;step++){const nx=player.position.x+stepX,nz=player.position.z+stepZ;if(legal(nx,player.position.z)&&canStand(nx,player.position.z,player.position.y))player.position.x=nx;if(legal(player.position.x,nz)&&canStand(player.position.x,nz,player.position.y))player.position.z=nz;}
         player.position.x = Math.max(-420, Math.min(420, player.position.x));
         player.position.z = Math.max(ORIGIN_BACK, Math.min(420, player.position.z));
         let angle = Math.atan2(-dx, -dz);
@@ -6535,8 +6558,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
     if (jumpBufferUntil>performance.now()&&(onGround||performance.now()-lastGroundAt<100)&&!gliding&&!activeAdventure?.paused) {
         velocityY=14.5;onGround=false;lastGroundAt=-1000;jumpBufferUntil=0;gameSound("jump");
     }
-    if(!gliding)velocityY -= 22 * dt;
-    if(!gliding)player.position.y += velocityY * dt;
+    if(!gliding){player.position.y+=velocityY*dt-11*dt*dt;velocityY-=22*dt;}
     if (player.position.y <= floor) {
         player.position.y = floor;
         velocityY = 0;
@@ -6765,7 +6787,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
         $("coords").textContent = Math.round(player.position.x) + ", " + Math.round(player.position.z)
     }
     skySphere.position.copy(camera.position);
-    renderer.render(scene, camera)
+    renderer.render(scene, camera);updatePerfReadout(now);if(now-lastPositionSave>10000){lastPositionSave=now;save();}
 }
 // V20 campaign: preserve old tower wins and save key.
 const journeyRelics=[],questPanel=$("questPanel");
@@ -6833,9 +6855,10 @@ function updateJourney(t){
  }
  if(changed){save();refreshJourney();}else if(questPanel.classList.contains("open")&&frameN%30===0)refreshJourney();
 }
+document.addEventListener("keydown",e=>{if(!menuOpen&&e.code==="F3"&&!e.repeat){e.preventDefault();$("performanceReadout").hidden=!$("performanceReadout").hidden;}});
 document.addEventListener("keydown",e=>{if(!menuOpen&&e.code==="KeyH"&&!e.repeat&&!e.target?.matches?.("input,textarea,select,[contenteditable]")){hudPrefs.focus=!hudPrefs.focus;applyHudPrefs();save();}});
 let merchantTab="shop",merchantLatch=false,tutorialStep=-1;
-function closeMerchant(){ $("merchantPanel").hidden=true;document.body.classList.remove("store-open");clearGameKeys(); }
+function closeMerchant(){restoreWorldCanvas();$("merchantPanel").hidden=true;document.body.classList.remove("store-open");clearGameKeys(); }
 function showCreditGain(amount){const node=$("creditGain");node.textContent="+"+amount+" CR";node.classList.remove("earned");void node.offsetWidth;node.classList.add("earned");}
 function renderTravelUpgrade(root){
  const heading=document.createElement("h3");heading.className="store-group";heading.innerHTML=uiIcon("map")+" Travel";root.appendChild(heading);
@@ -6846,84 +6869,72 @@ function renderTravelUpgrade(root){
  row.append(emblem,info,btn);root.appendChild(row);
 }
 function renderWorldThemes(root){
- const h=document.createElement("h3");h.className="store-group";h.innerHTML=uiIcon("realms")+" World customization";root.appendChild(h);
- const note=document.createElement("p");note.className="merchant-note";note.textContent="Unlock new Origin designs using credits and collection milestones. Equip unlocked designs whenever you want. Each save has its own world.";root.appendChild(note);
- const count=Object.keys(state.owned).length;
- for(const t of WORLD_THEMES){
-  const unlocked=t.id==="origin"||state.worldUnlocks.includes(t.id),equipped=state.worldTheme===t.id;
-  const row=document.createElement("div");row.className="merchant-row";row.classList.toggle("claimed",equipped);
-  const icon=document.createElement("span");icon.className="merchant-emblem";icon.style.color="#"+t.color.toString(16).padStart(6,"0");icon.innerHTML=storeInfinity("#"+t.color.toString(16).padStart(6,"0"),t.need/15);
-  const info=document.createElement("div"),name=document.createElement("strong"),detail=document.createElement("small");name.textContent=t.name;detail.textContent=unlocked?"Unlocked · changes crystal, plaza, gardens and lighting":t.need+" unique auras · "+t.cost+" CR";info.append(name,detail);
-  const btn=document.createElement("button");btn.textContent=equipped?"EQUIPPED":unlocked?"EQUIP":count<t.need?"LOCKED":"UNLOCK";btn.disabled=equipped||(!unlocked&&(count<t.need||state.credits<t.cost||busy));
-  btn.onclick=()=>{if(!unlocked){if(busy||Object.keys(state.owned).length<t.need||state.credits<t.cost)return;state.credits-=t.cost;state.worldUnlocks.push(t.id);}state.worldTheme=t.id;applyWorldTheme();save();updateHUD();renderMerchant();gameSound("milestone");};
-  row.append(icon,info,btn);root.appendChild(row);
- }
+ const h=document.createElement("h3");h.className="store-group";h.innerHTML=uiIcon("realms")+" World themes";root.appendChild(h);
+ const note=document.createElement("p");note.className="merchant-note";note.textContent="Preview the complete Origin plaza, its crystal, paving, gardens and lighting before unlocking a theme.";root.appendChild(note);
+ const choices=document.createElement("div");choices.className="theme-choices";
+ for(const t of WORLD_THEMES){const b=document.createElement("button");b.classList.toggle("active",customCategory==="theme"&&customTheme===t.id);b.style.setProperty("--swatch",hex(t.color));b.innerHTML='<span class="theme-swatch"></span>';b.append(t.name);b.onclick=()=>{customCategory="theme";customTheme=t.id;renderMerchant();};choices.appendChild(b);}
+ root.appendChild(choices);
+ if(customCategory!=="theme")return;
+ const t=WORLD_THEMES.find(v=>v.id===customTheme)||WORLD_THEMES[0],unlocked=t.id==="origin"||state.worldUnlocks.includes(t.id),equipped=state.worldTheme===t.id,count=Object.keys(state.owned).length;
+ const preview=document.createElement("div");preview.className="custom-preview";attachCustomPreview(preview);const label=document.createElement("div");label.className="custom-preview-label";label.textContent=t.name;preview.appendChild(label);root.appendChild(preview);loadCustomModel("theme",0,t);renderCustomFrame(performance.now()/1000);
+ const detail=document.createElement("p");detail.className="merchant-note";detail.textContent=unlocked?"Owned theme · switch freely.":t.need+" unique auras · "+t.cost+" CR";root.appendChild(detail);
+ const btn=document.createElement("button");btn.className="custom-buy";btn.textContent=equipped?"EQUIPPED":unlocked?"EQUIP THEME":"UNLOCK & EQUIP · "+t.cost+" CR";btn.disabled=equipped||busy||(!unlocked&&(count<t.need||state.credits<t.cost));
+ btn.onclick=()=>{if(busy)return;if(!unlocked){if(Object.keys(state.owned).length<t.need||state.credits<t.cost)return;state.credits-=t.cost;state.worldUnlocks.push(t.id);}state.worldTheme=t.id;applyWorldTheme();save();updateHUD();renderMerchant();gameSound("milestone");};root.appendChild(btn);
 }
 function activateQueuedBoosts(){
  for(const type of ["luck","speed"]){const speed=type==="speed";if((speed?state.speedRolls:state.boostRolls)>0)continue;const idx=state.boostQueue.findIndex(v=>v.type===type);if(idx<0)continue;const item=state.boostQueue.splice(idx,1)[0];if(speed){state.speedBoost=item.value;state.speedRolls=item.rolls;}else{state.shopBoost=item.value;state.boostRolls=item.rolls;}}
 }
 function storeInfinity(color,index=0){return '<svg class="store-infinity" viewBox="0 0 64 46" style="--ink:'+color+';--phase:'+(-index*.27)+'s" aria-hidden="true"><path class="infinity-back" d="M32 23C20 4 4 6 4 23S20 42 32 23 60 4 60 23 44 42 32 23Z"/><path class="infinity-flow" d="M32 23C20 4 4 6 4 23S20 42 32 23 60 4 60 23 44 42 32 23Z"/><circle cx="32" cy="23" r="3" fill="currentColor"/></svg>';}
-let customCategory="core",customLevel=0,customPreview=null,previewModels=null,lastCustomFrame=-Infinity,previewStart=0;
-// Use the actual game mesh geometry, rendered through a lightweight CPU 3D
-// turntable. No second WebGL context, GPU readback or world draw calls.
-function loadCustomModel(id,level){
- const positions=[],faces=[],tmp=new T.Vector3();
- function collect(root){
+let customCategory="core",customLevel=0,customTheme=state.worldTheme,customPreview=null,previewCanvasActive=false,previewPrevious=null,previewStart=0;
+const previewScene=new T.Scene(),previewCamera=new T.PerspectiveCamera(36,5/3,.1,1000),previewTurntable=new T.Group();
+previewScene.background=new T.Color(0x10182b);previewScene.add(previewTurntable);
+previewScene.add(new T.HemisphereLight(0xe7efff,0x5d5267,1.45));
+const previewKey=new T.DirectionalLight(0xffe7cf,2.2);previewKey.position.set(8,12,9);previewScene.add(previewKey);
+const previewRim=new T.DirectionalLight(0x9aafff,1.2);previewRim.position.set(-8,4,-9);previewScene.add(previewRim);
+const previewMaterials=new Set();let previewGroup=null;
+function loadCustomModel(id,level,theme=null){
+ previewTurntable.rotation.set(0,0,0);previewTurntable.clear();for(const m of previewMaterials)m.dispose();previewMaterials.clear();
+ const group=new T.Group();previewGroup=group;previewTurntable.add(group);
+ const materialMap=new Map(),m=spawnHub.themeMaterials;
+ function override(src,color,emissive){if(!src)return;const clone=src.clone();clone.color?.setHex(color);if(emissive!==undefined)clone.emissive?.setHex(emissive);previewMaterials.add(clone);materialMap.set(src,clone);}
+ if(theme){override(m.crystalMat,theme.color,theme.emissive);override(m.innerMat,theme.inner,theme.emissive);override(m.paving,theme.paving);override(m.trim,theme.trim);override(m.leaves,theme.leaf);override(m.glow,theme.color,theme.emissive);override(m.violet,theme.color,theme.emissive);override(worldThemeAccent,theme.inner,theme.emissive);}
+ function collect(root,forceRoot=false){
   if(!root)return;root.updateWorldMatrix(true,true);
-  root.traverse(o=>{
-   if(!o.isMesh||!o.geometry||o.material===projectPathMat)return;
-   // Preview one of the identical mirrored garden courtyards at full scale.
-   if(id==="garden"&&o.getWorldPosition(tmp).x<0)return;
-   if(o.material?.visible===false)return;
-   const original=o.geometry,p=original.parameters||{};let geo=original;
-   if(original.type==="TorusGeometry")geo=new T.TorusGeometry(p.radius,p.tube,6,24,p.arc);
-   else if(original.type==="SphereGeometry")geo=new T.SphereGeometry(p.radius,10,7);
-   else if(original.type==="CylinderGeometry")geo=new T.CylinderGeometry(p.radiusTop,p.radiusBottom,p.height,Math.min(12,p.radialSegments||12),1,p.openEnded);
-   else if(original.type==="ConeGeometry")geo=new T.ConeGeometry(p.radius,p.height,Math.min(12,p.radialSegments||12),1,p.openEnded);
-   const a=geo.attributes.position,idx=geo.index;if(!a){if(geo!==original)geo.dispose();return;}
-   const offset=positions.length;
-   for(let k=0;k<a.count;k++){tmp.fromBufferAttribute(a,k).applyMatrix4(o.matrixWorld);positions.push([tmp.x,tmp.y,tmp.z]);}
-   const material=Array.isArray(o.material)?o.material[0]:o.material;
-   const color=material?.color?material.color.getHex():0x9f9bb0;
-   const r=(color>>16)&255,g=(color>>8)&255,b=color&255;
-   const count=idx?idx.count:a.count,step=Math.max(1,Math.ceil(count/3/1500));
-   for(let k=0;k+2<count;k+=3*step){faces.push([offset+(idx?idx.getX(k):k),offset+(idx?idx.getX(k+1):k+1),offset+(idx?idx.getX(k+2):k+2),r,g,b]);}
-   if(geo!==original)geo.dispose();
-  });
+  function walk(o,visible){
+   const show=visible&&(o===root&&forceRoot||o===worldThemeOrnaments&&theme?theme?.id!=="origin"||o===root&&forceRoot:o.visible);
+   if(!show)return;
+   if(o.isMesh&&o.geometry&&!(id!=="theme"&&o.material===projectPathMat)){
+    if(id!=="garden"||o.getWorldPosition(new T.Vector3()).x>=0){
+     const clone=o.clone(false);clone.matrix.copy(o.matrixWorld);clone.matrixAutoUpdate=false;clone.visible=true;
+     clone.material=Array.isArray(o.material)?o.material.map(v=>materialMap.get(v)||v):materialMap.get(o.material)||o.material;
+     group.add(clone);
+    }
+   }
+   for(const child of o.children)walk(child,show);
+  }
+  walk(root,true);
  }
- if(id==="core")collect(spawnHub.crystal);
- if(id==="gate")collect(frontierGateModel);
- for(let n=1;n<=level;n++)collect(projectStages.get(id+":"+n));
- if(!positions.length){
-  const base=new T.Mesh(new T.BoxGeometry(12,.65,9),projectGreen);collect(base);base.geometry.dispose();
-  const edge=new T.Mesh(new T.BoxGeometry(12.6,.25,9.6),projectStone);edge.position.y=-.45;collect(edge);edge.geometry.dispose();
- }
- let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
- for(const v of positions)for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],v[k]);hi[k]=Math.max(hi[k],v[k]);}
- const center=lo.map((v,k)=>(v+hi[k])/2),radius=Math.max(1,Math.hypot(...hi.map((v,k)=>(v-lo[k])/2)));
- previewModels={vertices:positions.map(v=>v.map((n,k)=>(n-center[k])/radius)),faces};
- previewStart=performance.now()/1000;lastCustomFrame=-Infinity;
+ if(id==="theme"){collect(spawnHub.root,true);for(const project of ORIGIN_PROJECTS){if(project.id==="core"||project.id==="gate")continue;for(let n=1;n<=selectedOriginDesign(project.id);n++)collect(projectStages.get(project.id+":"+n),true);}for(let n=1;n<=selectedOriginDesign("core");n++)collect(projectStages.get("core:"+n),true);}
+ else{if(id==="core")collect(spawnHub.crystal,true);if(id==="gate")collect(frontierGateModel,true);for(let n=1;n<=level;n++)collect(projectStages.get(id+":"+n),true);}
+ if(!group.children.length){const pad=new T.Mesh(previewPlotGeometry,projectGreen);group.add(pad);}
+ group.updateMatrixWorld(true);const bounds=new T.Box3().setFromObject(group),center=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3());
+ group.position.sub(center);const radius=Math.max(1,size.length()/2),distance=radius/Math.sin(T.MathUtils.degToRad(previewCamera.fov/2))*1.09;
+ const direction=new T.Vector3(1,.66,1.5).normalize();previewCamera.position.copy(direction.multiplyScalar(distance));previewCamera.near=Math.max(.02,distance-radius*1.4);previewCamera.far=distance+radius*4+100;previewCamera.lookAt(0,0,0);previewCamera.updateProjectionMatrix();
+ previewStart=performance.now()/1000;
 }
+const previewPlotGeometry=new T.BoxGeometry(12,.65,9);
 function attachCustomPreview(parent){
- customPreview=document.createElement("canvas");customPreview.width=600;customPreview.height=360;
- customPreview.setAttribute("aria-label","Rotating 3D preview of selected design");parent.appendChild(customPreview);
+ if(!previewCanvasActive){previewPrevious={ratio:renderer.getPixelRatio(),shadow:renderer.shadowMap.enabled,exposure:renderer.toneMappingExposure};previewCanvasActive=true;renderer.shadowMap.enabled=false;renderer.toneMappingExposure=1.05;renderer.setPixelRatio(Math.min(2,Math.max(1,devicePixelRatio)));renderer.setSize(900,540,false);}
+ customPreview=renderer.domElement;customPreview.style.width="100%";customPreview.style.height="auto";customPreview.setAttribute("aria-label","Full detail rotating 3D preview");parent.appendChild(customPreview);
+}
+function restoreWorldCanvas(){
+ if(!previewCanvasActive)return;document.body.prepend(renderer.domElement);renderer.domElement.removeAttribute("aria-label");
+ renderer.setPixelRatio(previewPrevious.ratio);renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=previewPrevious.shadow;renderer.shadowMap.needsUpdate=true;renderer.toneMappingExposure=previewPrevious.exposure;
+ previewCanvasActive=false;previewPrevious=null;customPreview=null;previewTurntable.clear();previewGroup=null;for(const m of previewMaterials)m.dispose();previewMaterials.clear();
 }
 function renderCustomFrame(t){
- if(!customPreview?.isConnected||!previewModels||$("merchantPanel").hidden||merchantTab!=="architect")return false;
- if(t-lastCustomFrame<1/16)return true;lastCustomFrame=t;
- const ctx=customPreview.getContext("2d");if(!ctx)return true;
- const w=customPreview.width,h=customPreview.height,angle=.7+(hudPrefs.reduced?0:(t-previewStart)*.42),c=Math.cos(angle),s=Math.sin(angle),tilt=.37,ct=Math.cos(tilt),st=Math.sin(tilt);
- ctx.clearRect(0,0,w,h);const bg=ctx.createRadialGradient(w/2,h*.42,10,w/2,h*.5,w*.5);bg.addColorStop(0,"#2f405c");bg.addColorStop(1,"#11192c");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- ctx.strokeStyle="#7586a32e";ctx.lineWidth=1;for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(w/2,h*.82,70+i*42,12+i*6,0,0,Math.PI*2);ctx.stroke();}
- const scale=h*.43;
- const v=previewModels.vertices.map(([x,y,z])=>{const xx=c*x+s*z,zz=-s*x+c*z,yy=y*ct-zz*st,depth=y*st+zz*ct,p=3.8/(3.8-depth);return [w/2+xx*scale*p,h*.48-yy*scale*p,depth,xx,yy];});
- const ordered=[];
- for(const f of previewModels.faces){const a=v[f[0]],b=v[f[1]],d=v[f[2]],area=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]);if(area>=-.02)continue;
-  const ux=b[3]-a[3],uy=b[4]-a[4],uz=b[2]-a[2],vx=d[3]-a[3],vy=d[4]-a[4],vz=d[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,n=Math.hypot(nx,ny,nz)||1;
-  const shade=.60+.45*Math.max(0,(-nx*.3+ny*.65+nz*.65)/n);ordered.push([a,b,d,(a[2]+b[2]+d[2])/3,f[3],f[4],f[5],shade]);
- }
- ordered.sort((a,b)=>a[3]-b[3]);for(const [a,b,d,depth,r,g,blue,shade] of ordered){ctx.fillStyle="rgb("+Math.min(255,Math.round(r*shade+12))+","+Math.min(255,Math.round(g*shade+12))+","+Math.min(255,Math.round(blue*shade+16))+")";ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.fill();}
- return true;
+ if(!previewCanvasActive||!customPreview?.isConnected||!previewGroup||$("merchantPanel").hidden||merchantTab!=="architect")return false;
+ previewTurntable.rotation.y=.4+(hudPrefs.reduced?0:(t-previewStart)*.38);renderer.render(previewScene,previewCamera);return true;
 }
 function renderOriginArchitect(root){
  const rank=originLevel();
@@ -6931,8 +6942,9 @@ function renderOriginArchitect(root){
  const categories=document.createElement("div");categories.className="custom-categories";
  for(const project of ORIGIN_PROJECTS){const b=document.createElement("button");b.textContent=project.name;b.classList.toggle("active",customCategory===project.id);b.onclick=()=>{customCategory=project.id;customLevel=selectedOriginDesign(project.id);renderMerchant();};categories.appendChild(b);}
  root.appendChild(categories);
+ if(customCategory==="theme")return;
  const index=ORIGIN_PROJECTS.findIndex(p=>p.id===customCategory),project=ORIGIN_PROJECTS[index],owned=state.originDesigns[project.id];
- const preview=document.createElement("div");preview.className="custom-preview";attachCustomPreview(preview);const label=document.createElement("div");label.className="custom-preview-label";label.textContent=customLevel===0?"Original design":project.tiers[customLevel-1];preview.appendChild(label);root.appendChild(preview);lastCustomFrame=-Infinity;loadCustomModel(project.id,customLevel);renderCustomFrame(performance.now()/1000);const hint=document.createElement("p");hint.className="custom-preview-note";hint.textContent=customLevel===0&&!["core","gate"].includes(project.id)?"Original: empty building plot. Select a design below to preview the structure.":"Live 3D model · rotates automatically"+(project.id==="garden"?" · one mirrored courtyard shown":"")+" · select any design below, including locked ones.";root.appendChild(hint);
+ const preview=document.createElement("div");preview.className="custom-preview";attachCustomPreview(preview);const label=document.createElement("div");label.className="custom-preview-label";label.textContent=customLevel===0?"Original design":project.tiers[customLevel-1];preview.appendChild(label);root.appendChild(preview);loadCustomModel(project.id,customLevel);renderCustomFrame(performance.now()/1000);const hint=document.createElement("p");hint.className="custom-preview-note";hint.textContent=customLevel===0&&!["core","gate"].includes(project.id)?"Original: empty building plot. Select a design below to preview the structure.":"Full-detail 3D model · actual game textures and geometry · select any design below, including locked ones.";root.appendChild(hint);
  const choices=document.createElement("div");choices.className="custom-options";
  for(let n=0;n<=3;n++){const b=document.createElement("button");b.classList.toggle("active",n===customLevel);b.textContent=(n===0?"Original":project.tiers[n-1])+" · "+(selectedOriginDesign(project.id)===n?"EQUIPPED":owned.includes(n)?"OWNED":"PREVIEW");b.onclick=()=>{customLevel=n;renderMerchant();if(n>0)updateTutorial("design");};choices.appendChild(b);}
  root.appendChild(choices);
@@ -6942,10 +6954,10 @@ function renderOriginArchitect(root){
 }
 function renderMerchant(){
  if(merchantTab==="shop"&&syncShopStock())save();
- const panel=$("merchantPanel"),scroll=panel.querySelector(".store-content")?.scrollTop||0;panel.replaceChildren();const root=document.createElement("div");root.className="store-content";panel.appendChild(root);const header=document.createElement("div");header.className="merchant-head";const title=document.createElement("h2");title.textContent=merchantTab==="shop"?"Luck Shop":merchantTab==="architect"?"Customization":"Upgrade Store";const close=document.createElement("button");close.textContent="Close";close.onclick=closeMerchant;header.append(title,close);root.appendChild(header);
+ const panel=$("merchantPanel"),scroll=panel.querySelector(".store-content")?.scrollTop||0;if(previewCanvasActive)document.body.prepend(renderer.domElement);panel.replaceChildren();const root=document.createElement("div");root.className="store-content";panel.appendChild(root);const header=document.createElement("div");header.className="merchant-head";const title=document.createElement("h2");title.textContent=merchantTab==="shop"?"Luck Shop":merchantTab==="architect"?"Customization":"Upgrade Store";const close=document.createElement("button");close.textContent="Close";close.onclick=closeMerchant;header.append(title,close);root.appendChild(header);
  const wallet=document.createElement("div");wallet.className="merchant-wallet";wallet.textContent=state.credits.toLocaleString()+" CR · Luck ×"+permanentLuck().toFixed(2)+" · Speed ×"+permanentSpeed().toFixed(2);root.appendChild(wallet);
  panel.dataset.store=merchantTab==="architect"?"upgrades":merchantTab;
-if(merchantTab==="architect"){renderOriginArchitect(root);renderWorldThemes(root);root.scrollTop=scroll;return;}if(merchantTab==="shop"){const timer=document.createElement("div");timer.className="shop-refresh";timer.innerHTML='<span>Next stock refresh</span><strong id="shopCountdown"></strong>';root.appendChild(timer);const seconds=Math.max(0,Math.ceil((state.shopRefreshAt-Date.now())/1000));timer.lastElementChild.textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}const category=document.createElement("div");category.className="merchant-category";category.textContent=merchantTab==="shop"?"ORIGIN MARKET / TEMPORARY BOOSTS":"ORIGIN ACADEMY / COLLECTION REWARDS";root.appendChild(category);
+if(merchantTab==="architect"){renderOriginArchitect(root);renderWorldThemes(root);root.scrollTop=scroll;return;}restoreWorldCanvas();if(merchantTab==="shop"){const timer=document.createElement("div");timer.className="shop-refresh";timer.innerHTML='<span>Next stock refresh</span><strong id="shopCountdown"></strong>';root.appendChild(timer);const seconds=Math.max(0,Math.ceil((state.shopRefreshAt-Date.now())/1000));timer.lastElementChild.textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}const category=document.createElement("div");category.className="merchant-category";category.textContent=merchantTab==="shop"?"ORIGIN MARKET / TEMPORARY BOOSTS":"ORIGIN ACADEMY / COLLECTION REWARDS";root.appendChild(category);
  const note=document.createElement("p");note.className="merchant-note";note.textContent=merchantTab==="shop"?(state.boostRolls>0?"Active: ×"+state.shopBoost+" for "+state.boostRolls+" rolls. Stronger trial boosts take priority.":"Earn credits from duplicates. Boosts use rolls, not time. Your first copy always stays in your collection."):"Discover unique auras to claim permanent luck and roll speed. These upgrades are free; bonuses add together.";root.appendChild(note);if(merchantTab==="shop"&&state.speedRolls>0){const speed=document.createElement("p");speed.className="merchant-note";speed.textContent="Speed boost active: ×"+state.speedBoost+" · "+state.speedRolls+" rolls left";root.appendChild(speed);}
  const count=Object.keys(state.owned).length;let previousType="",itemIndex=0;
  if(merchantTab==="shop"){const q=document.createElement("div");q.className="merchant-note";q.textContent=state.boostQueue.length?"Queued boosts: "+state.boostQueue.map(v=>"×"+v.value+" "+v.type+" ("+v.rolls+" rolls)").join(" · "):"Each offer can be bought once per rotation. Sold-out items stay sold out until the five-minute refresh. Unused boosts queue automatically.";root.appendChild(q);}
@@ -6959,7 +6971,7 @@ if(merchantTab==="architect"){renderOriginArchitect(root);renderWorldThemes(root
  if(merchantTab==="upgrades"){renderTravelUpgrade(root);}else if(availableShopOffers().every(v=>state.purchasedOffers.includes(v.id))){const sold=document.createElement("p");sold.className="merchant-note";sold.textContent="All current offers sold out. Check back at the next refresh.";root.appendChild(sold);}root.scrollTop=scroll;
 }
 function openMerchant(tab){
- if(menuOpen)return;if(tab!=="architect"&&(Math.hypot(player.position.x+(tab==="shop"?61.5:-61.5),player.position.z-ORIGIN_Z+9.36)>=19||gliding||activeAdventure))return;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";merchantTab=tab;closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();$("merchantPanel").hidden=false;document.body.classList.add("store-open");renderMerchant();$("merchantPanel").querySelector(".store-content").scrollTop=0;updateTutorial(tab==="architect"?"customization":tab);
+ if(menuOpen||activeAdventure||activeBiomeTrial||gliding)return;if(tab!=="architect"&&(Math.hypot(player.position.x+(tab==="shop"?61.5:-61.5),player.position.z-ORIGIN_Z+9.36)>=19||gliding||activeAdventure))return;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";merchantTab=tab;closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();$("merchantPanel").hidden=false;document.body.classList.add("store-open");renderMerchant();$("merchantPanel").querySelector(".store-content").scrollTop=0;updateTutorial(tab==="architect"?"customization":tab);
 }
 const merchantMarkers=[];
 for(const [x,color] of [[-61.5,0xffcf76],[61.5,0xa4d9ff]]){const z=ORIGIN_Z-9.36,y=ground(x,z)+5.5;const marker=new T.Group();marker.position.set(x,y,z);scene.add(marker);const m=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.55,metalness:.45,roughness:.32});mesh(new T.OctahedronGeometry(.75),m,marker);const ring=torus(1.3,.07,m,marker);ring.rotation.x=Math.PI/2;merchantMarkers.push({marker,y});}
@@ -7001,21 +7013,22 @@ function updateGuideLayout(force=false){
 }
 function renderTutorial(){
  const panel=$("tutorialPanel");panel.replaceChildren();if(tutorialStep<0||tutorialStep>=TUTORIAL.length){panel.hidden=true;$("guideFocus").hidden=true;return;}
- const [title,desc,event,selector,task]=TUTORIAL[tutorialStep];panel.hidden=false;
+ const [title,desc,event,selector,task]=TUTORIAL[tutorialStep];panel.hidden=false;const merchantStep=event==="shop"||event==="upgrades",visited=merchantStep&&guideMerchantVisited;
  const h=document.createElement("strong");h.textContent="GUIDED JOURNEY · "+(tutorialStep+1)+"/"+TUTORIAL.length+" · "+title.toUpperCase();
- const p=document.createElement("p");p.textContent=desc;
- const instruction=document.createElement("span");instruction.className="guide-task";instruction.textContent=task;
+ const p=document.createElement("p");p.textContent=visited?(event==="shop"?"You found the Luck Shop. Browse its offers and refresh timer. Buying is optional.":"You found the Upgrade Store. Explore the permanent collection bonuses and fast travel requirements."):desc;
+ const instruction=document.createElement("span");instruction.className="guide-task";instruction.textContent=visited?"Explore the store, then select Continue.":task;
  const actions=document.createElement("div");actions.className="tutorial-buttons";
  const skip=document.createElement("button");skip.textContent="Exit guide";skip.onclick=finishTutorial;
- const next=document.createElement("button");next.textContent=tutorialStep===TUTORIAL.length-1?"Finish":"Skip step";next.onclick=advanceTutorial;
+ const next=document.createElement("button");next.textContent=visited?"Continue":tutorialStep===TUTORIAL.length-1?"Finish":"Skip step";next.onclick=advanceTutorial;
  actions.append(skip,next);panel.append(h,p,instruction,actions);
- if(event==="shop"||event==="upgrades"){closeMerchant();closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");waypoint={name:event==="shop"?"Luck Shop":"Upgrade Store",x:event==="shop"?-61.5:61.5,z:ORIGIN_Z-9.36};updateWaypoint();}if(event==="design"){const target=document.querySelector(selector);target?.scrollIntoView({block:"center"});}
+ if(merchantStep&&!visited){closeMerchant();closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");waypoint={name:event==="shop"?"Luck Shop":"Upgrade Store",x:event==="shop"?-61.5:61.5,z:ORIGIN_Z-9.36};updateWaypoint();}if(event==="design"){const target=document.querySelector(selector);target?.scrollIntoView({block:"center"});}
  updateGuideLayout(true);
 }
-function finishTutorial(){if(["shop","upgrades"].includes(TUTORIAL[tutorialStep]?.[2])){waypoint=null;updateWaypoint();}tutorialStep=-1;state.tutorialDone=true;save();renderTutorial();}
-function advanceTutorial(){if(["shop","upgrades"].includes(TUTORIAL[tutorialStep]?.[2])){waypoint=null;updateWaypoint();}tutorialStep++;if(tutorialStep>=TUTORIAL.length)finishTutorial();else renderTutorial();}
-function updateTutorial(event){if(tutorialStep>=0&&TUTORIAL[tutorialStep]?.[2]===event)advanceTutorial();}
-function startTutorial(){if(menuOpen)return;closeMerchant();closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";tutorialStep=0;renderTutorial();}
+function finishTutorial(){guideMerchantVisited=false;if(["shop","upgrades"].includes(TUTORIAL[tutorialStep]?.[2])){waypoint=null;updateWaypoint();}tutorialStep=-1;state.tutorialDone=true;save();renderTutorial();}
+function advanceTutorial(){if(["shop","upgrades"].includes(TUTORIAL[tutorialStep]?.[2])){waypoint=null;updateWaypoint();closeMerchant();}guideMerchantVisited=false;tutorialStep++;if(tutorialStep>=TUTORIAL.length)finishTutorial();else renderTutorial();}
+let guideMerchantVisited=false;
+function updateTutorial(event){if(tutorialStep<0||TUTORIAL[tutorialStep]?.[2]!==event)return;if(event==="shop"||event==="upgrades"){guideMerchantVisited=true;renderTutorial();}else advanceTutorial();}
+function startTutorial(){if(menuOpen)return;closeMerchant();closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";guideMerchantVisited=false;tutorialStep=0;renderTutorial();}
 $("tutorialReplay").onclick=startTutorial;$("helpNav").onclick=startTutorial;
 $("customNav").onclick=()=>openMerchant("architect");
 if(typeof ResizeObserver!=="undefined"){const navObserver=new ResizeObserver(()=>{if(!menuOpen)updateGuideLayout(true);});navObserver.observe(document.querySelector(".top.panel"));}
@@ -7037,7 +7050,7 @@ function showMainMenu(){
 }
 function enterWorld(){
  if(!worldReady)return;
- if(!enteredProfile)cycleStart=Date.now();enteredProfile=true;applyCharacter(state.character);applyWorldTheme();save();$("profileScreen").hidden=true;
+ const firstEntry=!enteredProfile;if(firstEntry)cycleStart=Date.now();enteredProfile=true;applyCharacter(state.character);applyWorldTheme();if(firstEntry)restoreSafePosition();save();$("profileScreen").hidden=true;
  menuOpen=false;document.body.classList.remove("title-open");$("titleScreen").hidden=true;clearGameKeys();clock.getDelta();gameSound("discovery");if(!state.tutorialDone)startTutorial();else tutorialStep=-1;
 }
 let chosenSlot=1,chosenCharacter="wanderer",profileBusy=false;
@@ -7091,6 +7104,8 @@ $("titleOptions").onclick=()=>{
  }
 };
 document.addEventListener("keydown",e=>{if(menuOpen&&worldReady&&$("profileScreen").hidden&&e.code==="Enter"&&e.target===document.body){e.preventDefault();openSlots();}});
+// Preserve full texture detail, particularly on oblique paths and roofs.
+const textureSet=new Set();scene.traverse(o=>{if(!o.material)return;for(const material of Array.isArray(o.material)?o.material:[o.material])for(const key of ["map","normalMap","bumpMap","roughnessMap"]){const tex=material[key];if(tex?.isTexture&&!textureSet.has(tex)){textureSet.add(tex);tex.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.needsUpdate=true;}}});
 refreshJourney();worldReady=true;updateTitleStats();$("titlePlay").disabled=false;
 animate();
 $("loading").classList.add("hidden");
