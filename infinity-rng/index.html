@@ -154,6 +154,8 @@ body.reduce-motion #creditGain.earned{animation:none}#merchantPrompt:not([hidden
 .ui-logo{width:17px;height:17px;flex-shrink:0;vertical-align:middle}.top .actions button,.settings-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:5px}.top .actions button .ui-logo{color:#c3b2f2}.settings-tabs button{flex-direction:column}.settings-tabs .ui-logo{width:21px;height:21px}.merchant-emblem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.merchant-emblem .ui-logo{width:21px;height:21px}.merchant-emblem small{font-size:10px}.store-group{display:flex;align-items:center;gap:7px;color:var(--store);font-size:12px;letter-spacing:.12em;margin:18px 0 6px;text-transform:uppercase}
 #mapCycle{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#20283d;border:1px solid #7784ab55;border-radius:7px;margin:7px 0;font-size:12px}#mapCycle .ui-logo{width:22px;height:22px;color:#f9dca0}#mapCycle[data-night="true"] .ui-logo{color:#add5ff}#mapCycleTrack{height:4px;background:#111827;border-radius:4px;overflow:hidden;flex:1}#mapCycleTrack span{display:block;height:100%;background:linear-gradient(90deg,#ae95fa,#ffe1a0)}
 @media(max-width:640px){.top .actions button{gap:3px}.top .actions .ui-logo{width:14px;height:14px}}
+#mapSwitch{display:flex;gap:6px;margin:6px 0}#mapSwitch button{flex:1;font-size:11px}#mapSwitch button.active{border-color:#c9aaff;background:#51406f}
+#frontierReveal{position:fixed;inset:0;pointer-events:none;z-index:9;display:none}#frontierReveal.active{display:block}.frontier-top,.frontier-bottom{position:absolute;left:0;right:0;height:7vh;background:#090b13;animation:frontierBars 6.5s both}.frontier-top{top:0}.frontier-bottom{bottom:0}.frontier-title{position:absolute;top:15%;left:50%;width:90%;transform:translateX(-50%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;color:#f9e8cb;text-shadow:0 3px 16px #08071a,0 0 24px #301a42;animation:frontierTitle 6.5s both}.frontier-title span{font-size:11px;letter-spacing:.35em}.frontier-title strong{font:600 clamp(26px,6vw,68px) Georgia,serif;letter-spacing:.12em}.frontier-title small{font-size:14px;letter-spacing:.12em}@keyframes frontierBars{0%,100%{opacity:0;height:0}15%,75%{opacity:.9;height:7vh}}@keyframes frontierTitle{0%,100%{opacity:0;transform:translate(-50%,12px)}20%,70%{opacity:1;transform:translate(-50%,0)}}@media(prefers-reduced-motion:reduce){.frontier-top,.frontier-bottom{display:none}}
 </style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V24.0 — THE FRONTIER</div><p>Beyond the Origin, six fractured realms hold the secrets of infinity. Discover your aura. Find your own destiny.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 REALMS · 2,089 AURAS · ONE ORIGIN</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="tutorialPanel" hidden></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V24.0 · THE FRONTIER</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="settingsButton" title="Settings and redeem codes">⚙ Settings</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="all">All auras</option><option value="missing">Missing</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>⚙ Settings</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
@@ -4375,6 +4377,7 @@ mapPanel.width=mapPanel.height=720;mapPanel.id="worldMapPanel";mapPanel.style.di
 const mapWindow=document.createElement("div");mapWindow.id="mapWindow";mapWindow.hidden=true;mapWindow.setAttribute("role","dialog");mapWindow.setAttribute("aria-label","World map");
 mapWindow.innerHTML='<header><span>WORLD MAP</span><button id="closeMap">Close (M)</button></header><div id="mapFilters"><label><input type="checkbox" id="mapClimbs" checked> Parkour</label><label><input type="checkbox" id="mapFlights" checked> Flight</label><label><input type="checkbox" id="mapRelics" checked> Fragments</label><label><input type="checkbox" id="mapPlaces" checked> Landmarks</label></div>';
 const nav=document.createElement("div");nav.id="mapNav";nav.innerHTML='<label for="mapDestination">Navigate to:</label><select id="mapDestination"><option value="">Choose destination</option></select><button id="clearWaypoint">Clear</button>';mapWindow.appendChild(nav);
+const mapSwitch=document.createElement("div");mapSwitch.id="mapSwitch";mapSwitch.innerHTML='<button id="mapHome">Personal Origin</button><button id="mapMain">Adventure world</button>';mapWindow.appendChild(mapSwitch);let mapView="main";mapSwitch.querySelector("#mapHome").onclick=()=>{mapView="home";drawWorldMap();};mapSwitch.querySelector("#mapMain").onclick=()=>{mapView="main";drawWorldMap();};
 const cyclePanel=document.createElement("div");cyclePanel.id="mapCycle";cyclePanel.innerHTML=uiIcon("sun")+'<strong id="mapCycleLabel">Daytime</strong><span id="mapCycleRemaining">5:00</span><div id="mapCycleTrack"><span></span></div>';mapWindow.appendChild(cyclePanel);
 mapWindow.appendChild(mapPanel);const legend=document.createElement("div");legend.id="mapLegend";legend.textContent="White: You  ·  Square: Parkour  ·  Cyan: Flight  ·  Gold: Fragment";mapWindow.appendChild(legend);document.body.appendChild(mapWindow);
 const mapCtx=mapPanel.getContext("2d");let mapBiomeCache=null;
@@ -4384,7 +4387,7 @@ function toggleWorldMap(){
  if(!mapWindow.hidden){closeWorldMap();return;}
  if(menuOpen)return;
  closeMerchant();for(const id of ["inventory","settingsPanel","questPanel"])$(id).classList.remove("open");
- clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();mapPanel.style.display="block";mapWindow.hidden=false;populateDestinations();updateMapCycle();drawWorldMap();updateTutorial("map");
+ clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();mapPanel.style.display="block";mapWindow.hidden=false;mapView=player.position.z<-420?"home":"main";populateDestinations();updateMapCycle();drawWorldMap();updateTutorial("map");
 }
 $("closeMap").onclick=closeWorldMap;
 for(const id of ["mapClimbs","mapFlights","mapRelics","mapPlaces"])$(id).onchange=drawWorldMap;
@@ -4398,10 +4401,24 @@ function populateDestinations(){const select=$("mapDestination");select.replaceC
 $("mapDestination").onchange=()=>{waypoint=$("mapDestination").value?JSON.parse($("mapDestination").value):null;drawWorldMap();updateWaypoint();};$("clearWaypoint").onclick=()=>{waypoint=null;$("mapDestination").value="";drawWorldMap();updateWaypoint();};
 function updateWaypoint(){const node=$("waypoint");if(!waypoint||menuOpen){node.hidden=true;return;}const crossing=(player.position.z<-420)!==(waypoint.z<-420),target=crossing?{x:0,z:player.position.z<-420?-419:-449}:waypoint;const dx=target.x-player.position.x,dz=target.z-player.position.z,dist=Math.hypot(waypoint.x-player.position.x,waypoint.z-player.position.z);if(dist<9){waypoint=null;node.hidden=true;return;}node.hidden=false;const angle=Math.atan2(dx,dz)-Math.atan2(Math.sin(yaw),Math.cos(yaw))-Math.PI;$("waypointArrow").style.transform="rotate("+(-angle*180/Math.PI)+"deg)";$("waypointText").textContent=waypoint.name+" · "+Math.round(dist)+"m";}
 function drawWorldMap(){
+ $("mapHome").classList.toggle("active",mapView==="home");$("mapMain").classList.toggle("active",mapView==="main");
  const c=mapCtx,w=360,edge=27,size=306;
  c.setTransform(2,0,0,2,0,0);
  c.clearRect(0,0,w,w);c.fillStyle="#16172e";c.fillRect(0,0,w,w);
- c.font="bold 18px Arial";c.textAlign="left";c.fillStyle="#f0dfff";c.fillText("∞ WORLD MAP",17,24);
+ c.font="bold 18px Arial";c.textAlign="left";c.fillStyle="#f0dfff";c.fillText(mapView==="home"?"PERSONAL ORIGIN":"ADVENTURE WORLD",17,24);
+ if(mapView==="home"){
+  const px=x=>180+x*1.12,py=z=>42+(z-ORIGIN_BACK)*1.12;
+  c.fillStyle="#213e58";c.fillRect(20,32,320,311);c.fillStyle="#506e58";c.fillRect(px(-118),py(ORIGIN_BACK),236*1.12,(ORIGIN_FRONT-ORIGIN_BACK)*1.12);
+  c.strokeStyle="#baa68e";c.lineWidth=16;c.beginPath();c.moveTo(px(0),py(ORIGIN_Z));c.lineTo(px(0),py(BRIDGE_END));c.stroke();
+  c.beginPath();c.moveTo(px(-85),py(ORIGIN_Z-9.36));c.lineTo(px(85),py(ORIGIN_Z-9.36));c.stroke();
+  c.fillStyle="#84758c";c.beginPath();c.arc(px(0),py(ORIGIN_Z),60*1.12,0,Math.PI*2);c.fill();
+  c.fillStyle="#c59afc";c.beginPath();c.arc(px(0),py(ORIGIN_Z-6),15,0,Math.PI*2);c.fill();
+  c.font="bold 10px Arial";c.textAlign="center";
+  for(const [x,z,label,color] of [[-85,ORIGIN_Z-9.36,"LUCK SHOP","#e8bd70"],[85,ORIGIN_Z-9.36,"UPGRADES","#8bd9ef"],[0,ORIGIN_Z-6,"CRYSTAL","#e6c3ff"],[0,-435,"GATEWAY","#ffe2a0"]]){c.fillStyle=color;c.fillRect(px(x)-5,py(z)-5,10,10);c.fillStyle="#fff";c.fillText(label,px(x),py(z)-9);}
+  if(waypoint&&waypoint.z<-420){c.strokeStyle="#fff0b0";c.beginPath();c.arc(px(waypoint.x),py(waypoint.z),8,0,Math.PI*2);c.stroke();}
+  if(player.position.z<-420){c.fillStyle="#fff";c.beginPath();c.arc(px(player.position.x),py(player.position.z),4.6,0,Math.PI*2);c.fill();}
+  c.fillStyle="#fff";c.fillText("BRIDGE TO ADVENTURE WORLD",180,338);return;
+ }
  c.fillStyle="#242c37";c.fillRect(edge,edge+10,size,size);
  // Tidy geographic zones, muted enough for roads to stand out.
  
@@ -5963,7 +5980,7 @@ const respawnButton=$("respawnButton");
 $("quickRespawn").onclick=()=>{if(activeAdventure&&!confirm("Leave your current tower attempt and return to Origin?"))return;respawnButton.click();};
 respawnButton.onclick=()=>{
  if(activeAdventure)giveUpAdventure();
- if(gliding)finishGlide();player.position.set(0,spawnHub.topY+2,ORIGIN_Z+35);
+ if(gliding)finishGlide();player.position.set(0,spawnHub.topY+2,ORIGIN_Z+35);yaw=Math.PI;
  velocityY=0;onGround=false;gliding=false;glideVel.set(0,0,0);glideWings.visible=false;
  for(const k of Object.keys(keys))keys[k]=false;
  if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();
@@ -6057,7 +6074,19 @@ function updateDayNight(dt){
  for(const light of roadLightPool){const d=Math.hypot(light.position.x-player.position.x,light.position.z-player.position.z);light.intensity=target*(light.userData.active?2.35*Math.max(0,Math.min(1,(64-d)/12)):0);}
  if(frameN%15===0)updateMapCycle();
 }
-function animate() {
+const frontierOverlay=document.createElement("div");frontierOverlay.id="frontierReveal";frontierOverlay.innerHTML='<div class="frontier-top"></div><div class="frontier-bottom"></div><div class="frontier-title"><span>BEYOND THE ORIGIN</span><strong>THE FRONTIER</strong><small>Six realms await.</small></div>';document.body.appendChild(frontierOverlay);
+ let wasInOrigin=true,frontierStart=-Infinity,frontierBlend=0;
+ function updateFrontierReveal(){
+  const home=player.position.z<-420,now=performance.now();
+  if(wasInOrigin&&!home&&Math.abs(player.position.x)<15&&!gliding){
+   frontierStart=now;frontierOverlay.classList.remove("active");void frontierOverlay.offsetWidth;frontierOverlay.classList.add("active");gameSound("discovery");
+  }
+  wasInOrigin=home;
+  const u=(now-frontierStart)/6500;
+  frontierBlend=hudPrefs.reduced||u<0||u>=1?0:Math.sin(Math.PI*u)**.65;
+  if(u>=1)frontierOverlay.classList.remove("active");
+ }
+ function animate() {
     requestAnimationFrame(animate);
     let dt = Math.min(clock.getDelta(), .05),
         t = clock.elapsedTime;
@@ -6448,13 +6477,14 @@ function animate() {
       sun.target.updateMatrixWorld();if(renderer.shadowMap.enabled)renderer.shadowMap.needsUpdate=true;
     }
     // V14 smooth walking orbit and cinematic flight chase camera.
+    updateFrontierReveal();
     const eye=new T.Vector3(player.position.x,player.position.y+(gliding?2.55:2.05),player.position.z);
     const travelHeading=gliding?glideHeading+Math.PI:yaw;
-    const travelDistance=gliding?Math.max(15,Math.min(20,glideSpeed*.47)):distance;
+    const travelDistance=(gliding?Math.max(15,Math.min(20,glideSpeed*.47)):distance)+frontierBlend*7;
     const travelPitch=gliding?.24:pitch;
     const target=new T.Vector3(
       player.position.x+Math.sin(travelHeading)*Math.cos(travelPitch)*travelDistance,
-      player.position.y+(gliding?5.1:2.15)+Math.sin(travelPitch)*travelDistance,
+      player.position.y+(gliding?5.1:2.15)+Math.sin(travelPitch)*travelDistance+frontierBlend*3.5,
       player.position.z+Math.cos(travelHeading)*Math.cos(travelPitch)*travelDistance
     );
     for(let i=1;i<=18;i++){
@@ -6468,7 +6498,7 @@ function animate() {
     // Brief, restrained landing dip without a costly postprocessing pass.
     camera.position.y-=visualCameraKick*.11;
     camera.lookAt(eye);
-    const desiredFov=gliding?65+Math.max(0,glideSpeed-32)*.35:58;
+    const desiredFov=(gliding?65+Math.max(0,glideSpeed-32)*.35:58)+frontierBlend*14;
     camera.fov+=(desiredFov-camera.fov)*(1-Math.exp(-dt*2.5));
     if(Math.abs(camera.fov-(camera.userData.lastFov||0))>.08){camera.updateProjectionMatrix();camera.userData.lastFov=camera.fov;}
     if (++frameN % 18 === 0) {
