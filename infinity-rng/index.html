@@ -6842,14 +6842,24 @@ function loadCustomModel(id,level){
  group.updateMatrixWorld(true);
  const bounds=new T.Box3().setFromObject(group),center=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3());
  group.position.sub(center);const span=Math.max(size.x,size.y,size.z,1);
- customCamera.position.set(span*.92,span*.62,span*1.35);customCamera.lookAt(0,0,0);customCamera.updateProjectionMatrix();
+ customCamera.position.set(span*.98,span*.75,span*1.55);customCamera.lookAt(0,0,0);customCamera.updateProjectionMatrix();
 }
+let lastCustomFrame=-Infinity;
 function renderCustomFrame(t){
  if(!customPreview||!customPreview.isConnected||$("merchantPanel").hidden||merchantTab!=="architect")return false;
+ if(t-lastCustomFrame<1/24)return true;lastCustomFrame=t;
  const ctx=customPreview.getContext("2d");if(!ctx)return false;
  customTurntable.rotation.y=hudPrefs.reduced?.45:t*.38;
- const oldSize=renderer.getSize(new T.Vector2()),oldRatio=renderer.getPixelRatio(),oldShadow=renderer.shadowMap.enabled;
- try{renderer.shadowMap.enabled=false;renderer.setPixelRatio(1);renderer.setSize(customPreview.width,customPreview.height,false);renderer.render(customScene,customCamera);ctx.clearRect(0,0,customPreview.width,customPreview.height);ctx.drawImage(renderer.domElement,0,0,customPreview.width,customPreview.height);}finally{renderer.setPixelRatio(oldRatio);renderer.setSize(oldSize.x,oldSize.y,false);renderer.shadowMap.enabled=oldShadow;}
+ // Render to a centered viewport on the existing GPU canvas, avoiding
+ // a second WebGL context and per-frame framebuffer reallocations.
+ const size=renderer.getSize(new T.Vector2()),ratio=renderer.getPixelRatio(),oldViewport=renderer.getViewport(new T.Vector4()),oldShadow=renderer.shadowMap.enabled;
+ const aspect=customPreview.width/customPreview.height,w=Math.floor(Math.min(size.x,size.y*aspect)),h=Math.floor(w/aspect),x=Math.floor((size.x-w)/2),y=Math.floor((size.y-h)/2);
+ if(w<1||h<1)return true;
+ try{
+  renderer.shadowMap.enabled=false;renderer.setViewport(x,y,w,h);customCamera.aspect=w/h;customCamera.updateProjectionMatrix();
+  renderer.render(customScene,customCamera);ctx.clearRect(0,0,customPreview.width,customPreview.height);
+  ctx.drawImage(renderer.domElement,Math.round(x*ratio),Math.round((size.y-y-h)*ratio),Math.round(w*ratio),Math.round(h*ratio),0,0,customPreview.width,customPreview.height);
+ }finally{renderer.setViewport(oldViewport);renderer.shadowMap.enabled=oldShadow;}
  return true;
 }
 function renderOriginArchitect(root){
@@ -6859,7 +6869,7 @@ function renderOriginArchitect(root){
  for(const project of ORIGIN_PROJECTS){const b=document.createElement("button");b.textContent=project.name;b.classList.toggle("active",customCategory===project.id);b.onclick=()=>{customCategory=project.id;customLevel=selectedOriginDesign(project.id);renderMerchant();};categories.appendChild(b);}
  root.appendChild(categories);
  const index=ORIGIN_PROJECTS.findIndex(p=>p.id===customCategory),project=ORIGIN_PROJECTS[index],owned=state.originDesigns[project.id];
- const preview=document.createElement("div");preview.className="custom-preview";customPreview=document.createElement("canvas");customPreview.width=660;customPreview.height=400;preview.appendChild(customPreview);const label=document.createElement("div");label.className="custom-preview-label";label.textContent=customLevel===0?"Original design":project.tiers[customLevel-1];preview.appendChild(label);root.appendChild(preview);loadCustomModel(project.id,customLevel);
+ const preview=document.createElement("div");preview.className="custom-preview";customPreview=document.createElement("canvas");customPreview.width=660;customPreview.height=400;preview.appendChild(customPreview);const label=document.createElement("div");label.className="custom-preview-label";label.textContent=customLevel===0?"Original design":project.tiers[customLevel-1];preview.appendChild(label);root.appendChild(preview);lastCustomFrame=-Infinity;loadCustomModel(project.id,customLevel);
  const choices=document.createElement("div");choices.className="custom-options";
  for(let n=0;n<=3;n++){const b=document.createElement("button");b.classList.toggle("active",n===customLevel);b.textContent=(n===0?"Original":project.tiers[n-1])+" · "+(selectedOriginDesign(project.id)===n?"EQUIPPED":owned.includes(n)?"OWNED":"PREVIEW");b.onclick=()=>{customLevel=n;renderMerchant();};choices.appendChild(b);}
  root.appendChild(choices);
