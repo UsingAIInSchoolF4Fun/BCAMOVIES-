@@ -2547,6 +2547,83 @@ function applyWorldTheme(){
 }
 applyWorldTheme();
 
+// Independent construction tracks. Each stage is real geometry, saved per Origin.
+const projectStages=new Map(),projectDisplayGems=[];
+const projectStone=new T.MeshStandardMaterial({color:0x938a9c,map:mats.stone.map,roughness:.87});
+const projectDark=new T.MeshStandardMaterial({color:0x42415e,roughness:.74});
+const projectGold=new T.MeshStandardMaterial({color:0xe4bf76,roughness:.48,metalness:.32});
+const projectGem=new T.MeshStandardMaterial({color:0xb38bff,emissive:0x7142da,emissiveIntensity:.45,roughness:.24});
+const projectGreen=new T.MeshStandardMaterial({color:0x498d61,roughness:.9});
+function projectStage(id,level,x,y,z){
+ const g=new T.Group();g.position.set(x,y,z);scene.add(g);projectStages.set(id+":"+level,g);return g;
+}
+function projectCollider(id,level,x,z,w,d,h){
+ registerBoxCollider(x,z,w,d,h);const c=worldColliders[worldColliders.length-1];c.projectId=id;c.projectLevel=level;
+}
+function projectPlot(id,x,z,w,d){
+ const y=Math.max(...[-1,0,1].flatMap(dx=>[-1,0,1].map(dz=>ground(x+dx*w/2,z+dz*d/2))))+.18;
+ const low=Math.min(...[-1,0,1].flatMap(dx=>[-1,0,1].map(dz=>ground(x+dx*w/2,z+dz*d/2))))-.4;
+ const g=projectStage(id,1,x,y,z);
+ box(w,y-low,d,projectStone,g,0,-(y-low)/2,0);
+ projectCollider(id,1,x,z,w,d,16+Math.max(0,y-ground(x,z)));return y;
+}
+function projectPillar(g,x,z,h,r=0.7){
+ cyl(r,r*1.2,h,projectStone,g,x,h/2,z,10);box(r*2.6,.45,r*2.6,projectGold,g,x,h,z);
+}
+function projectRoof(g,w,d,y,accent){
+ box(w,.55,d,projectGold,g,0,y,0);const roof=box(w*.76,1.4,d*.78,accent,g,0,y+.85,0);roof.castShadow=false;
+}
+function buildOriginProjects(){
+ // Core: concentric sculpted rings and a crown above the existing fountain.
+ for(let level=1;level<=3;level++){
+  const g=projectStage("core",level,0,spawnHub.topY+8+level*2.8,ORIGIN_Z-6.24);
+  const radius=5.1+level*1.65;torus(radius,.18,projectGold,g,0,0,0).castShadow=false;
+  for(let i=0;i<4+level*2;i++){const a=i*Math.PI*2/(4+level*2);const o=mesh(new T.OctahedronGeometry(.42+level*.15,0),projectGem,g,Math.cos(a)*radius,.35,Math.sin(a)*radius);o.scale.y=2.2;o.castShadow=false;}
+ }
+ // Gate: decorative battlements, spires, then high ceremonial crown. No doorway obstruction.
+ const gz=ORIGIN_FRONT-4,gy=bridgeSurface(gz);
+ for(let level=1;level<=3;level++){
+  const g=projectStage("gate",level,0,gy,gz);
+  for(const side of [-1,1]){
+   const x=side*18.7;
+   if(level===1){for(const dx of [-3,0,3])box(1.6,2,6.8,projectGold,g,x+dx,26.4,0);}
+   if(level===2){cyl(1.25,2.3,5,projectStone,g,x,36,0,8);cyl(0,1.8,5,projectDark,g,x,41,0,8);}
+   if(level===3){const gem=mesh(new T.OctahedronGeometry(1.4,0),projectGem,g,x,45,0);gem.scale.y=1.75;}
+  }
+  if(level===3){const crown=torus(5.1,.22,projectGold,g,0,43,0);crown.rotation.x=0;for(const side of [-1,1])sphere(.7,projectGem,g,side*5.1,43,0);}
+ }
+ // Gardens: two inset landscaped courtyards, with physical planter boundaries.
+ for(const side of [-1,1]){
+  const x=side*55,z=ORIGIN_Z+79,y=ground(x,z);
+  for(let level=1;level<=3;level++){
+   const key="garden:"+level;let g=projectStages.get(key);if(!g)g=projectStage("garden",level,0,0,0);
+   const local=new T.Group();local.position.set(x,y,z);g.add(local);
+   if(level===1){box(12,.65,8,projectStone,local,0,.32,0);box(11.4,.16,7.4,projectGreen,local,0,.72,0);for(let i=0;i<7;i++){const o=sphere(.67,i%2?projectGreen:projectGem,local,(i-3)*1.45,1.15,0);o.scale.y=.8;}projectCollider("garden",1,x,z,12,8,1.8);}
+   if(level===2){for(const a of [-1,1]){const o=mesh(new T.OctahedronGeometry(1.0,0),projectGem,local,a*4,2.3,0);o.scale.y=2.3;}}
+   if(level===3){for(const dx of [-5,5])for(const dz of [-3,3])projectPillar(local,dx,dz,4.2,.28);const roof=box(11,.22,7,projectGold,local,0,4.6,0);roof.castShadow=false;const canopy=mesh(new T.ConeGeometry(5.4,2.1,8),projectGreen,local,0,5.6,0);canopy.scale.z=.68;}
+  }
+ }
+ // Three compact new districts occupy unused corners, away from the main routes.
+ for(const [id,x,z,color] of [["market",-91,ORIGIN_Z+55,0xd8a557],["academy",91,ORIGIN_Z-65,0x639bd2],["museum",-91,ORIGIN_Z-65,0xc17dbd]]){
+  const accent=new T.MeshStandardMaterial({color,roughness:.67,metalness:.1});
+  const y=projectPlot(id,x,z,19,15),g=projectStages.get(id+":1");
+  for(const xx of [-7.5,7.5])for(const zz of [-5.5,5.5])projectPillar(g,xx,zz,5.8);
+  box(15,4.8,1.2,projectStone,g,0,2.6,-5.5);
+  projectRoof(g,18,14,6.2,accent);
+  if(id==="museum"){for(let i=0;i<3;i++){const mat=projectGem.clone(),o=mesh(new T.OctahedronGeometry(1.0,0),mat,g,(i-1)*4.4,3.4,4.9);o.scale.y=1.55;projectDisplayGems.push({o,mat});}}
+  else{for(let i=0;i<3;i++)box(3.8,1.1,2.4,i%2?accent:projectDark,g,(i-1)*5,1.4,4);}
+  const g2=projectStage(id,2,x,y,z);box(12,4.1,10,projectStone,g2,0,9.2,0);projectRoof(g2,14,12,11.6,accent);
+  for(const xx of [-4,0,4]){box(1.8,2.2,.15,projectDark,g2,xx,9.1,5.08);box(.3,2.2,.25,projectGold,g2,xx,9.1,5.2);}
+  const g3=projectStage(id,3,x,y,z);for(const xx of [-5,5]){cyl(1.2,1.7,5,projectStone,g3,xx,14,0,8);cyl(0,1.65,3,accent,g3,xx,18,0,8);}const gem=mesh(new T.OctahedronGeometry(1.4,0),projectGem,g3,0,15,0);gem.scale.y=1.8;
+ }
+}
+function applyOriginProjects(){
+ for(const [key,g] of projectStages){const [id,level]=key.split(":");g.visible=state.originProjects[id]>=Number(level);}
+ const best=Object.keys(state.owned).filter(n=>auraLookup.has(n)).map(n=>A[auraLookup.get(n)]).sort((a,b)=>archiveOdds(b)-archiveOdds(a)).slice(0,3);
+ projectDisplayGems.forEach(({o,mat},i)=>{const a=best[i];o.visible=!!a;if(a){mat.color.setHex(auraColor(a));mat.emissive.setHex(auraColor(a));}});
+}
+buildOriginProjects();applyOriginProjects();
+
 // V13 biome highways: one connected, grounded path network.
 // Hand-drawn staggered cobblestones with real mortar joints, rough wear
 // and soft top-edge highlights. Tinted per biome by the existing materials.
@@ -3555,7 +3632,7 @@ function canStand(x,z,y=0){
  const obstacle=(o)=>{const dx=x-o.x,dz=z-o.z;if(o.w){const a=o.angle||0;return Math.abs(dx*Math.cos(a)-dz*Math.sin(a))<o.w/2+.48&&Math.abs(dx*Math.sin(a)+dz*Math.cos(a))<o.d/2+.48;}return Math.hypot(dx,dz)<o.r+.52;};
  // Small obstacles are vaultable when the player's feet clear their height.
  const solidsClear=solidObstacles.every(o=>!obstacle(o)||y>ground(o.x,o.z)+5);
- const worldClear=nearbyColliders(x,z).every(o=>!obstacle(o)||y>o.collisionTop);
+ const worldClear=nearbyColliders(x,z).every(o=>o.projectId&&state.originProjects[o.projectId]<o.projectLevel||!obstacle(o)||y>o.collisionTop);
  const gateZ=ORIGIN_FRONT-4,gateClear=Math.abs(z-gateZ)>1.5||Math.abs(x)>16||y+3.2<bridgeSurface(gateZ)+frontierGateOpen*16.8||y>bridgeSurface(gateZ)+frontierGateOpen*16.8+15;
  return solidsClear&&worldClear&&gateClear&&volcanoPassable(x,z,y);
 }
@@ -6627,7 +6704,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
         refreshTravelControls();refreshLuck();updateShopCountdown();
         let remaining = Math.max(0, Math.ceil((luckExpires - Date.now()) / 1000));
         
-        const activeLuck=refreshLuck();$("luckStatus").textContent="Luck ×"+activeLuck+(state.boostRolls>0?" · "+state.boostRolls+" boosted rolls":"")+(volcanoZoneActive?" · crater":"")+(activeRollSpeed()>1?" · Speed ×"+Number(activeRollSpeed().toFixed(2)):"");
+        if(frameN%180===0)applyOriginProjects();const activeLuck=refreshLuck();$("luckStatus").textContent="Luck ×"+activeLuck+(state.boostRolls>0?" · "+state.boostRolls+" boosted rolls":"")+(volcanoZoneActive?" · crater":"")+(activeRollSpeed()>1?" · Speed ×"+Number(activeRollSpeed().toFixed(2)):"");
         let b = biomeAt(player.position.x, player.position.z);
         if (b !== lastBiome) {
             $("biome").textContent = b;
@@ -6734,11 +6811,17 @@ function activateQueuedBoosts(){
  for(const type of ["luck","speed"]){const speed=type==="speed";if((speed?state.speedRolls:state.boostRolls)>0)continue;const idx=state.boostQueue.findIndex(v=>v.type===type);if(idx<0)continue;const item=state.boostQueue.splice(idx,1)[0];if(speed){state.speedBoost=item.value;state.speedRolls=item.rolls;}else{state.shopBoost=item.value;state.boostRolls=item.rolls;}}
 }
 function storeInfinity(color,index=0){return '<svg class="store-infinity" viewBox="0 0 64 46" style="--ink:'+color+';--phase:'+(-index*.27)+'s" aria-hidden="true"><path class="infinity-back" d="M32 23C20 4 4 6 4 23S20 42 32 23 60 4 60 23 44 42 32 23Z"/><path class="infinity-flow" d="M32 23C20 4 4 6 4 23S20 42 32 23 60 4 60 23 44 42 32 23Z"/><circle cx="32" cy="23" r="3" fill="currentColor"/></svg>';}
+function renderOriginArchitect(root){
+ const rank=originLevel(),names=["Settlement","Hamlet","Township","Citadel","Kingdom","Empire"],title=names[Math.min(5,Math.floor(rank/4))];
+ const banner=document.createElement("div");banner.className="origin-rank";banner.innerHTML="<strong>"+title+" · Origin development</strong>"+rank+" / 18 construction stages";const track=document.createElement("div");track.className="upgrade-progress";const progress=document.createElement("span");progress.style.width=rank/18*100+"%";track.appendChild(progress);banner.appendChild(track);root.appendChild(banner);
+ const count=Object.keys(state.owned).length;
+ ORIGIN_PROJECTS.forEach((project,index)=>{const level=state.originProjects[project.id],finished=level>=3,price=finished?null:projectPrice(level,index);const row=document.createElement("div");row.className="merchant-row";const emblem=document.createElement("span");emblem.className="merchant-emblem";emblem.innerHTML=storeInfinity(project.color,index)+"<small>"+level+"/3</small>";const info=document.createElement("div"),name=document.createElement("strong"),detail=document.createElement("small"),stages=document.createElement("small");name.textContent=project.name;detail.textContent=finished?"Fully developed · "+project.benefit:"Next: "+project.tiers[level]+" · "+price.need+" unique auras · "+price.cost+" CR";stages.textContent=project.tiers.map((v,i)=>(i<level?"Built: ":"")+v).join(" / ");info.append(name,detail,stages);const benefit=document.createElement("small");benefit.className="aura-ability";benefit.textContent=project.benefit;info.appendChild(benefit);const btn=document.createElement("button");btn.textContent=finished?"COMPLETE":count<price.need?"LOCKED":state.credits<price.cost?"NEED "+(price.cost-state.credits)+" CR":"BUILD "+price.cost+" CR";btn.disabled=finished||count<price.need||state.credits<price.cost||busy;btn.onclick=()=>{const current=state.originProjects[project.id];if(current!==level||current>=3||busy||Object.keys(state.owned).length<price.need||state.credits<price.cost)return;state.credits-=price.cost;state.originProjects[project.id]++;applyOriginProjects();refreshLuck();save();updateHUD();renderMerchant();showReward("ORIGIN UPGRADED",project.tiers[level],project.color);gameSound("milestone");};row.append(emblem,info,btn);root.appendChild(row);});
+}
 function renderMerchant(){
  if(merchantTab==="shop"&&syncShopStock())save();
- const panel=$("merchantPanel"),scroll=panel.querySelector(".store-content")?.scrollTop||0;panel.replaceChildren();const root=document.createElement("div");root.className="store-content";panel.appendChild(root);const header=document.createElement("div");header.className="merchant-head";const title=document.createElement("h2");title.textContent=merchantTab==="shop"?"Luck Shop":"Upgrade Store";const close=document.createElement("button");close.textContent="Close";close.onclick=closeMerchant;header.append(title,close);root.appendChild(header);
+ const panel=$("merchantPanel"),scroll=panel.querySelector(".store-content")?.scrollTop||0;panel.replaceChildren();const root=document.createElement("div");root.className="store-content";panel.appendChild(root);const header=document.createElement("div");header.className="merchant-head";const title=document.createElement("h2");title.textContent=merchantTab==="shop"?"Luck Shop":merchantTab==="architect"?"Origin Architect":"Upgrade Store";const close=document.createElement("button");close.textContent="Close";close.onclick=closeMerchant;header.append(title,close);root.appendChild(header);
  const wallet=document.createElement("div");wallet.className="merchant-wallet";wallet.textContent=state.credits.toLocaleString()+" CR · Luck ×"+permanentLuck().toFixed(2)+" · Speed ×"+permanentSpeed().toFixed(2);root.appendChild(wallet);
- panel.dataset.store=merchantTab;if(merchantTab==="shop"){const timer=document.createElement("div");timer.className="shop-refresh";timer.innerHTML='<span>Next stock refresh</span><strong id="shopCountdown"></strong>';root.appendChild(timer);const seconds=Math.max(0,Math.ceil((state.shopRefreshAt-Date.now())/1000));timer.lastElementChild.textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}const category=document.createElement("div");category.className="merchant-category";category.textContent=merchantTab==="shop"?"ORIGIN MARKET / TEMPORARY BOOSTS":"ORIGIN ACADEMY / COLLECTION REWARDS";root.appendChild(category);
+ panel.dataset.store=merchantTab==="architect"?"upgrades":merchantTab;if(merchantTab!=="shop"){const tabs=document.createElement("div");tabs.className="merchant-tabs";for(const [id,label] of [["upgrades","Player upgrades"],["architect","Origin architect"]]){const button=document.createElement("button");button.textContent=label;button.classList.toggle("active",merchantTab===id);button.onclick=()=>{merchantTab=id;renderMerchant();root.scrollTop=0;};tabs.appendChild(button);}root.appendChild(tabs);}if(merchantTab==="architect"){renderOriginArchitect(root);renderWorldThemes(root);root.scrollTop=scroll;return;}if(merchantTab==="shop"){const timer=document.createElement("div");timer.className="shop-refresh";timer.innerHTML='<span>Next stock refresh</span><strong id="shopCountdown"></strong>';root.appendChild(timer);const seconds=Math.max(0,Math.ceil((state.shopRefreshAt-Date.now())/1000));timer.lastElementChild.textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}const category=document.createElement("div");category.className="merchant-category";category.textContent=merchantTab==="shop"?"ORIGIN MARKET / TEMPORARY BOOSTS":"ORIGIN ACADEMY / COLLECTION REWARDS";root.appendChild(category);
  const note=document.createElement("p");note.className="merchant-note";note.textContent=merchantTab==="shop"?(state.boostRolls>0?"Active: ×"+state.shopBoost+" for "+state.boostRolls+" rolls. Stronger trial boosts take priority.":"Earn credits from duplicates. Boosts use rolls, not time. Your first copy always stays in your collection."):"Discover unique auras to claim permanent luck and roll speed. These upgrades are free; bonuses add together.";root.appendChild(note);if(merchantTab==="shop"&&state.speedRolls>0){const speed=document.createElement("p");speed.className="merchant-note";speed.textContent="Speed boost active: ×"+state.speedBoost+" · "+state.speedRolls+" rolls left";root.appendChild(speed);}
  const count=Object.keys(state.owned).length;let previousType="",itemIndex=0;
  if(merchantTab==="shop"){const q=document.createElement("div");q.className="merchant-note";q.textContent=state.boostQueue.length?"Queued boosts: "+state.boostQueue.map(v=>"×"+v.value+" "+v.type+" ("+v.rolls+" rolls)").join(" · "):"Each offer can be bought once per rotation. Sold-out items stay sold out until the five-minute refresh. Unused boosts queue automatically.";root.appendChild(q);}
@@ -6749,7 +6832,7 @@ function renderMerchant(){
   else{const claimed=state.claimedUpgrades.includes(item.id);name.textContent=(item.speed?"Swift Collection ":"Collection ")+item.need;detail.textContent="+"+Math.round(item.bonus*100)+"% permanent "+(item.speed?"roll speed":"luck")+" · "+Math.min(count,item.need)+"/"+item.need+" auras";b.textContent=claimed?"CLAIMED":count>=item.need?"CLAIM":"LOCKED";b.disabled=claimed||count<item.need;row.classList.toggle("claimed",claimed);b.onclick=()=>{if(state.claimedUpgrades.includes(item.id)||Object.keys(state.owned).length<item.need)return;state.claimedUpgrades.push(item.id);refreshLuck();save();renderMerchant();showReward("PERMANENT UPGRADE",item.speed?"Base speed ×"+permanentSpeed().toFixed(2):"Base luck ×"+permanentLuck().toFixed(2),"#ffe2a0");gameSound("milestone");};}
   info.append(name,detail);const emblem=document.createElement("span");emblem.className="merchant-emblem";emblem.innerHTML=storeInfinity(["#eac16a","#70d8ff","#c18dff","#72efb1","#f58caf","#ff9874"][itemIndex%6],itemIndex++)+"<small>"+(merchantTab==="shop"?"×"+(item.speed||item.boost):"+"+Math.round(item.bonus*100)+"%")+"</small>";if(merchantTab==="upgrades"){const track=document.createElement("div");track.className="upgrade-progress";const bar=document.createElement("span");bar.style.width=Math.min(100,count/item.need*100)+"%";track.appendChild(bar);info.appendChild(track);}row.append(emblem,info,b);root.appendChild(row);
  }
- if(merchantTab==="upgrades"){renderTravelUpgrade(root);renderWorldThemes(root);}else if(availableShopOffers().every(v=>state.purchasedOffers.includes(v.id))){const sold=document.createElement("p");sold.className="merchant-note";sold.textContent="All current offers sold out. Check back at the next refresh.";root.appendChild(sold);}root.scrollTop=scroll;
+ if(merchantTab==="upgrades"){renderTravelUpgrade(root);}else if(availableShopOffers().every(v=>state.purchasedOffers.includes(v.id))){const sold=document.createElement("p");sold.className="merchant-note";sold.textContent="All current offers sold out. Check back at the next refresh.";root.appendChild(sold);}root.scrollTop=scroll;
 }
 function openMerchant(tab){
  if(menuOpen)return;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";merchantTab=tab;closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();$("merchantPanel").hidden=false;document.body.classList.add("store-open");renderMerchant();updateTutorial("shop");
