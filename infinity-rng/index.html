@@ -577,9 +577,10 @@ function equippedPower(){if(!state.owned[state.equipped])return noEquippedPower;
 function auraPowerLabel(a){const p=auraPower(a),labels={luck:"luck",speed:"roll speed",credits:"duplicate credit bonus",move:"exploration speed",glide:"glide speed"};return Object.entries(p).filter(([k,v])=>v>0).map(([k,v])=>"+"+(v*100).toFixed(1).replace(/\.0$/,"")+"% "+labels[k]).join(" · ");}
 function duplicateCredits(a){const rarity=archiveOdds(a);return Math.max(1,Math.min(250,Math.floor(Math.sqrt(Number.isFinite(rarity)?rarity:a[1])/2)));}
 function grantAura(a){const duplicate=!!state.owned[a[0]];const base=duplicate?duplicateCredits(a):0,bonus=base*(equippedPower().credits+state.originProjects.academy*.05)+state.creditBonusCarry;const extra=duplicate?Math.floor(bonus):0,credits=base+extra;if(duplicate)state.creditBonusCarry=bonus-extra;state.owned[a[0]]=(state.owned[a[0]]||0)+1;state.credits=Math.min(1000000000,state.credits+credits);return credits;}
+const shrineWeights=[65,24,7,.8].map((w,i)=>w*Math.pow(5,i*.72)),shrineWeightTotal=shrineWeights.reduce((x,y)=>x+y,0),shrineOddsByName=new Map(BIOME_REWARDS.filter(b=>b.id!=="origin").flatMap(b=>b.names.map((name,i)=>[name,shrineWeights[i]/shrineWeightTotal])));
 if(Number(stored.saveVersion||0)<5){for(const [name,count] of Object.entries(state.owned)){if(count>1)state.credits=Math.min(1000000000,state.credits+(count-1)*duplicateCredits(A[auraLookup.get(name)]));}}
 
-function shrineChance(a){const region=BIOME_REWARDS.find(b=>b.id!=="origin"&&b.names.includes(a[0]));if(!region)return null;const weights=[65,24,7,.8].map((w,i)=>w*Math.pow(5,i*.72));return weights[region.names.indexOf(a[0])]/weights.reduce((x,y)=>x+y,0);}
+function shrineChance(a){return shrineOddsByName.get(a[0])??null;}
 function archiveOdds(a){return a[0]===ASCENDANT?Infinity:shrineChance(a)!==null?a[1]:baseArchiveOdds[auraLookup.get(a[0])];}
 function auraOddsLabel(a){const chance=shrineChance(a);return a[0]===ASCENDANT?"Journey exclusive":chance!==null?"Shrine reward · "+(chance*100).toFixed(1)+"% per trial":"Base 1 in "+archiveOdds(a).toLocaleString();}
 function archiveTheme(a){const region=BIOME_REWARDS.find(b=>b.names.includes(a[0]));return a[0]===ASCENDANT?"Ascension":region?region.name:a.length>3?themes[a[3]]:"Original";}
@@ -4961,7 +4962,9 @@ const auraTag=new T.Sprite(auraTagMaterial);auraTag.position.set(0,5.65,0);auraT
 // instead of shifting into unrelated rainbow hues every few ranks.
 // Authored, high-contrast pigment palettes: primary, contrasting secondary,
  // deep structural tone and highlight. No dependence on emitted light for color.
-function auraPalette(data){
+const auraPaletteCache=new Map();
+function auraPalette(data){const key=data[0];let palette=auraPaletteCache.get(key);if(!palette){palette=Object.freeze(computeAuraPalette(data));auraPaletteCache.set(key,palette);}return palette;}
+function computeAuraPalette(data){
  const families=[
   [0xff6317,0xffd13c,0x86261a,0xffec9a], // solar
   [0x626bff,0xc5d7ff,0x27235e,0xf0f3ff], // lunar
@@ -6235,9 +6238,10 @@ function travelStatus(){
  if(Date.now()<state.travelReadyAt)return "Ready in "+Math.ceil((state.travelReadyAt-Date.now())/1000)+"s";
  return "";
 }
+let lastTravelUI="";
 function refreshTravelControls(){
- const reason=travelStatus(),home=player.position.z<-420;
- respawnButton.disabled=!!reason;respawnButton.textContent=state.travelUnlocked?(reason&&Date.now()<state.travelReadyAt?"FAST TRAVEL · "+Math.ceil((state.travelReadyAt-Date.now())/1000)+"s":home?"TRAVEL TO FRONTIER":"RETURN TO ORIGIN"):"FAST TRAVEL LOCKED";respawnButton.title=reason||"Use your Wayfarer upgrade";
+ const reason=travelStatus(),home=player.position.z<-420,remaining=Math.max(0,Math.ceil((state.travelReadyAt-Date.now())/1000)),key=[reason,home,remaining,state.travelUnlocked].join("|");if(key===lastTravelUI)return;lastTravelUI=key;
+ respawnButton.disabled=!!reason;respawnButton.textContent=state.travelUnlocked?(reason&&remaining>0?"FAST TRAVEL · "+remaining+"s":home?"TRAVEL TO FRONTIER":"RETURN TO ORIGIN"):"FAST TRAVEL LOCKED";respawnButton.title=reason||"Use your Wayfarer upgrade";
  const quick=$("quickRespawn");quick.disabled=!!reason;quick.textContent=state.travelUnlocked?(home?"FRONTIER":"ORIGIN"):"TRAVEL LOCKED";
 }
 function useFastTravel(){
