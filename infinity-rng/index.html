@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V25.3 SMOOTH ORIGIN</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V25.4 FULL DETAIL</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -167,7 +167,7 @@ body.store-open .top.panel,body.store-open .bottom.panel,body.store-open #mercha
 #merchantPanel .shop-refresh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #e8be7266;background:#251f31;border-radius:9px;color:#ffe2a0;margin:8px 0;font-size:13px}.shop-refresh strong{font-variant-numeric:tabular-nums;font-size:21px;letter-spacing:.08em}.merchant-row.sold-out{opacity:.62}.merchant-row.sold-out button{color:#c2bacd;border-color:#777184!important}
 .aura-ability{color:#a9e7d2!important;font-size:11px;margin-top:5px;font-weight:600}.origin-rank{padding:12px;border:1px solid #bda2ee70;border-radius:8px;background:#252039;margin:10px 0;color:#e7d2ff}.origin-rank strong{display:block;font-size:18px;margin-bottom:6px}.origin-rank .upgrade-progress{height:7px}
 #merchantPanel .custom-categories,#merchantPanel .custom-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}#merchantPanel .custom-options{grid-template-columns:repeat(2,minmax(0,1fr))}.custom-categories button,.custom-options button{white-space:normal;min-height:40px;background:#242c45;border:1px solid #65718a;color:#cdd9ef}.custom-categories button.active,.custom-options button.active{border-color:#c8a6ff;background:#493563;color:#fff}.custom-preview{position:relative;border:1px solid #9b87c455;border-radius:12px;overflow:hidden;background:#11192c}.custom-preview canvas{display:block;width:100%;height:auto}.custom-preview-label{position:absolute;bottom:10px;left:12px;color:#fff;font-size:15px;font-weight:700;text-shadow:0 2px 5px #000}.custom-buy{width:100%;padding:13px;background:#584377;border:1px solid #c2a4ed}.custom-buy:disabled{opacity:.5}
-/* V25.3 navigation and guided onboarding */
+/* V25.4 navigation and guided onboarding */
 .top.panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;padding:9px 13px!important;pointer-events:auto;z-index:8}
 .top .brand{grid-column:1;grid-row:1;display:block!important;font-size:clamp(13px,1.6vw,19px)!important;overflow:hidden;text-overflow:ellipsis}
 .top .stats{grid-column:2;grid-row:1;font-size:10px;white-space:nowrap}
@@ -195,12 +195,9 @@ body.store-open .top.panel{visibility:visible!important}
 #guideFocus{position:fixed;z-index:129;pointer-events:none;border:2px solid #ffe1a0;border-radius:9px;box-shadow:0 0 0 4px #ffd88b30,0 0 22px #f6c96c88;animation:guidePulse 1.5s ease-in-out infinite}
 #guideFocus[hidden]{display:none} @keyframes guidePulse{50%{box-shadow:0 0 0 6px #ffd88b20,0 0 28px #f6c96caa}}body.reduce-motion #guideFocus{animation:none}
 @media(max-width:650px){.top .actions{gap:4px}.top .actions button{flex:1 0 27%;min-height:28px;padding:5px 6px!important;font-size:10px!important}.top .actions .ui-logo{width:13px;height:13px}.top .stats{font-size:9px}.top .brand .version{font-size:8px}#merchantPanel .store-content{padding-left:12px;padding-right:12px}}
-/* V25.3 compact nav and cheaper guide */
-#guideFocus{box-shadow:0 0 0 3px #ffd88b40;animation:none}
-.top.panel,#tutorialPanel,.side.panel{backdrop-filter:none}
-.custom-preview canvas{max-height:280px}
+/* V25.4 compact nav and cheaper guide */
 @media(max-width:650px){.top .actions button{flex:1 0 22%}}
-</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V25.3 — SMOOTH ORIGIN</div><p>Beyond the Origin, six fractured realms hold the secrets of infinity. Discover your aura. Find your own destiny.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 REALMS · 2,089 AURAS · ONE ORIGIN</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V25.3 · SMOOTH ORIGIN</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Settings and redeem codes">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="all">All auras</option><option value="missing">Missing</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
+</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V25.4 — FULL DETAIL</div><p>Beyond the Origin, six fractured realms hold the secrets of infinity. Discover your aura. Find your own destiny.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 REALMS · 2,089 AURAS · ONE ORIGIN</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading" id="loading">BUILDING THE INFINITY WORLD…</div><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V25.4 · FULL DETAIL</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Settings and redeem codes">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR DESTINY</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">2,089 auras · Ascension awaits</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="all">All auras</option><option value="missing">Missing</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>⚙ Settings</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
  <h3>DISPLAY</h3>
@@ -209,8 +206,8 @@ body.store-open .top.panel{visibility:visible!important}
  <label class="settings-line"><input type="checkbox" id="settingTips"> Show controls and notices</label>
  <label class="settings-line"><input type="checkbox" id="settingParkour"> Show parkour tracker</label>
  <label class="settings-line"><input type="checkbox" id="settingAuraFX" checked> Detailed aura effects and poses</label>
- <label class="settings-line"><input type="checkbox" id="settingPerformance"> Performance Mode (lower resolution, fewer effects, shadows off)</label>
- <label class="settings-line"><input type="checkbox" id="settingShadows"> Dynamic shadows (when performance mode is off)</label>
+ <label class="settings-line"><input type="checkbox" id="settingPerformance"> Performance Mode (optional, lower visual detail)</label>
+ <label class="settings-line"><input type="checkbox" id="settingShadows"> Dynamic shadows</label>
  <label class="settings-line"><input type="checkbox" id="settingSound"> Sound effects</label>
  <label class="settings-line"><input type="checkbox" id="settingReduced"> Reduced motion</label>
  <label class="settings-line"><input type="checkbox" id="settingFocus"> Focus HUD (hide exploration details)</label>
@@ -481,7 +478,8 @@ const hudPrefs={
     focus:stored.hudPrefs?.focus===true,
     shadows:stored.hudPrefs?.shadows!==false,
     history:stored.hudPrefs?.history===true,
-    performance: stored.hudPrefs?.performance??!!((navigator.deviceMemory&&navigator.deviceMemory<=4)||/CrOS/i.test(navigator.userAgent))
+    performance: stored.hudPrefs?.fullDetailV254===true&&stored.hudPrefs?.performance===true,
+    fullDetailV254:true
 };
 luckBoost = stored.luckBoost || 1;
 luckExpires = stored.luckExpires || 0;
@@ -554,7 +552,8 @@ function auraPower(a){
  const type=a.length>3?["speed","luck","glide","credits","speed","luck","glide","credits","luck","speed","move","move","credits","luck","credits","glide"][a[3]]:({Dust:"credits",Spark:"speed",Breeze:"move",Frost:"glide",Flame:"speed",Storm:"move",Venom:"credits",Astral:"glide",Celestial:"credits",Void:"luck",Eternity:"speed",INFINITY:"luck"}[a[0]]||"luck");
  power[type]=amount*(type==="credits"?1.6:type==="move"||type==="glide"?.55:1);return power;
 }
-function equippedPower(){return state.owned[state.equipped]?auraPower(A[auraLookup.get(state.equipped)??0]):{luck:0,speed:0,credits:0,move:0,glide:0};}
+const equippedPowerCache=new Map(),noEquippedPower=Object.freeze({luck:0,speed:0,credits:0,move:0,glide:0});
+function equippedPower(){if(!state.owned[state.equipped])return noEquippedPower;const name=state.equipped;if(!equippedPowerCache.has(name))equippedPowerCache.set(name,Object.freeze(auraPower(A[auraLookup.get(name)??0])));return equippedPowerCache.get(name);}
 function auraPowerLabel(a){const p=auraPower(a),labels={luck:"luck",speed:"roll speed",credits:"duplicate credit bonus",move:"exploration speed",glide:"glide speed"};return Object.entries(p).filter(([k,v])=>v>0).map(([k,v])=>"+"+(v*100).toFixed(1).replace(/\.0$/,"")+"% "+labels[k]).join(" · ");}
 function duplicateCredits(a){const rarity=archiveOdds(a);return Math.max(1,Math.min(250,Math.floor(Math.sqrt(Number.isFinite(rarity)?rarity:a[1])/2)));}
 function grantAura(a){const duplicate=!!state.owned[a[0]];const base=duplicate?duplicateCredits(a):0,bonus=base*(equippedPower().credits+state.originProjects.academy*.05)+state.creditBonusCarry;const extra=duplicate?Math.floor(bonus):0,credits=base+extra;if(duplicate)state.creditBonusCarry=bonus-extra;state.owned[a[0]]=(state.owned[a[0]]||0)+1;state.credits=Math.min(1000000000,state.credits+credits);return credits;}
@@ -890,23 +889,24 @@ scene.background = new T.Color(0x3a4f68);
 scene.fog = new T.FogExp2(0x4a5f78, 0.00135);
 const camera = new T.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 1400),
     renderer = new T.WebGLRenderer({
-        antialias: !hudPrefs.performance&&!/CrOS/i.test(navigator.userAgent),
+        antialias: true,
         powerPreference: "high-performance"
     });
 // Favor a stable frame rate on Chromebooks; full 1.5× pixel ratio is expensive.
-const lowPowerDevice=!!((navigator.deviceMemory&&navigator.deviceMemory<=4)||/CrOS/i.test(navigator.userAgent));
-let adaptiveScale=1,adaptiveShadows=true;const preferredScale=()=>Math.min(devicePixelRatio,hudPrefs.performance?.72:lowPowerDevice?.85:1.05);let renderScale=preferredScale();
+const lowPowerDevice=!!(navigator.deviceMemory&&navigator.deviceMemory<=4);
+let renderScale=Math.min(devicePixelRatio,hudPrefs.performance?.85:lowPowerDevice?1:1.18);
 renderer.setPixelRatio(renderScale);
 renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = hudPrefs.shadows&&!hudPrefs.performance&&adaptiveShadows;
+renderer.shadowMap.enabled = hudPrefs.shadows;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 function applyPerformanceMode(){
- adaptiveScale=1;adaptiveShadows=true;renderScale=preferredScale();
+ const requested=hudPrefs.performance?.85:lowPowerDevice?1:1.18;
+ renderScale=Math.min(devicePixelRatio,requested);
  renderer.setPixelRatio(renderScale);
  renderer.setSize(innerWidth,innerHeight);
- renderer.shadowMap.enabled=hudPrefs.shadows&&!hudPrefs.performance&&adaptiveShadows;
- const shadowSize=hudPrefs.performance||lowPowerDevice?512:1024;if(sun.shadow.mapSize.x!==shadowSize){sun.shadow.mapSize.set(shadowSize,shadowSize);sun.shadow.map?.dispose();sun.shadow.map=null;}
+ renderer.shadowMap.enabled=hudPrefs.shadows;
+ const shadowSize=hudPrefs.performance||lowPowerDevice?512:1536;if(sun.shadow.mapSize.x!==shadowSize){sun.shadow.mapSize.set(shadowSize,shadowSize);sun.shadow.map?.dispose();sun.shadow.map=null;}
  renderer.shadowMap.needsUpdate=true;
  // Rebuild only the equipped aura with the cheaper particle budget.
  if(typeof renderAura==="function")renderAura();
@@ -939,7 +939,7 @@ scene.fog.color.setHex(0x667a8b);
 sun.color.setHex(0xffca9b);
 sun.intensity = 1.22;
 sun.position.set(-110,130,78);
-sun.shadow.mapSize.set(hudPrefs.performance||lowPowerDevice?512:1024,hudPrefs.performance||lowPowerDevice?512:1024);sun.shadow.normalBias=.035;
+sun.shadow.mapSize.set(hudPrefs.performance||lowPowerDevice?512:1536,hudPrefs.performance||lowPowerDevice?512:1536);sun.shadow.normalBias=.035;
 renderer.toneMappingExposure = .88;
 
 // A continuous painted twilight sky replaces the featureless solid horizon.
@@ -6333,14 +6333,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
   frontierBlend=hudPrefs.reduced||u<0||u>=1?0:Math.sin(Math.PI*u)**.65;
   if(u>=1)frontierOverlay.classList.remove("active");
  }
- let perfFrames=0,perfElapsed=0,slowWindows=0,lastShopTick=0,lastGameFrame=0,lastProjectCount=Object.keys(state.owned).length;
- function monitorFrame(raw){
-  if(raw<=0||raw>.25){perfFrames=0;perfElapsed=0;return;}
-  perfFrames++;perfElapsed+=raw;if(perfElapsed<2.5)return;
-  const fps=perfFrames/perfElapsed;perfFrames=0;perfElapsed=0;
-  if(fps<25){slowWindows++;if(slowWindows>=2){if(renderer.shadowMap.enabled){adaptiveShadows=false;renderer.shadowMap.enabled=false;}else if(adaptiveScale>.62){adaptiveScale=Math.max(.62,adaptiveScale-.12);renderScale=Math.max(.45,preferredScale()*adaptiveScale);renderer.setPixelRatio(renderScale);renderer.setSize(innerWidth,innerHeight);}slowWindows=0;}}
-  else slowWindows=0;
- }
+ let lastShopTick=0,lastProjectCount=Object.keys(state.owned).length;
  function animate() {
     requestAnimationFrame(animate);
     if(menuOpen||document.hidden){clock.getDelta();return;}
@@ -6351,21 +6344,20 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
       else if(now-lastShopTick>500){lastShopTick=now;updateShopCountdown();}
       return;
     }
-    if(hudPrefs.performance&&now-lastGameFrame<30)return;
-    lastGameFrame=now;const raw=clock.getDelta(),dt=Math.min(raw,.08),t=clock.elapsedTime;
-    monitorFrame(raw);updateGuideLayout();
+    const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+    updateGuideLayout();
     updateDayNight(dt);
-    if(!hudPrefs.performance||frameN%4===0){if(!hudPrefs.performance)animateWind(t);if(player.position.z<-420)animateSpawnHub(t);}
+    if(!hudPrefs.performance||frameN%2===0){animateWind(t);animateSpawnHub(t);}
     if(frameN%8===0)updateBiomeFog();
     setWorldUniformTime(skyDomeMaterial,t,'sky');
     for(const mist of mountainMistMaterials)setWorldUniformTime(mist,t,'mountain mist');
-    if(!hudPrefs.performance||frameN%6===0){if(!hudPrefs.performance)animateBiomeGeometry(t);animateRealmGateBanners(t);animateWaystations(t);animateWaterwheels(t);if(!hudPrefs.performance)animateScenicFlocks(t);animateCliffBeacons(t);}
+    if(!hudPrefs.performance||frameN%2===0){animateBiomeGeometry(t);animateRealmGateBanners(t);animateWaystations(t);animateWaterwheels(t);animateScenicFlocks(t);animateCliffBeacons(t);}
     handleAdventureInteraction(t);if(frameN%3===0){updateMerchant();updateWaypoint();}
     if(!hudPrefs.reduced&&frameN%2===0)for(const {marker,y} of merchantMarkers){marker.position.y=y+Math.sin(t*1.8)*.45;marker.rotation.y=t*.65;}
     animateCheckpointSignal(dt);
     animateGameLandmarks(t);
     riverBridgeLanternMaterial.emissiveIntensity=1.12+Math.sin(t*4.1)*.15;
-    if(!hudPrefs.performance)animateMeadow(t);
+    if(!hudPrefs.performance||frameN%3===0)animateMeadow(t);
     for(const m of biomeAtmosphere)setWorldUniformTime(m,t,'biome particle effects');
     for(const fx of environmentFX)setWorldUniformTime(fx,t,'legacy environment FX');
     setWorldUniformTime(riverFlowMaterial,t,'river');
@@ -6374,7 +6366,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
         c.g.position.x += c.speed * dt;
         if (c.g.position.x > 450) c.g.position.x = -450
     }
-    if(!hudPrefs.performance&&frameN%3===0)for (const v of windTrees) {
+    for (const v of windTrees) {
         v.o.rotation.z = Math.sin(t * .9 + v.phase) * .012;
         v.o.rotation.x = Math.cos(t * .7 + v.phase) * .012
     }
@@ -6710,7 +6702,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
     auraLight.distance=8+Math.min(5,auraTier*.75);
     updateAuraDominion(t,onGround,gliding);
     // Gentle grass / flower sway
-    if (!hudPrefs.performance && frameN % 6 === 0 && typeof grassClumps !== "undefined") {
+    if (frameN % 3 === 0 && typeof grassClumps !== "undefined") {
         for (let i = 0; i < grassClumps.length; i++) {
             const g = grassClumps[i];
             const gust = Math.sin(t * 1.3 + g.position.x * 0.04 + g.position.z * 0.03) * 0.12;
@@ -6718,7 +6710,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
             g.rotation.x = gust * 0.4;
         }
     }
-    if (!hudPrefs.performance&&frameN%6===0&&typeof flowerGroups !== "undefined") {
+    if (frameN%3===0&&typeof flowerGroups !== "undefined") {
         for (let i = 0; i < flowerGroups.length; i++) {
             const g = flowerGroups[i];
             g.rotation.y = Math.sin(t * 0.9 + i) * 0.15;
@@ -6729,7 +6721,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
 
     if(mapPanel.style.display!=="none"&&frameN%8===0)drawWorldMap();
     // Keep dynamic shadows near the active character, not fixed at spawn.
-    if(renderer.shadowMap.enabled&&frameN%8===0){
+    if(frameN%(hudPrefs.performance?3:1)===0){
       const step=250/sun.shadow.mapSize.x;
       shadowCenter.set(Math.round(player.position.x/step)*step,Math.round(player.position.y/step)*step,Math.round(player.position.z/step)*step);
       sun.target.position.copy(shadowCenter);sun.position.copy(shadowCenter).addScaledVector(lightDirection,185);
@@ -6875,7 +6867,7 @@ let customCategory="core",customLevel=0,customPreview=null,previewModels=null,la
 // Use the actual game mesh geometry, rendered through a lightweight CPU 3D
 // turntable. No second WebGL context, GPU readback or world draw calls.
 function loadCustomModel(id,level){
- const pieces=[],positions=[],faces=[],tmp=new T.Vector3();
+ const positions=[],faces=[],tmp=new T.Vector3();
  function collect(root){
   if(!root)return;root.updateWorldMatrix(true,true);
   root.traverse(o=>{
