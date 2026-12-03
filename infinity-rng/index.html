@@ -7226,6 +7226,64 @@ $("titleOptions").onclick=()=>{
  }
 };
 document.addEventListener("keydown",e=>{if(menuOpen&&worldReady&&$("profileScreen").hidden&&e.code==="Enter"&&e.target===document.body){e.preventDefault();openSlots();}});
+// V26 realm vignettes: architectural silhouettes and material variations.
+// Per-realm instancing keeps added scenery in a small number of draw calls.
+function buildRealmVignettes(){
+ const themesById={
+ frost:{stone:0x8ba5c6,metal:0xc9e5fa,form:"spire"},
+ forest:{stone:0x4b685a,metal:0xb4c795,form:"grove"},
+ crystal:{stone:0x665284,metal:0xc9a3ef,form:"crystal"},
+ ember:{stone:0x55434b,metal:0xe3a16b,form:"forge"},
+ astral:{stone:0x494b75,metal:0xa8bbf7,form:"observatory"},
+ desert:{stone:0xa98b60,metal:0xf4cd85,form:"obelisk"}
+ };
+ const counts={},geos={base:new T.CylinderGeometry(1,1.15,1,8),pillar:new T.CylinderGeometry(.78,1,1,8),gem:new T.OctahedronGeometry(1,0),ring:new T.TorusGeometry(1,.065,8,40),arch:new T.TorusGeometry(1,.13,8,40,Math.PI),cone:new T.ConeGeometry(1,1,7)};
+ const temp=new T.Object3D();
+ for(const [idx,region] of ASCENSION_REGIONS.entries()){
+  const design=themesById[region.id];if(!design)continue;
+  const stone=new T.MeshStandardMaterial({color:design.stone,map:mats.stone.map,bumpMap:mats.stone.map,bumpScale:.15,roughness:.88});
+  const metal=new T.MeshStandardMaterial({color:design.metal,metalness:.48,roughness:.39});
+  const magic=new T.MeshStandardMaterial({color:region.color,emissive:region.color,emissiveIntensity:.72,metalness:.25,roughness:.28});
+  const buckets=new Map(),centers=[];
+  function shape(kind,mat,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){
+   const key=kind+":"+mat.id;if(!buckets.has(key))buckets.set(key,{geo:geos[kind],mat,matrices:[]});
+   temp.position.set(x,y,z);temp.scale.set(sx,sy,sz);temp.rotation.set(rx,ry,rz);temp.updateMatrix();buckets.get(key).matrices.push(temp.matrix.clone());
+  }
+  for(let attempt=0;attempt<220&&centers.length<4;attempt++){
+   const a=attempt*2.399963+idx*.41,r=45+(attempt%17)*8,x=region.x+Math.cos(a)*r,z=region.z+Math.sin(a)*r;
+   if(biomeAt(x,z)!==region.name||!clearForScenery(x,z,8)||centers.some(c=>Math.hypot(x-c.x,z-c.z)<32)||worldColliders.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+7))continue;
+   const y=ground(x,z);if(!Number.isFinite(y)||Math.abs(ground(x+5,z)-ground(x-5,z))>2.7||Math.abs(ground(x,z+5)-ground(x,z-5))>2.7)continue;
+   centers.push({x,z});const rot=a*.45,h=7+rand(x,z)*3;
+   shape("base",stone,x,y+.10,z,3.9,1.1,3.9,0,rot);
+   shape("base",metal,x,y+.73,z,3.35,.16,3.35,0,rot);
+   if(design.form==="spire"||design.form==="obelisk"){
+    shape("pillar",stone,x,y+h*.5,z,1.35,h,1.35,0,rot);
+    shape("gem",magic,x,y+h+.9,z,1.15,2.2,1.15,0,rot);
+    for(let j=0;j<4;j++){const b=j*Math.PI/2+rot,px=x+Math.cos(b)*2.5,pz=z+Math.sin(b)*2.5;shape("cone",stone,px,y+1.9,pz,.68,3.5,.68,0,b);shape("gem",magic,px,y+3.65,pz,.25,.55,.25);}
+   }else if(design.form==="grove"||design.form==="forge"){
+    for(const side of [-1,1]){const px=x+side*2.2;shape("pillar",stone,px,y+2.6,z,.75,5.2,.75);shape("base",metal,px,y+5.2,z,.97,.35,.97);shape("gem",magic,px,y+5.9,z,.55,.85,.55);}
+    shape("arch",stone,x,y+5,z,2.2,2.2,2.2);shape("arch",metal,x,y+5.02,z,1.80,1.80,1.80);
+    shape("gem",magic,x,y+3.0,z,.80,1.3,.80,0,rot);
+   }else if(design.form==="crystal"){
+    for(let j=0;j<5;j++){const b=j*2*Math.PI/5,rr=j===0?0:1.75;shape("gem",magic,x+Math.cos(b)*rr,y+2.5+j*.25,z+Math.sin(b)*rr,.70,2.6+j*.35,.70,.14*Math.sin(b),b,.18*Math.cos(b));}
+    shape("ring",metal,x,y+1,z,2.85,2.85,2.85,Math.PI/2);
+   }else{
+    shape("pillar",stone,x,y+2.3,z,1.15,4.6,1.15);
+    for(let j=0;j<3;j++)shape("ring",j%2?metal:magic,x,y+5.7,z,2.5+j*.23,2.5+j*.23,2.5+j*.23,.4+j*.7,j*.9,0);
+    shape("gem",magic,x,y+5.7,z,.75,1.2,.75,0,rot);
+   }
+   registerCollider(x,z,3.8,design.form==="grove"||design.form==="forge"?7.6:h+2);
+  }
+  for(const b of buckets.values()){
+   const batch=new T.InstancedMesh(b.geo,b.mat,b.matrices.length);
+   b.matrices.forEach((matrix,i)=>batch.setMatrixAt(i,matrix));batch.instanceMatrix.needsUpdate=true;
+   batch.castShadow=true;batch.receiveShadow=true;batch.frustumCulled=false;scene.add(batch);
+  }
+  counts[region.id]=centers.length;
+ }
+ console.info("Infinity RNG V26.0 realm vignette sites",counts);
+}
+buildRealmVignettes();
 // Preserve full texture detail, particularly on oblique paths and roofs.
 const textureSet=new Set();scene.traverse(o=>{if(!o.material)return;for(const material of Array.isArray(o.material)?o.material:[o.material])for(const key of ["map","normalMap","bumpMap","roughnessMap"]){const tex=material[key];if(tex?.isTexture&&!textureSet.has(tex)){textureSet.add(tex);tex.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.needsUpdate=true;}}});
 refreshJourney();worldReady=true;updateTitleStats();$("titlePlay").disabled=false;
