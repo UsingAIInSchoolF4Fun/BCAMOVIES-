@@ -4266,8 +4266,8 @@ const windDummy = new T.Object3D(),
 let windTick = 0;
 
 function animateWind(t) {
-    if ((windTick++ % 5) !== 0) return;
-    for (let i = 0; i < stems.count; i++) {
+    const phase=windTick++%5;
+    for (let i = phase; i < stems.count; i+=5) {
         windMatrix.fromArray(windStems, i * 16);
         windMatrix.decompose(windPosition, windRotation, windScale);
         let gust = Math.sin(t * 1.4 + windPosition.x * .025 + windPosition.z * .035) * .18 + Math.sin(t * .6 + windPosition.x * .011) * .12;
@@ -4281,7 +4281,7 @@ function animateWind(t) {
     for (let f = 0; f < flowers.length; f++) {
         let obj = flowers[f],
             base = windFlowers[f];
-        for (let i = 0; i < obj.count; i++) {
+        for (let i = phase; i < obj.count; i+=5) {
             windMatrix.fromArray(base, i * 16);
             windMatrix.decompose(windPosition, windRotation, windScale);
             windDummy.position.copy(windPosition);
@@ -6559,7 +6559,7 @@ renderer.domElement.addEventListener("wheel", e => {
 window.addEventListener("resize", () => {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
-    if(!$("merchantPanel").hidden&&merchantTab==="architect"&&previewCanvasActive)return;renderer.setSize(innerWidth, innerHeight)
+    renderer.setSize(innerWidth, innerHeight)
 });
 
 let lastBiome = "",
@@ -6613,9 +6613,9 @@ function updateDayNight(dt){
  for(const light of regionalFillLights)light.intensity=light.userData.dayIntensity*(1-.88*target);
  if(roadLampMaterial)roadLampMaterial.emissiveIntensity=.65+target*2.1;
  if(roadGlowMesh){roadGlowMesh.visible=target>.025;roadGlowMesh.material.opacity=target*.82;}
- if(frameN%12===0&&target>.03){const closest=routePosts.map(v=>({v,d:(v.x-player.position.x)**2+(v.z-player.position.z)**2})).sort((a,b)=>a.d-b.d).slice(0,4);for(let i=0;i<roadLightPool.length;i++){const light=roadLightPool[i],v=closest[i]?.v;if(v){light.position.set(v.x,v.y+3.2,v.z);light.userData.active=true;}else light.userData.active=false;}}
+ if(frameN%30===0&&target>.03){const closest=[];for(const v of routePosts){const d=(v.x-player.position.x)**2+(v.z-player.position.z)**2;if(d>85*85)continue;if(closest.length<4||d<closest[3].d){closest.push({v,d});closest.sort((a,b)=>a.d-b.d);if(closest.length>4)closest.pop();}}for(let i=0;i<roadLightPool.length;i++){const light=roadLightPool[i],v=closest[i]?.v;if(v){light.position.set(v.x,v.y+3.2,v.z);light.userData.active=true;}else light.userData.active=false;}}
  for(const light of roadLightPool){const d=Math.hypot(light.position.x-player.position.x,light.position.z-player.position.z);light.intensity=target*(light.userData.active?2.35*Math.max(0,Math.min(1,(64-d)/12)):0);}
- if(frameN%15===0)updateMapCycle();
+ if(frameN%30===0)updateMapCycle();
 }
 const frontierOverlay=document.createElement("div");frontierOverlay.id="frontierReveal";frontierOverlay.innerHTML='<div class="frontier-top"></div><div class="frontier-bottom"></div><div class="frontier-title"><span>BEYOND THE ORIGIN</span><strong>THE FRONTIER</strong><small>Six realms await.</small></div>';document.body.appendChild(frontierOverlay);
  let wasInOrigin=true,frontierStart=-Infinity,frontierBlend=0;
@@ -6636,7 +6636,7 @@ function safeSaveFloor(x,z){return Math.max(ground(x,z),gradedWalkHeight(x,z),ro
 function safeSavePoint(x,z){if(!worldWalkable(x,z)||isRiverWater(x,z)&&!bridgeAt(x,z))return null;const y=safeSaveFloor(x,z);return Number.isFinite(y)&&canStand(x,z,y+.4)?y:null;}
 function rememberSafePosition(){if(!worldReady||!enteredProfile||gliding||activeAdventure||activeBiomeTrial||rewardVault||!onGround)return;const {x,y,z}=player.position,floor=safeSavePoint(x,z);if(floor!==null&&Math.abs(y-floor)<2)state.safePosition={x,z,yaw};}
 function restoreSafePosition(){const p=state.safePosition;if(!p)return;const floor=safeSavePoint(p.x,p.z);if(floor===null)return;player.position.set(p.x,floor+.1,p.z);yaw=p.yaw;velocityY=0;onGround=false;wasInOrigin=p.z<-420;}
-function updatePerfReadout(now){if(now-perfStarted<1000){perfCount++;return;}const node=$("performanceReadout");if(!node.hidden){const info=renderer.info;node.textContent=Math.round(perfCount*1000/(now-perfStarted))+" FPS\n"+info.render.calls.toLocaleString()+" draw calls\n"+info.render.triangles.toLocaleString()+" triangles\n"+info.memory.geometries+" geometries · "+info.memory.textures+" textures";}perfStarted=now;perfCount=0;}
+let slowPerfWindows=0,fastPerfWindows=0;function updatePerfReadout(now){if(now-perfStarted<1000){perfCount++;return;}const fps=perfCount*1000/(now-perfStarted);if(now-perfStarted>2000){slowPerfWindows=fastPerfWindows=0;}else{slowPerfWindows=fps<27?slowPerfWindows+1:0;fastPerfWindows=fps>50?fastPerfWindows+1:0;const maxScale=Math.min(devicePixelRatio,hudPrefs.performance?.85:lowPowerDevice?1:1.18),minScale=Math.min(maxScale,.68);if(slowPerfWindows>=3&&renderScale>minScale+.025){renderScale=Math.max(minScale,renderScale-.10);renderer.setPixelRatio(renderScale);renderer.setSize(innerWidth,innerHeight);slowPerfWindows=0;}else if(fastPerfWindows>=10&&renderScale<maxScale-.025){renderScale=Math.min(maxScale,renderScale+.05);renderer.setPixelRatio(renderScale);renderer.setSize(innerWidth,innerHeight);fastPerfWindows=0;}}const node=$("performanceReadout");if(!node.hidden){const info=renderer.info;node.textContent=Math.round(perfCount*1000/(now-perfStarted))+" FPS\n"+info.render.calls.toLocaleString()+" draw calls · "+Math.round(renderScale*100)+"% render scale\n"+info.render.triangles.toLocaleString()+" triangles\n"+info.memory.geometries+" geometries · "+info.memory.textures+" textures";}perfStarted=now;perfCount=0;}
 window.addEventListener("pagehide",()=>{if(enteredProfile)save();});
 function animatePlayerAura(t,dt,moving,onGround,gliding){
     let stride = moving&&onGround ? Math.sin(t * ((sprintToggle||keys.ShiftLeft||keys.ShiftRight) ? 16.5 : 10.5)) * .65 : 0;
@@ -7066,9 +7066,9 @@ function finishWorldLoading(){
         }
     }
 
-    if(mapPanel.style.display!=="none"&&frameN%8===0)drawWorldMap();
+    if(mapPanel.style.display!=="none"&&frameN%18===0)drawWorldMap();
     // Keep dynamic shadows near the active character, not fixed at spawn.
-    if(frameN%(hudPrefs.performance?3:1)===0){
+    if(frameN%(hudPrefs.performance?6:3)===0){
       const step=250/sun.shadow.mapSize.x;
       shadowCenter.set(Math.round(player.position.x/step)*step,Math.round(player.position.y/step)*step,Math.round(player.position.z/step)*step);
       sun.target.position.copy(shadowCenter);sun.position.copy(shadowCenter).addScaledVector(lightDirection,185);
@@ -7206,7 +7206,7 @@ function activateQueuedBoosts(){
 }
 function coinIcon(){return '<svg class="credit-coin" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#a96c22" stroke="#ffe6a0" stroke-width="1.2"/><circle cx="14" cy="14" r="9.4" fill="#efbd59" stroke="#ffdf91" stroke-width="1.2"/><path d="M14 7 19 14 14 21 9 14Z" fill="#ffe6a5" stroke="#aa742a" stroke-width="1"/><path d="M7 10 10 7M18 21l3-3" stroke="#fff4c5" stroke-width="1.6" stroke-linecap="round"/></svg>';}
 function storeInfinity(color,index=0){return '<svg class="store-infinity" viewBox="0 0 64 46" style="--ink:'+color+';--phase:'+(-index*.27)+'s" aria-hidden="true"><path class="infinity-back" d="M32 23C20 4 4 6 4 23S20 42 32 23 60 4 60 23 44 42 32 23Z"/><path class="infinity-flow" d="M32 23C20 4 4 6 4 23S20 42 32 23 60 4 60 23 44 42 32 23Z"/><circle cx="32" cy="23" r="3" fill="currentColor"/></svg>';}
-let customCategory="core",customLevel=0,customTheme=state.worldTheme,customPreview=null,previewCanvasActive=false,previewPrevious=null,previewStart=0;
+let customCategory="core",customLevel=0,customTheme=state.worldTheme,customPreview=null,previewCanvasActive=false,previewStart=0,previewTarget=null,previewPixels=null,previewImage=null,previewLast=-Infinity;
 const previewScene=new T.Scene(),previewCamera=new T.PerspectiveCamera(36,5/3,.1,1000),previewTurntable=new T.Group();
 previewScene.background=new T.Color(0x10182b);previewScene.add(previewTurntable);
 previewScene.add(new T.HemisphereLight(0xe7efff,0x5d5267,1.45));
@@ -7246,28 +7246,38 @@ function loadCustomModel(id,level,theme=null){
  }
  if(bounds.isEmpty()||![bounds.min.x,bounds.min.y,bounds.min.z,bounds.max.x,bounds.max.y,bounds.max.z].every(Number.isFinite)){group.clear();group.add(new T.Mesh(previewPlotGeometry,projectGreen));bounds.setFromObject(group);}
  const center=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3());
- group.position.sub(center);const radius=Math.max(1,size.length()/2),distance=radius/Math.sin(T.MathUtils.degToRad(previewCamera.fov/2))*1.09;
+ group.position.sub(center);const radius=Math.max(1,size.length()/2),distance=radius/Math.sin(T.MathUtils.degToRad(previewCamera.fov/2))*1.03;
  const direction=new T.Vector3(1,.66,1.5).normalize();previewCamera.position.copy(direction.multiplyScalar(distance));previewCamera.near=Math.max(.02,distance-radius*1.4);previewCamera.far=distance+radius*4+100;previewCamera.lookAt(0,0,0);previewCamera.updateProjectionMatrix();
  previewStart=performance.now()/1000;
 }
 const previewPlotGeometry=new T.BoxGeometry(12,.65,9);
 function attachCustomPreview(parent){
- // Use a stable 2D presentation canvas and copy the rendered 3D frame
- // immediately. Never reparent the live WebGL canvas or create another context.
- if(!previewCanvasActive){previewPrevious={ratio:renderer.getPixelRatio(),shadow:renderer.shadowMap.enabled,exposure:renderer.toneMappingExposure};previewCanvasActive=true;renderer.shadowMap.enabled=false;renderer.toneMappingExposure=1.05;renderer.setPixelRatio(Math.min(2,Math.max(1,devicePixelRatio)));renderer.setSize(900,540,false);}
- customPreview=document.createElement("canvas");customPreview.width=renderer.domElement.width;customPreview.height=renderer.domElement.height;customPreview.setAttribute("aria-label","Full detail rotating 3D preview");parent.appendChild(customPreview);
+ previewCanvasActive=true;previewLast=-Infinity;
+ customPreview=document.createElement("canvas");customPreview.width=640;customPreview.height=384;customPreview.setAttribute("aria-label","Rotating 3D model of the selected design");parent.appendChild(customPreview);
+ if(!previewTarget){previewTarget=new T.WebGLRenderTarget(640,384,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,depthBuffer:true,stencilBuffer:false});previewTarget.texture.encoding=T.sRGBEncoding;previewPixels=new Uint8Array(640*384*4);}
+ previewImage=customPreview.getContext("2d")?.createImageData(640,384)||null;
 }
 function restoreWorldCanvas(){
- if(!previewCanvasActive)return;renderer.domElement.removeAttribute("aria-label");
- renderer.setPixelRatio(previewPrevious.ratio);renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=previewPrevious.shadow;renderer.shadowMap.needsUpdate=true;renderer.toneMappingExposure=previewPrevious.exposure;
- previewCanvasActive=false;previewPrevious=null;customPreview=null;previewTurntable.clear();previewGroup=null;for(const m of previewMaterials)m.dispose();previewMaterials.clear();
+ if(!previewCanvasActive)return;
+ previewCanvasActive=false;customPreview=null;previewImage=null;previewLast=-Infinity;previewTurntable.clear();previewGroup=null;
+ for(const m of previewMaterials)m.dispose();previewMaterials.clear();
+ if(previewTarget){previewTarget.dispose();previewTarget=null;previewPixels=null;}
+ renderer.shadowMap.needsUpdate=true;
 }
 function renderCustomFrame(t){
  if(!previewCanvasActive||!customPreview?.isConnected||!previewGroup||$("merchantPanel").hidden||merchantTab!=="architect")return false;
- previewTurntable.rotation.y=.4+(hudPrefs.reduced?0:(t-previewStart)*.38);renderer.setRenderTarget(null);renderer.render(previewScene,previewCamera);
- const source=renderer.domElement;if(customPreview.width!==source.width||customPreview.height!==source.height){customPreview.width=source.width;customPreview.height=source.height;}
- const ctx=customPreview.getContext("2d");if(ctx){ctx.clearRect(0,0,customPreview.width,customPreview.height);ctx.drawImage(source,0,0,customPreview.width,customPreview.height);}
- return true;
+ if(t-previewLast<.045||(hudPrefs.reduced&&Number.isFinite(previewLast)))return true;
+ previewLast=t;const previous=renderer.getRenderTarget(),shadow=renderer.shadowMap.enabled,exposure=renderer.toneMappingExposure;
+ try{
+  previewTurntable.rotation.y=.4+(hudPrefs.reduced?0:(t-previewStart)*.38);previewCamera.aspect=640/384;previewCamera.updateProjectionMatrix();
+  renderer.shadowMap.enabled=false;renderer.toneMappingExposure=1.05;renderer.setRenderTarget(previewTarget);renderer.clear();renderer.render(previewScene,previewCamera);
+  renderer.readRenderTargetPixels(previewTarget,0,0,640,384,previewPixels);
+  if(!previewImage)throw Error("2D preview canvas unavailable");
+  const row=640*4;for(let y=0;y<384;y++)previewImage.data.set(previewPixels.subarray((383-y)*row,(384-y)*row),y*row);
+  customPreview.getContext("2d").putImageData(previewImage,0,0);
+  return true;
+ }catch(e){console.warn("Origin preview failed",e);const parent=customPreview?.parentElement;if(parent&&!parent.querySelector(".preview-error")){const msg=document.createElement("div");msg.className="preview-error";msg.textContent="Preview unavailable on this device. Your design can still be equipped.";parent.append(msg);}previewLast=Infinity;return false;}
+ finally{renderer.setRenderTarget(previous);renderer.shadowMap.enabled=shadow;renderer.toneMappingExposure=exposure;}
 }
 function renderOriginArchitect(root){
  const rank=originLevel();
