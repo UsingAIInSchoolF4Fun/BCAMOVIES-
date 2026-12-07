@@ -1129,12 +1129,12 @@ renderer.shadowMap.enabled = hudPrefs.shadows;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 function applyPerformanceMode(){
- const requested=hudPrefs.performance?.85:lowPowerDevice?1:1.18;
+ const requested=hudPrefs.performance?.85:lowPowerDevice?1:1.18;pendingRenderScale=null;
  renderScale=Math.min(devicePixelRatio,requested);
  renderer.setPixelRatio(renderScale);
  renderer.setSize(innerWidth,innerHeight);
  renderer.shadowMap.enabled=hudPrefs.shadows;
- const shadowSize=Math.min(renderer.capabilities.maxTextureSize,hudPrefs.performance?512:2048);if(sun.shadow.mapSize.x!==shadowSize){sun.shadow.mapSize.set(shadowSize,shadowSize);sun.shadow.map?.dispose();sun.shadow.map=null;}
+ const shadowSize=Math.min(renderer.capabilities.maxTextureSize,hudPrefs.performance?512:lowPowerDevice?1024:1536);if(sun.shadow.mapSize.x!==shadowSize){sun.shadow.mapSize.set(shadowSize,shadowSize);sun.shadow.map?.dispose();sun.shadow.map=null;}
  renderer.shadowMap.needsUpdate=true;
  // Rebuild only the equipped aura with the cheaper particle budget.
  if(typeof renderAura==="function")renderAura();
@@ -1144,6 +1144,11 @@ renderer.outputEncoding = T.sRGBEncoding;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;
 document.body.prepend(renderer.domElement);
+let graphicsLost=false;
+const graphicsNotice=document.createElement("div");graphicsNotice.id="graphicsNotice";graphicsNotice.hidden=true;graphicsNotice.setAttribute("role","status");graphicsNotice.style.cssText="position:fixed;inset:0;z-index:9999;background:#151d32;display:grid;place-content:center;text-align:center;padding:24px;color:#e9e8ff;font:600 16px system-ui";graphicsNotice.innerHTML="<strong>Graphics interrupted</strong><p>Recovering the 3D world. Your saved progress is safe.</p><button>Reload game</button>";graphicsNotice.querySelector("button").onclick=()=>location.reload();graphicsNotice.style.display="none";document.body.append(graphicsNotice);
+renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();graphicsLost=true;graphicsNotice.hidden=false;graphicsNotice.style.display="grid";if(enteredProfile)save();});
+renderer.domElement.addEventListener("webglcontextrestored",()=>{graphicsLost=false;graphicsNotice.hidden=true;graphicsNotice.style.display="none";renderer.shadowMap.needsUpdate=true;sun.userData.shadowReady=false;clock.getDelta();});
+
 const hemisphere=new T.HemisphereLight(0x9bbbd2,0x263c38,.33);scene.add(hemisphere);
 const sun = new T.DirectionalLight(0xffd4a8, 1.05);
 sun.position.set(-80, 150, 90);
@@ -1167,7 +1172,7 @@ scene.fog.color.setHex(0x667a8b);
 sun.color.setHex(0xffca9b);
 sun.intensity = 1.22;
 sun.position.set(-110,130,78);
-const fullShadowSize=Math.min(renderer.capabilities.maxTextureSize,hudPrefs.performance?512:2048);sun.shadow.mapSize.set(fullShadowSize,fullShadowSize);sun.shadow.normalBias=.035;
+const fullShadowSize=Math.min(renderer.capabilities.maxTextureSize,hudPrefs.performance?512:lowPowerDevice?1024:1536);sun.shadow.mapSize.set(fullShadowSize,fullShadowSize);sun.shadow.normalBias=.085;sun.shadow.bias=-.00018;sun.shadow.camera.near=5;sun.shadow.camera.far=410;sun.shadow.camera.updateProjectionMatrix();
 renderer.toneMappingExposure = .88;
 
 // A continuous painted twilight sky replaces the featureless solid horizon.
@@ -4057,7 +4062,7 @@ function buildVaultEntrance(site){
  cyl(5.65,5.9,.18,mats.stoneDark,g,0,-.06,0,48);
  const halo=torus(4.85,.16,light,g,0,.14,0,48);halo.rotation.x=Math.PI/2;
  for(let i=0;i<8;i++){const a=i*Math.PI/4;const ob=box(.23,.10,1.1,metal,g,Math.cos(a)*4.1,.09,Math.sin(a)*4.1);ob.rotation.y=-a;}
- const sign=new T.Sprite(new T.SpriteMaterial({map:landmarkSign("TOWER COMPLETED",site.color,"PRESS F · ENTER VAULT"),transparent:true,depthWrite:false}));
+ const sign=new T.Sprite(new T.SpriteMaterial({map:landmarkSign("TOWER COMPLETED",site.color,"PRESS F · ENTER VAULT"),transparent:false,alphaTest:.45,depthTest:true,depthWrite:true}));
  sign.position.set(0,6.7,0);sign.scale.set(15,3.75,1);g.add(sign);g.userData.halo=halo;site.vaultEntrance=g;
 }
 // Difficulty is tied to each area, not to the player's aura or save.
@@ -4129,7 +4134,7 @@ function buildEpicObby(site,color,kind){
  const entry=torus(5.7,.28,accent,scene,gateX,ground(gateX,gateZ)+.25,gateZ,36);
  entry.rotation.x=Math.PI/2;entry.castShadow=false;
  const arrivalSign=new T.Sprite(new T.SpriteMaterial({map:landmarkSign("PRESS F · CLIMB",color,plan.d.label.toUpperCase()+" · "+towerTime(plan.d.seconds)),
-  transparent:true,depthWrite:false}));
+  transparent:false,alphaTest:.45,depthTest:true,depthWrite:true}));
  arrivalSign.position.set(gateX,ground(gateX,gateZ)+7.2,gateZ);
  arrivalSign.scale.set(15,3.8,1);scene.add(arrivalSign);
  for(let k=0;k<=Math.floor((stages-1)/5);k++){
@@ -4222,7 +4227,7 @@ function buildEpicObby(site,color,kind){
   site.x,(crownY+gy)*.5,site.z).castShadow=false;
  const signature=buildTrialSignature(site,crownY,stone,accent);
  const sign=new T.Sprite(new T.SpriteMaterial({map:landmarkSign(site.name.toUpperCase()+" TOWER",color,plan.d.label.toUpperCase()+" · "+towerTime(plan.d.seconds)),
-   transparent:true,depthWrite:false}));
+   transparent:false,alphaTest:.45,depthTest:true,depthWrite:true}));
  sign.position.set(site.x,crownY+17,site.z);sign.scale.set(34,8.5,1);scene.add(sign);
  site.spectacle={halo,halo2,hero,signature,phase:site.x*.03+site.z*.01,edge:accent};
  adventureCourses.push(site);
@@ -4326,7 +4331,7 @@ for(let k=0;k<10;k++){
 const volcanoRing=torus(12,1.2,trialMat,scene,volcano.x,volcanoTop,volcano.z);
 const volcanoClockCanvas=document.createElement("canvas");volcanoClockCanvas.width=512;volcanoClockCanvas.height=144;
 const volcanoClockCtx=volcanoClockCanvas.getContext("2d"),volcanoClockTexture=new T.CanvasTexture(volcanoClockCanvas);volcanoClockTexture.encoding=T.sRGBEncoding;
-const volcanoLabel=new T.Sprite(new T.SpriteMaterial({map:volcanoClockTexture,transparent:true,depthWrite:false}));volcanoLabel.position.set(volcano.x,volcanoTop+19,volcano.z);volcanoLabel.scale.set(38,10.7,1);volcanoLabel.visible=false;scene.add(volcanoLabel);
+const volcanoLabel=new T.Sprite(new T.SpriteMaterial({map:volcanoClockTexture,transparent:false,alphaTest:.45,depthTest:true,depthWrite:true}));volcanoLabel.position.set(volcano.x,volcanoTop+19,volcano.z);volcanoLabel.scale.set(38,10.7,1);volcanoLabel.visible=false;scene.add(volcanoLabel);
 let volcanoClockLast="";
 function drawVolcanoClock(erupting,remaining){const text=erupting?"ERUPTING · KEEP CLEAR":Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(text===volcanoClockLast)return;volcanoClockLast=text;const c=volcanoClockCtx;c.clearRect(0,0,512,144);c.fillStyle="#181526e8";c.fillRect(3,3,506,138);c.strokeStyle=erupting?"#ff7058":"#ffbd75";c.lineWidth=5;c.strokeRect(5,5,502,134);c.textAlign="center";c.fillStyle="#ffe2b8";c.font="bold 26px Arial";c.fillText(erupting?"VOLCANO":"NEXT ERUPTION",256,39);c.fillStyle=erupting?"#ff977e":"#ffffff";c.font=erupting?"bold 34px Arial":"bold 65px Arial";c.fillText(text,256,112);volcanoClockTexture.needsUpdate=true;}
 let volcanoCycleStart=Date.now(),lastLavaDamage=0;
@@ -4821,7 +4826,7 @@ function buildSummit(group,tower,stone,accent){
  for(const side of [-1,1]){const edge=box(outer-inner,.12,.12,accent,group,Math.cos(a)*mid-Math.sin(a)*side*2.58,y+.06+bridgeLift,Math.sin(a)*mid+Math.cos(a)*side*2.58);edge.rotation.y=-a;}
  torus(8.25,.12,accent,group,0,y+.08,0).castShadow=false;
  for(let i=0;i<3;i++){const rr=rad-1.5-i*1.7,arrow=mesh(new T.ConeGeometry(.62,1.9,3),accent,group,Math.cos(a)*rr,y+.10+bridgeLift,Math.sin(a)*rr);arrow.rotation.order="YXZ";arrow.rotation.y=-a-Math.PI/2;arrow.rotation.x=Math.PI/2;arrow.castShadow=false;}
- const sign=new T.Sprite(new T.SpriteMaterial({map:landmarkSign("LAUNCH  ·  FOLLOW THE ARROWS",tower.c),transparent:true,depthWrite:false}));sign.position.set(0,y+7,0);sign.scale.set(12,2.5,1);group.add(sign);
+ const sign=new T.Sprite(new T.SpriteMaterial({map:landmarkSign("LAUNCH  ·  FOLLOW THE ARROWS",tower.c),transparent:false,alphaTest:.45,depthTest:true,depthWrite:true}));sign.position.set(0,y+7,0);sign.scale.set(12,2.5,1);group.add(sign);
 }
 function summitWalkHeight(tower,x,z){
  const dx=x-tower.x,dz=z-tower.z,b=tower.summitBridge;
@@ -5253,7 +5258,7 @@ const auraSpectrumMaterials=[];
 const auraTagCanvas=document.createElement("canvas");auraTagCanvas.width=512;auraTagCanvas.height=128;
 const auraTagCtx=auraTagCanvas.getContext("2d");
 const auraTagTexture=new T.CanvasTexture(auraTagCanvas);
-const auraTagMaterial=new T.SpriteMaterial({map:auraTagTexture,transparent:true,depthTest:true,depthWrite:false});
+const auraTagMaterial=new T.SpriteMaterial({map:auraTagTexture,transparent:false,alphaTest:.48,depthTest:true,depthWrite:true});
 const auraTag=new T.Sprite(auraTagMaterial);auraTag.position.set(0,5.65,0);auraTag.scale.set(5.8,1.45,1);player.add(auraTag);
 // Distinct, theme-led palettes. Auras keep their authored color family
 // instead of shifting into unrelated rainbow hues every few ranks.
@@ -5394,7 +5399,7 @@ function updateAuraPose(t,dt,moving,onGround,gliding,stride){
  const lift=gliding?0:hoverY+bounce;
  rig.position.y=easeAura(rig.position.y,lift,dt,6.3);
  aura.position.y=easeAura(aura.position.y,rig.position.y*.86,dt,5.5);
- auraTag.position.y=easeAura(auraTag.position.y,5.55+rig.position.y*.8+(hudPrefs.auraFX?(auraReach(p)-1)*2.4:0),dt,5.2);
+ auraTag.position.y=easeAura(auraTag.position.y,4.55+rig.position.y*.8+Math.min(1.2,hudPrefs.auraFX?(auraReach(p)-1)*.65:0),dt,5.2);
  auraLight.position.y=2.2+rig.position.y*.65;
  auraGround.visible=float&&onGround&&!!hudPrefs.auraFX;
  if(auraGround.visible){
@@ -6236,7 +6241,7 @@ function buildGameLandmark(x,z,name,color,mode){
  orbit.castShadow=false;
  const banner=landmarkSign(facade,color);
  const sign=new T.Sprite(new T.SpriteMaterial({
-  map:banner,transparent:true,depthTest:true,depthWrite:false
+  map:banner,transparent:false,alphaTest:.45,depthTest:true,depthWrite:true
  }));
  sign.position.set(0,22.7,-11.1);sign.scale.set(20,5.1,1);root.add(sign);
  // Large luminous arrows and torches make the entrance discoverable.
@@ -6712,7 +6717,7 @@ function safeSaveFloor(x,z){return Math.max(ground(x,z),gradedWalkHeight(x,z),ro
 function safeSavePoint(x,z){if(!worldWalkable(x,z)||isRiverWater(x,z)&&!bridgeAt(x,z))return null;const y=safeSaveFloor(x,z);return Number.isFinite(y)&&canStand(x,z,y+.4)?y:null;}
 function rememberSafePosition(){if(!worldReady||!enteredProfile||gliding||activeAdventure||activeBiomeTrial||rewardVault||!onGround)return;const {x,y,z}=player.position,floor=safeSavePoint(x,z);if(floor!==null&&Math.abs(y-floor)<2)state.safePosition={x,z,yaw};}
 function restoreSafePosition(){const p=state.safePosition;if(!p)return;const floor=safeSavePoint(p.x,p.z);if(floor===null)return;player.position.set(p.x,floor+.1,p.z);yaw=p.yaw;velocityY=0;onGround=false;wasInOrigin=p.z<-420;}
-let slowPerfWindows=0,fastPerfWindows=0;function updatePerfReadout(now){if(now-perfStarted<1000){perfCount++;return;}const fps=perfCount*1000/(now-perfStarted);if(now-perfStarted>2000){slowPerfWindows=fastPerfWindows=0;}else{slowPerfWindows=fps<27?slowPerfWindows+1:0;fastPerfWindows=fps>50?fastPerfWindows+1:0;const maxScale=Math.min(devicePixelRatio,hudPrefs.performance?.85:lowPowerDevice?1:1.18),minScale=Math.min(maxScale,.68);if(slowPerfWindows>=3&&renderScale>minScale+.025){renderScale=Math.max(minScale,renderScale-.10);renderer.setPixelRatio(renderScale);renderer.setSize(innerWidth,innerHeight);slowPerfWindows=0;}else if(fastPerfWindows>=10&&renderScale<maxScale-.025){renderScale=Math.min(maxScale,renderScale+.05);renderer.setPixelRatio(renderScale);renderer.setSize(innerWidth,innerHeight);fastPerfWindows=0;}}const node=$("performanceReadout");if(!node.hidden){const info=renderer.info;node.textContent=Math.round(perfCount*1000/(now-perfStarted))+" FPS\n"+info.render.calls.toLocaleString()+" draw calls · "+Math.round(renderScale*100)+"% render scale\n"+info.render.triangles.toLocaleString()+" triangles\n"+info.memory.geometries+" geometries · "+info.memory.textures+" textures";}perfStarted=now;perfCount=0;}
+let pendingRenderScale=null,slowPerfWindows=0,fastPerfWindows=0;function updatePerfReadout(now){if(now-perfStarted<1000){perfCount++;return;}const fps=perfCount*1000/(now-perfStarted);if(now-perfStarted>2000){slowPerfWindows=fastPerfWindows=0;}else{slowPerfWindows=fps<27?slowPerfWindows+1:0;fastPerfWindows=fps>50?fastPerfWindows+1:0;const maxScale=Math.min(devicePixelRatio,hudPrefs.performance?.85:lowPowerDevice?1:1.18),minScale=Math.min(maxScale,.68);if(slowPerfWindows>=3&&renderScale>minScale+.025){pendingRenderScale=Math.max(minScale,renderScale-.10);slowPerfWindows=0;}else if(fastPerfWindows>=10&&renderScale<maxScale-.025){pendingRenderScale=Math.min(maxScale,renderScale+.05);fastPerfWindows=0;}}const node=$("performanceReadout");if(!node.hidden){const info=renderer.info;node.textContent=Math.round(perfCount*1000/(now-perfStarted))+" FPS\n"+info.render.calls.toLocaleString()+" draw calls · "+Math.round(renderScale*100)+"% render scale\n"+info.render.triangles.toLocaleString()+" triangles\n"+info.memory.geometries+" geometries · "+info.memory.textures+" textures";}perfStarted=now;perfCount=0;}
 window.addEventListener("pagehide",()=>{if(enteredProfile)save();});
 function animatePlayerAura(t,dt,moving,onGround,gliding){
     let stride = moving&&onGround ? Math.sin(t * ((sprintToggle||keys.ShiftLeft||keys.ShiftRight) ? 16.5 : 10.5)) * .65 : 0;
@@ -6861,7 +6866,7 @@ function finishWorldLoading(){
  function animate() {
     requestAnimationFrame(animate);
     pumpNotifications();
-    if(menuOpen||document.hidden){clock.getDelta();return;}
+    if(menuOpen||document.hidden||graphicsLost){clock.getDelta();return;}
     const now=performance.now();
     if(rewardVault){const dt=Math.min(clock.getDelta(),.10);updateRewardVault(dt,clock.elapsedTime);return;}
     if(!$("merchantPanel").hidden){
@@ -7144,11 +7149,14 @@ function finishWorldLoading(){
 
     if(mapPanel.style.display!=="none"&&frameN%18===0)drawWorldMap();
     // Keep dynamic shadows near the active character, not fixed at spawn.
-    if(frameN%(hudPrefs.performance?6:3)===0){
-      const step=250/sun.shadow.mapSize.x;
-      shadowCenter.set(Math.round(player.position.x/step)*step,Math.round(player.position.y/step)*step,Math.round(player.position.z/step)*step);
-      sun.target.position.copy(shadowCenter);sun.position.copy(shadowCenter).addScaledVector(lightDirection,185);
-      sun.target.updateMatrixWorld();if(renderer.shadowMap.enabled)renderer.shadowMap.needsUpdate=true;
+    if(renderer.shadowMap.enabled){
+      // Stable shadow coverage; moving limbs and their shadows use the same frame.
+      const step=250/sun.shadow.mapSize.x,px=player.position.x,py=player.position.y,pz=player.position.z;
+      if(!sun.userData.shadowReady||Math.hypot(px-shadowCenter.x,pz-shadowCenter.z)>12||Math.abs(py-shadowCenter.y)>8){
+       shadowCenter.set(Math.round(px/step)*step,Math.round(py/4)*4,Math.round(pz/step)*step);sun.userData.shadowReady=true;
+      }
+      sun.target.position.copy(shadowCenter);sun.position.copy(shadowCenter).addScaledVector(lightDirection,185);sun.target.updateMatrixWorld();
+      renderer.shadowMap.needsUpdate=true;
     }
     // V14 smooth walking orbit and cinematic flight chase camera.
     updateFrontierReveal();
@@ -7164,7 +7172,7 @@ function finishWorldLoading(){
     for(let i=1;i<=18;i++){
       const f=i/18,px=eye.x+(target.x-eye.x)*f,pz=eye.z+(target.z-eye.z)*f;
       const floor=ground(px,pz)+(gliding?1.5:1.15),rayY=eye.y+(target.y-eye.y)*f;
-      if(rayY<floor){target.lerpVectors(eye,target,Math.max(.12,(i-1)/18));break;}
+      if(rayY<floor||(i>2&&!canStand(px,pz,rayY-.25))){target.lerpVectors(eye,target,Math.max(.12,(i-1)/18));break;}
     }
     target.y=Math.max(target.y,ground(target.x,target.z)+1.45);
     camera.position.lerp(target,1-Math.exp(-dt*(gliding?4.4:11)));
@@ -7188,7 +7196,7 @@ function finishWorldLoading(){
         $("coords").textContent = Math.round(player.position.x) + ", " + Math.round(player.position.z)
     }
     skySphere.position.copy(camera.position);
-    renderer.render(scene, camera);finishWorldLoading();updatePerfReadout(now);if(now-lastPositionSave>10000){lastPositionSave=now;save();}
+    if(pendingRenderScale!==null){renderScale=pendingRenderScale;pendingRenderScale=null;renderer.setPixelRatio(renderScale);renderer.shadowMap.needsUpdate=true;}renderer.render(scene, camera);finishWorldLoading();updatePerfReadout(now);if(now-lastPositionSave>10000){lastPositionSave=now;save();}
 }
 // V20 campaign: preserve old tower wins and save key.
 const journeyRelics=[],questPanel=$("questPanel");
@@ -7697,8 +7705,7 @@ function makeVaultChamber(site){
  c(3.1,3.5,.40,dark,0,.2,0,altar,32);c(2.75,3,.14,metal,0,.47,0,altar,32);c(1.55,1.9,1.3,wall,0,1.12,0,altar,12);c(1.8,1.8,.20,metal,0,1.85,0,altar);
  const relic=gem(1.24,glow,0,4,0,altar,1.55),shard=gem(.72,gold,2.15,3.5,0,altar,1.65);
  const orbit=ring(2.1,.075,glow,0,4,0,altar,false),orbit2=ring(2.3,.055,metal,0,4,0,altar,false);
- const panel=new T.Sprite(new T.SpriteMaterial({map:landmarkSign("TOWER COMPLETED",site.color,vaultNames[site.id]?.toUpperCase()||site.name.toUpperCase()),transparent:true,depthWrite:false}));
- panel.position.set(0,y+12,-21.3);panel.scale.set(21,5.25,1);root.add(panel);
+ const panel=new T.Mesh(new T.PlaneGeometry(19,4.75),new T.MeshBasicMaterial({map:landmarkSign("TOWER COMPLETED",site.color,vaultNames[site.id]?.toUpperCase()||site.name.toUpperCase()),alphaTest:.48,depthTest:true,depthWrite:true,side:T.FrontSide}));panel.position.set(0,y+11.65,-21.87);root.add(panel);
  for(const side of [-1,1])for(let i=0;i<4;i++){const z=-17+i*10.4;c(1.05,1.36,11,wall,side*12.4,y+5.5,z,root,10);c(1.5,1.5,.43,metal,side*12.4,y+11.15,z,root,12);gem(.65,glow,side*12.4,y+12.25,z);b(.12,5.4,.65,glow,side*14.92,y+6,z);}
  for(let i=0;i<5;i++)for(const side of [-1,1])b(.11,.035,3.8,glow,side*5.2,y+.025,-16+i*6);
  const motif=new T.Group();motif.position.set(0,y+6.6,-21.65);root.add(motif);
@@ -7840,7 +7847,7 @@ function enterVaultRoom(v){
  v.auraVisibility={aura:aura.visible,tag:auraTag.visible};aura.visible=false;auraTag.visible=false;auraGround.visible=false;auraDominion.visible=false;auraLight.intensity=0;equipCeremony.visible=false;
  v.world.add(player);player.position.set(0,v.lift.position.y,VAULT_ENTRY);player.rotation.y=0;velocityY=0;onGround=true;
  yaw=0;pitch=.15;distance=5.2;
- v.cam.position.set(0,player.position.y+4.0,VAULT_ENTRY+4.6);
+ v.cam.position.set(0,player.position.y+4.0,VAULT_ENTRY+4.6);v.cam.lookAt(0,player.position.y+2.1,VAULT_ENTRY);
  const rec=state.vaultRewards[v.site.id];v.shard.visible=!state.journey.fragments[v.site.id];v.relic.visible=!!rec&&!rec.claimed;
  $("vaultStatus").textContent=v.claimable?"Tower completed · "+v.site.names[3]+" · 1 OF 1":"Tower completed · rewards already claimed";
 }
@@ -7868,7 +7875,7 @@ function leaveRewardVault(toMenu=false){
  scene.add(player);player.position.set(...v.returnPos);yaw=v.returnYaw;pitch=v.returnPitch;distance=v.returnDistance;velocityY=0;onGround=false;
  camera.position.set(player.position.x+Math.sin(yaw)*distance,player.position.y+5,player.position.z+Math.cos(yaw)*distance);
  clearGameKeys();vaultHUD.hidden=true;document.body.classList.remove("vault-open");state.resumeVault=null;
- if(v.world){const geos=new Set(),materials=new Set();v.world.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);});geos.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());v.world.clear();}
+ if(v.world){const geos=new Set(),materials=new Set();v.world.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);});geos.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());v.world.clear();renderer.shadowMap.needsUpdate=true;sun.userData.shadowReady=false;}
  const floor=safeSavePoint(player.position.x,player.position.z);if(floor!==null)state.safePosition={x:player.position.x,z:player.position.z,yaw};
  save();refreshJourney();if(toMenu)showMainMenu();
 }
@@ -7899,7 +7906,7 @@ function updateRewardVault(dt,t){
   if(k>=1){disposeTowerSink(v);v.phase="enter";}
   return;
  }
- if(v.phase==="enter"){enterVaultRoom(v);return;}
+ if(v.phase==="enter"){enterVaultRoom(v);renderer.render(v.world,v.cam);finishWorldLoading();return;}
  let moving=false;
  if(v.phase==="down"){
   v.elapsed+=dt;const k=Math.min(1,v.elapsed/3.8),ease=k*k*(3-2*k);p.set(0,VAULT_LIFT_TOP*ease,VAULT_ENTRY);v.lift.position.y=p.y;
@@ -7925,8 +7932,8 @@ function updateRewardVault(dt,t){
  const time=hudPrefs.reduced?0:t;
  v.relic.rotation.y=time*.65;v.relic.position.y=4+.22*Math.sin(time*1.8);v.shard.rotation.y=-time*.72;v.shard.position.y=3.5+.24*Math.sin(time*1.4);v.orbit.rotation.set(time*.25,time*.44,.35);v.orbit2.rotation.set(-time*.18,time*.31,.8);v.motif.rotation.z=.045*Math.sin(time*.35);v.glow.emissiveIntensity=1.4+.18*Math.sin(time*1.7);
  animatePlayerAura(t,dt,moving,true,false);
- const r=v.phase==="room"?6:4.6,cam=v.cam;const tx=Math.max(-12,Math.min(12,p.x+Math.sin(yaw)*r)),tz=Math.max(-20,Math.min(20,p.z+Math.cos(yaw)*r));
- cam.position.lerp(new T.Vector3(tx,p.y+3.4+Math.sin(pitch)*2.1,tz),1-Math.exp(-dt*10));cam.lookAt(p.x,p.y+2.1,p.z);
+ const r=v.phase==="room"?5.2:4.6,cam=v.cam;let tx=Math.max(-10.8,Math.min(10.8,p.x+Math.sin(yaw)*r)),tz=Math.max(-19.8,Math.min(19.8,p.z+Math.cos(yaw)*r));if(v.phase==="down"){const d=Math.hypot(tx,tz-VAULT_ENTRY);if(d>5.1){tx*=5.1/d;tz=VAULT_ENTRY+(tz-VAULT_ENTRY)*5.1/d;}}
+ cam.position.lerp(new T.Vector3(tx,p.y+3.4+Math.sin(pitch)*2.1,tz),1-Math.exp(-dt*10));if(v.phase==="room")cam.position.y=Math.min(VAULT_Y+11.5,Math.max(VAULT_Y+1.5,cam.position.y));cam.lookAt(p.x,p.y+2.1,p.z);
  if(cam.aspect!==innerWidth/innerHeight){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}
  renderer.render(v.world,cam);finishWorldLoading();
 }
