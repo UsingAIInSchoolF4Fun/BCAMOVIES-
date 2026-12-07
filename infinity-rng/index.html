@@ -357,6 +357,15 @@ body.reduce-motion #vaultCinematic *{animation:none!important;transition:none!im
 #merchantPanel .custom-buy{margin:0;min-height:44px;background:linear-gradient(115deg,#6746bd,#8563dc);border-color:#bba0ff}
 #merchantPanel .custom-buy:disabled{background:#354059;opacity:1;color:#b7c3d7;border-color:#6e79924d}
 @media(max-width:620px){#merchantPanel .architect-layout{grid-template-columns:1fr;gap:8px}#merchantPanel .architect-nav.custom-categories{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#merchantPanel .architect-nav button{font-size:10px;padding:6px;min-height:38px}#merchantPanel .architect-nav button small{display:none}#merchantPanel .architect-detail{padding:9px}}
+
+/* V28.2 clean fullscreen architect */
+body.customization-open .hud .top.panel,body.customization-open #navToggle,body.customization-open #gameNavActions{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.customization-open #merchantPanel{inset:0!important;width:100vw!important;height:100dvh!important;max-height:none!important;transform:none!important;z-index:130!important}
+body.customization-open #merchantPanel .merchant-head{padding-top:12px!important}
+body.customization-open #merchantPanel .store-content{min-height:0}
+#merchantPanel .architect-summary.complete{border-color:#eac780;background:linear-gradient(110deg,#3a302e,#222943)}
+#merchantPanel .architect-summary.complete strong{color:#ffe4a4}
+#merchantPanel .tier-description{margin:8px 0;color:#d1d9ec;font-size:12px;line-height:1.5}
 </style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V28.1 — THE VAULTS</div><p>Roll for auras, explore six areas, complete towers, and upgrade your base.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#87e6ff"/><stop offset=".52" stop-color="#b89aff"/><stop offset="1" stop-color="#ffe0a1"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span>Building the world…</span><div class="power-load-bar" aria-hidden="true"><i></i></div></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-menu-motion-v275")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V28.1 · THE VAULTS</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Settings and redeem codes">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>⚙ Settings</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
@@ -7238,7 +7247,7 @@ function updateJourney(t){
 document.addEventListener("keydown",e=>{if(!menuOpen&&e.code==="F3"&&!e.repeat){e.preventDefault();$("performanceReadout").hidden=!$("performanceReadout").hidden;}});
 document.addEventListener("keydown",e=>{if(!menuOpen&&e.code==="KeyH"&&!e.repeat&&!e.target?.matches?.("input,textarea,select,[contenteditable]")){hudPrefs.focus=!hudPrefs.focus;applyHudPrefs();save();}});
 let merchantTab="shop",merchantLatch=false,tutorialStep=-1;
-function closeMerchant(){restoreWorldCanvas();$("merchantPanel").hidden=true;document.body.classList.remove("store-open");clearGameKeys(); }
+function closeMerchant(){const wasArchitect=document.body.classList.contains("customization-open");restoreWorldCanvas();$("merchantPanel").hidden=true;document.body.classList.remove("store-open","customization-open");clearGameKeys();if(wasArchitect){setGameNav(false);if(enteredProfile&&!menuOpen){clock.getDelta();renderer.shadowMap.needsUpdate=true;}} }
 function showCreditGain(amount){const node=$("creditGain");node.textContent="+"+amount+" CR";node.classList.remove("earned");void node.offsetWidth;node.classList.add("earned");}
 function renderTravelUpgrade(root){
  const heading=document.createElement("h3");heading.className="store-group";heading.innerHTML=uiIcon("map")+" Travel";root.appendChild(heading);
@@ -7330,7 +7339,7 @@ function buildPreviewFaces(group,radius){
   }
   const pos=geo.attributes.position,idx=geo.index,n=idx?idx.count:pos.count,verts=new Float32Array(pos.count*3);
   for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(matrix).multiplyScalar(scale);verts[i*3]=v.x;verts[i*3+1]=v.y;verts[i*3+2]=v.z;}
-  const materials=Array.isArray(o.material)?o.material:[o.material],step=Math.max(1,Math.ceil(n/3/Math.max(24,perMesh*2)));
+  const materials=Array.isArray(o.material)?o.material:[o.material],step=1;
   for(let i=0;i+2<n;i+=3*step){
    const mi=geo.groups?.length?geo.groups.find(g=>i>=g.start&&i<g.start+g.count)?.materialIndex||0:0,m=materials[mi]||materials[0];
    if(m?.opacity!==undefined&&m.opacity<.28)continue;
@@ -7347,32 +7356,47 @@ function buildPreviewFaces(group,radius){
 }
 function attachCustomPreview(parent){
  previewCanvasActive=true;previewLast=-Infinity;previewFaces=[];
- customPreview=document.createElement("canvas");customPreview.width=640;customPreview.height=384;customPreview.setAttribute("aria-label","Rotating 3D model of the selected design");parent.append(customPreview);previewCtx=customPreview.getContext("2d");
+ customPreview=document.createElement("canvas");customPreview.width=480;customPreview.height=288;customPreview.setAttribute("aria-label","Rotating 3D model of the selected design");parent.append(customPreview);previewCtx=customPreview.getContext("2d");
 }
 function restoreWorldCanvas(){
  if(!previewCanvasActive)return;
- previewCanvasActive=false;customPreview=null;previewCtx=null;previewFaces=[];previewLast=-Infinity;previewTurntable.clear();previewGroup=null;
+ previewCanvasActive=false;customPreview=null;previewCtx=null;previewRaster=null;previewFaces=[];previewLast=-Infinity;previewTurntable.clear();previewGroup=null;
  for(const m of previewMaterials)m.dispose();previewMaterials.clear();
 }
+// Resolve visibility per pixel rather than sorting triangles by center.
+let previewRaster=null;
 function paintPreview(ctx,faces,angle,w,h){
- const bg=ctx.createRadialGradient(w*.5,h*.43,8,w*.5,h*.48,w*.59);bg.addColorStop(0,"#354d70");bg.addColorStop(1,"#10182b");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- const co=Math.cos(angle),si=Math.sin(angle),tilt=.38,ct=Math.cos(tilt),st=Math.sin(tilt),size=Math.min(w,h)*.43;
- function project(a){const x=a[0]*co+a[2]*si,z=-a[0]*si+a[2]*co,y=a[1]*ct-z*st,d=a[1]*st+z*ct,k=3.9/(3.9-d);return [w/2+x*size*k,h*.47-y*size*k,d];}
- const draw=[];
- for(const f of faces){const a=project(f.a),b=project(f.b),c=project(f.c),cross=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(Math.abs(cross)<.045||cross>0&&!f.double)continue;
-  const ux=b[0]-a[0],uy=b[1]-a[1],uz=(b[2]-a[2])*size,vx=c[0]-a[0],vy=c[1]-a[1],vz=(c[2]-a[2])*size,nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
-  const light=Math.abs((nx*.35-ny*.48-nz*.8)/(Math.hypot(nx,ny,nz)||1)),shade=Math.min(1.45,.62+light*.57+Math.min(.3,f.em*.12));
-  const ch=i=>Math.max(0,Math.min(255,Math.round(((f.color>>i)&255)*shade)));
-  draw.push({a,b,c,z:(a[2]+b[2]+c[2])/3,fill:"rgb("+ch(16)+","+ch(8)+","+ch(0)+")"});
+ if(!previewRaster||previewRaster.w!==w||previewRaster.h!==h||previewRaster.ctx!==ctx){
+  const image=ctx.createImageData(w,h),background=new Uint8ClampedArray(w*h*4),depth=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=Math.max(0,1-Math.hypot((x-w*.5)/(w*.68),(y-h*.44)/(h*.9))),i=(y*w+x)*4;background[i]=16+37*q;background[i+1]=24+53*q;background[i+2]=43+69*q;background[i+3]=255;}
+  previewRaster={w,h,ctx,image,background,depth};
  }
- draw.sort((a,b)=>a.z-b.z);
- for(const f of draw){ctx.beginPath();ctx.moveTo(f.a[0],f.a[1]);ctx.lineTo(f.b[0],f.b[1]);ctx.lineTo(f.c[0],f.c[1]);ctx.closePath();ctx.fillStyle=f.fill;ctx.fill();ctx.strokeStyle=f.fill;ctx.lineWidth=.5;ctx.stroke();}
- if(!draw.length){ctx.fillStyle="#c8d5ec";ctx.font="14px system-ui";ctx.textAlign="center";ctx.fillText("Original empty building plot",w/2,h/2);}
- return draw.length;
+ const {image,background,depth}=previewRaster,pixels=image.data;pixels.set(background);depth.fill(-Infinity);
+ const co=Math.cos(angle),si=Math.sin(angle),tilt=.38,ct=Math.cos(tilt),st=Math.sin(tilt),size=Math.min(w,h)*.43;
+ function project(a){const x=a[0]*co+a[2]*si,z=-a[0]*si+a[2]*co,y=a[1]*ct-z*st,d=a[1]*st+z*ct;return [w/2+x*size,h*.47-y*size,d];}
+ let drawn=0;
+ for(const f of faces){
+  const a=project(f.a),b=project(f.b),c=project(f.c),cross=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  if(Math.abs(cross)<.001||cross>0&&!f.double)continue;
+  const ux=b[0]-a[0],uy=b[1]-a[1],uz=(b[2]-a[2])*size,vx=c[0]-a[0],vy=c[1]-a[1],vz=(c[2]-a[2])*size,nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+  const light=Math.abs((nx*.35-ny*.48-nz*.8)/(Math.hypot(nx,ny,nz)||1)),shade=Math.min(1.45,.61+light*.6+Math.min(.3,f.em*.12));
+  const red=Math.min(255,Math.round(((f.color>>16)&255)*shade)),green=Math.min(255,Math.round(((f.color>>8)&255)*shade)),blue=Math.min(255,Math.round((f.color&255)*shade));
+  const minX=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),maxX=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],c[0]))),minY=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),maxY=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+  const inv=1/cross;
+  for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+   const dx=x+.5-a[0],dy=y+.5-a[1],u=(dx*vy-dy*vx)*inv,v=(ux*dy-uy*dx)*inv;
+   if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+   const z=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]),i=y*w+x;
+   if(z<=depth[i]+.00002)continue;depth[i]=z;const k=i*4;pixels[k]=red;pixels[k+1]=green;pixels[k+2]=blue;
+  }drawn++;
+ }
+ ctx.putImageData(image,0,0);
+ if(!drawn){ctx.fillStyle="#c8d5ec";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText("Original empty building plot",w/2,h/2);}
+ return drawn;
 }
 function renderCustomFrame(t){
  if(!previewCanvasActive||!customPreview?.isConnected||!previewCtx||$("merchantPanel").hidden||merchantTab!=="architect")return false;
- if(t-previewLast<.067||(hudPrefs.reduced&&Number.isFinite(previewLast)))return true;
+ if(t-previewLast<.075||(hudPrefs.reduced&&Number.isFinite(previewLast)))return true;
  previewLast=t;const angle=.6+(hudPrefs.reduced?0:(t-previewStart)*.42);paintPreview(previewCtx,previewFaces,angle,customPreview.width,customPreview.height);return true;
 }
 function designChoice(name,owned,equipped,selected){
@@ -7380,7 +7404,7 @@ function designChoice(name,owned,equipped,selected){
 }
 function appendDesignPreview(root,id,level,theme,name){
  const preview=document.createElement("div");preview.className="custom-preview";root.append(preview);attachCustomPreview(preview);const label=document.createElement("div");label.className="custom-preview-label";label.textContent=name;preview.append(label);
- try{loadCustomModel(id,level,theme);renderCustomFrame(performance.now()/1000);}catch(e){console.warn("Origin model preparation failed",e);previewFaces=[];if(previewCtx)paintPreview(previewCtx,[],0,640,384);}
+ try{loadCustomModel(id,level,theme);renderCustomFrame(performance.now()/1000);}catch(e){console.warn("Origin model preparation failed",e);previewFaces=[];if(previewCtx)paintPreview(previewCtx,[],0,customPreview.width,customPreview.height);}
  const caption=document.createElement("div");caption.className="preview-caption";const a=document.createElement("span"),b=document.createElement("span");a.textContent="Rotating 3D model · preview is free";b.textContent="Select any design above";caption.append(a,b);root.append(caption);
 }
 function appendDesignRequirements(root,unlocked,equipped,need,cost,count,benefit){
@@ -7410,7 +7434,7 @@ function renderOriginArchitect(root){
 }
 function renderMerchant(){
  if(merchantTab==="shop"&&syncShopStock())save();
- const panel=$("merchantPanel"),scroll=panel.querySelector(".store-content")?.scrollTop||0;panel.replaceChildren();const root=document.createElement("div");root.className="store-content";panel.appendChild(root);const header=document.createElement("div");header.className="merchant-head";const title=document.createElement("h2");title.textContent=merchantTab==="shop"?"Luck Shop":merchantTab==="architect"?"Customization":"Upgrade Store";const close=document.createElement("button");close.textContent="Close";close.onclick=closeMerchant;const headerInner=document.createElement("div");headerInner.className="store-header-inner";const nameWrap=document.createElement("div");nameWrap.className="store-title-wrap";const kicker=document.createElement("small");kicker.textContent=merchantTab==="shop"?"SHOP":merchantTab==="architect"?"BASE DESIGNS":"UPGRADES";nameWrap.append(kicker,title);headerInner.append(nameWrap,close);header.append(headerInner);
+ const panel=$("merchantPanel"),scroll=panel.querySelector(".store-content")?.scrollTop||0;panel.replaceChildren();const root=document.createElement("div");root.className="store-content";panel.appendChild(root);const header=document.createElement("div");header.className="merchant-head";const title=document.createElement("h2");title.textContent=merchantTab==="shop"?"Luck Shop":merchantTab==="architect"?"Customization":"Upgrade Store";const close=document.createElement("button");close.textContent=merchantTab==="architect"?"Back to game":"Close";close.onclick=closeMerchant;const headerInner=document.createElement("div");headerInner.className="store-header-inner";const nameWrap=document.createElement("div");nameWrap.className="store-title-wrap";const kicker=document.createElement("small");kicker.textContent=merchantTab==="shop"?"SHOP":merchantTab==="architect"?"BASE DESIGNS":"UPGRADES";nameWrap.append(kicker,title);headerInner.append(nameWrap,close);header.append(headerInner);
  const wallet=document.createElement("div");wallet.className="merchant-wallet";wallet.innerHTML='<span class="wallet-coins">'+coinIcon()+'<b>'+state.credits.toLocaleString()+'</b><small>CREDITS</small></span><span class="wallet-luck">'+uiIcon("luck")+' ×'+permanentLuck().toFixed(2)+'</span><span class="wallet-speed">'+uiIcon("speed")+' ×'+permanentSpeed().toFixed(2)+'</span>';header.append(wallet);panel.prepend(header);
  const history=document.createElement("div");history.id="storeHistory";history.className="store-history";header.append(history);renderRollHistory(history);
  if(merchantTab==="shop"){const hero=document.createElement("div");hero.className="market-welcome";hero.innerHTML='<div>'+storeInfinity("#ffd483",0)+'</div><section><small>LUCK SHOP</small><strong>Buy boosts</strong><span>Choose a luck or roll speed boost.</span></section>';root.append(hero);}
@@ -7434,7 +7458,7 @@ function playStoreEntrance(tab){
  setTimeout(()=>panel.classList.remove("store-arrival"),950);
 }
 function openMerchant(tab){
- if(menuOpen||activeAdventure||activeBiomeTrial||rewardVault||gliding)return;if(tab!=="architect"&&(Math.hypot(player.position.x+(tab==="shop"?61.5:-61.5),player.position.z-ORIGIN_Z+9.36)>=19||gliding||activeAdventure))return;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";merchantTab=tab;closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();$("merchantPanel").hidden=false;document.body.classList.add("store-open");renderMerchant();$("merchantPanel").querySelector(".store-content").scrollTop=0;playStoreEntrance(tab);updateTutorial(tab==="architect"?"customization":tab);
+ if(menuOpen||activeAdventure||activeBiomeTrial||rewardVault||gliding)return;if(tab!=="architect"&&(Math.hypot(player.position.x+(tab==="shop"?61.5:-61.5),player.position.z-ORIGIN_Z+9.36)>=19||gliding||activeAdventure))return;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";merchantTab=tab;setGameNav(false);document.body.classList.toggle("customization-open",tab==="architect");closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();$("merchantPanel").hidden=false;document.body.classList.add("store-open");renderMerchant();$("merchantPanel").querySelector(".store-content").scrollTop=0;playStoreEntrance(tab);updateTutorial(tab==="architect"?"customization":tab);
 }
 const merchantMarkers=[];
 for(const [x,color] of [[-61.5,0xffcf76],[61.5,0xa4d9ff]]){const z=ORIGIN_Z-9.36,y=ground(x,z)+5.5;const marker=new T.Group();marker.position.set(x,y,z);scene.add(marker);const m=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.55,metalness:.45,roughness:.32});mesh(new T.OctahedronGeometry(.75),m,marker);const ring=torus(1.3,.07,m,marker);ring.rotation.x=Math.PI/2;merchantMarkers.push({marker,y});}
@@ -7459,7 +7483,7 @@ let guideLastLayout=0;
 const guideNav=[["inventoryButton","inventory"],["questButton","questPanel"],["mapButton","map"],["customNav","architect"],["settingsButton","settingsPanel"]];
 function updateGuideLayout(force=false){
  const now=performance.now();if(!force&&now-guideLastLayout<220)return;guideLastLayout=now;
- const top=document.querySelector(".top.panel"),navSize=Math.ceil(top.getBoundingClientRect().bottom)+"px";if(document.documentElement.style.getPropertyValue("--nav-bottom")!==navSize)document.documentElement.style.setProperty("--nav-bottom",navSize);
+ const top=document.querySelector(".top.panel"),navSize=(document.body.classList.contains("customization-open")?0:Math.ceil(top.getBoundingClientRect().bottom))+"px";if(document.documentElement.style.getPropertyValue("--nav-bottom")!==navSize)document.documentElement.style.setProperty("--nav-bottom",navSize);
  for(const [id,target] of guideNav){const active=target==="map"?!mapWindow.hidden:["shop","upgrades","architect"].includes(target)?!$("merchantPanel").hidden&&merchantTab===target:$(target).classList.contains("open");if($(id).classList.contains("active")!==active)$(id).classList.toggle("active",active);if($(id).getAttribute("aria-pressed")!==String(active))$(id).setAttribute("aria-pressed",String(active));}
  const panel=$("tutorialPanel"),focus=$("guideFocus");
  if(menuOpen||tutorialStep<0||panel.hidden){focus.hidden=true;return;}
