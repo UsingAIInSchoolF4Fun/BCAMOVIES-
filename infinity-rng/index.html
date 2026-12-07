@@ -4301,8 +4301,8 @@ const windDummy = new T.Object3D(),
 let windTick = 0;
 
 function animateWind(t) {
-    const phase=windTick++%5;
-    for (let i = phase; i < stems.count; i+=5) {
+    const phase=windTick++%5,stemStart=Math.floor(stems.count*phase/5),stemEnd=Math.floor(stems.count*(phase+1)/5);
+    for (let i=stemStart;i<stemEnd;i++) {
         windMatrix.fromArray(windStems, i * 16);
         windMatrix.decompose(windPosition, windRotation, windScale);
         let gust = Math.sin(t * 1.4 + windPosition.x * .025 + windPosition.z * .035) * .18 + Math.sin(t * .6 + windPosition.x * .011) * .12;
@@ -4312,11 +4312,12 @@ function animateWind(t) {
         windDummy.updateMatrix();
         stems.setMatrixAt(i, windDummy.matrix)
     }
-    stems.instanceMatrix.needsUpdate = true;
+    if(!stems.frustumCulled){stems.instanceMatrix.updateRange.offset=stemStart*16;stems.instanceMatrix.updateRange.count=(stemEnd-stemStart)*16;}stems.instanceMatrix.needsUpdate = true;
     for (let f = 0; f < flowers.length; f++) {
         let obj = flowers[f],
             base = windFlowers[f];
-        for (let i = phase; i < obj.count; i+=5) {
+        const start=Math.floor(obj.count*phase/5),end=Math.floor(obj.count*(phase+1)/5);
+        for (let i=start;i<end;i++) {
             windMatrix.fromArray(base, i * 16);
             windMatrix.decompose(windPosition, windRotation, windScale);
             windDummy.position.copy(windPosition);
@@ -4325,7 +4326,7 @@ function animateWind(t) {
             windDummy.updateMatrix();
             obj.setMatrixAt(i, windDummy.matrix)
         }
-        obj.instanceMatrix.needsUpdate = true
+        if(!obj.frustumCulled){obj.instanceMatrix.updateRange.offset=start*16;obj.instanceMatrix.updateRange.count=(end-start)*16;}obj.instanceMatrix.needsUpdate = true
     }
 }
 const windTrees = [];
@@ -7798,7 +7799,7 @@ function updateRewardVault(dt,t){
   $("vaultProgress").style.width=Math.round(k*100)+"%";$("vaultHint").textContent="Descending into the underground chamber…";
   if(k>=1){v.phase="arrival";v.elapsed=0;v.arrivalCam=v.cam.position.clone();clearGameKeys();$("vaultExit").hidden=true;}
  }else if(v.phase==="arrival"){
-   v.elapsed+=dt;const k=Math.min(1,v.elapsed/2.1),ease=k*k*(3-2*k);v.cam.position.lerpVectors(v.arrivalCam,new T.Vector3(8,VAULT_Y+8,VAULT_ENTRY+6),ease);v.cam.lookAt(0,VAULT_Y+3,VAULT_ALTAR+4);$("vaultHint").textContent="The chamber is open";renderer.render(v.world,v.cam);if(k>=1){v.phase="room";hideVaultCinematic();$("vaultExit").hidden=false;clearGameKeys();}return;
+   v.elapsed+=dt;const k=Math.min(1,v.elapsed/2.1),ease=k*k*(3-2*k);v.cam.position.lerpVectors(v.arrivalCam,new T.Vector3(6.5,VAULT_Y+7,VAULT_ENTRY+4),ease);v.cam.lookAt(0,VAULT_Y+3,VAULT_ALTAR+4);$("vaultHint").textContent="The chamber is open";renderer.render(v.world,v.cam);if(k>=1){v.phase="room";hideVaultCinematic();$("vaultExit").hidden=false;clearGameKeys();}return;
  }else if(v.phase==="claim"){
    v.elapsed+=dt;const k=Math.min(1,v.elapsed/4.8),t2=v.elapsed,ease=Math.min(1,k*3);v.cam.position.lerpVectors(v.claimStart,new T.Vector3(7*Math.sin(t2*.45),VAULT_Y+6,VAULT_ALTAR+8),ease);v.cam.lookAt(0,VAULT_Y+4,VAULT_ALTAR);v.relic.position.y=4+Math.sin(Math.PI*k)*2.5;v.shard.position.y=3.5+Math.sin(Math.PI*k)*3.2;v.relic.rotation.y=t2*2;v.shard.rotation.y=-t2*2.3;v.relic.visible=v.claimAura&&k<.72;v.shard.visible=v.claimShard&&k<.72;v.waves.forEach((o,i)=>{const u=(k*2+i/3)%1;o.scale.setScalar(.8+u*6);o.material.opacity=Math.sin(Math.PI*u)*.75*(1-k);});v.sparks.forEach((o,i)=>{const a=i*2.399963+t2*.85,r=.5+Math.sin(Math.PI*k)*(2+i%7*.7);o.position.set(Math.cos(a)*r,Math.sin(t2*2+i)*1.6+k*4,Math.sin(a)*r);o.rotation.y=t2*2+i;});v.sparkMat.opacity=1-k;renderer.render(v.world,v.cam);if(k>=1){v.phase="room";v.fx.visible=false;v.relic.visible=false;v.shard.visible=false;hideVaultCinematic();$("vaultExit").hidden=false;clearGameKeys();}return;
  }else{
