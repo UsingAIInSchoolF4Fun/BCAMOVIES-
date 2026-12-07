@@ -282,7 +282,10 @@ body:has(.side.open) #rewardToast,body:has(#worldMapPanel[style*="block"]) #rewa
 body:has(#tutorialPanel:not([hidden])) #rewardToast{visibility:hidden!important}
 body:has(#merchantPrompt:not([hidden])) #rewardToast{bottom:calc(25vh + 45px)!important}
 body:has(#adventureHud[style*="block"]) #rewardToast{bottom:clamp(148px,25vh,220px)!important}
-#waypoint{top:calc(var(--nav-bottom,58px) + 7px)!important;max-width:50vw}#quickRespawn{display:none!important}
+body.nav-expanded #waypoint,body.nav-expanded #rollHistory,body:has(.side.open) #adventureHud,body:has(.side.open) #merchantPrompt,body:has(#reveal.show) #adventureHud,body:has(#reveal.show) #merchantPrompt,body:has(#reveal.show) #waypoint{visibility:hidden!important}
+body:has(#tutorialPanel:not([hidden])) #rollHistory{visibility:hidden!important}
+body.nav-expanded #creditGain,body:has(#reveal.show) #creditGain,body:has(.side.open) #creditGain,body:has(#tutorialPanel:not([hidden])) #creditGain{visibility:hidden!important}
+#waypoint{top:calc(var(--nav-bottom,58px) + 7px)!important;max-width:50vw}#quickRespawn{position:static!important;top:auto!important;left:auto!important;display:inline-flex!important}
 #mouseHint{top:auto!important;bottom:5px!important;opacity:.45!important}
 #rollHistory{max-width:22vw}body.focus-hud .top.panel{left:auto!important;width:50px!important;padding:0!important}body.focus-hud .top .brand,body.focus-hud .top .stats{display:none!important}
 @media(max-width:700px){.top .brand{font-size:10px!important}.top .version{display:none}.top .stats{font-size:9px!important}#rewardToast{width:min(245px,48vw);max-width:48vw}#adventureHud{width:min(240px,43vw)!important;font-size:10px!important;padding:9px!important}}
@@ -711,8 +714,7 @@ function renderAuraInventoryPreview(){
     strong.textContent=isOwned?auraDisplayName(data):"No aura equipped";
     const label=document.createElement("div");
     label.style.marginTop="4px";
-    label.textContent=themeLabel+" · "+rarity+" · "+
-       (profile.hover?"Levitating pose":poseLabels[profile.pose]);
+    label.textContent=themeLabel+" · "+rarity+" · "+(isVaultAura(data)?"1 OF 1 VAULT EXCLUSIVE":profile.hover?"Levitating pose":poseLabels[profile.pose]);
     const ability=document.createElement("div");ability.className="aura-ability";ability.textContent=isOwned?"PASSIVE · "+auraPowerLabel(data):"Equip a discovered aura to activate its passive.";panel.replaceChildren(strong,label,ability);
 }
 function inventory(){
@@ -792,10 +794,10 @@ function uiIcon(name){
 }
 for(const [id,key,label] of [["titleMenuButton","menu","Menu"],["inventoryButton","auras","Auras"],["questButton","journey","Journey"],["mapButton","map","Map"],["customNav","realms","Customization"],["settingsButton","settings","Settings"],["helpNav","controls","Help"]])$(id).innerHTML=uiIcon(key)+"<span>"+label+"</span>";
 const navActions=document.querySelector(".top .actions"),navTop=document.querySelector(".top.panel");
-const navToggle=document.createElement("button");navToggle.id="navToggle";navToggle.setAttribute("aria-label","Open game menu");navToggle.setAttribute("aria-expanded","false");navToggle.setAttribute("aria-controls","gameNavActions");navToggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';navActions.id="gameNavActions";navTop.append(navToggle);
+const navToggle=document.createElement("button");navToggle.id="navToggle";navToggle.setAttribute("aria-label","Open game menu");navToggle.setAttribute("aria-expanded","false");navToggle.setAttribute("aria-controls","gameNavActions");navToggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';navActions.id="gameNavActions";navTop.append(navToggle);navActions.append($("quickRespawn"));
 function setGameNav(open){
  document.body.classList.toggle("nav-expanded",open);navToggle.setAttribute("aria-expanded",String(open));navToggle.setAttribute("aria-label",open?"Close game menu":"Open game menu");
- if(open){clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();}
+ if(open){clearGameKeys();closeWorldMap();for(const id of ["inventory","settingsPanel","questPanel"])$(id).classList.remove("open");if(document.pointerLockElement)document.exitPointerLock?.();}updateGuideLayout(true);
 }
 navToggle.onclick=()=>setGameNav(!document.body.classList.contains("nav-expanded"));
 navActions.addEventListener("click",e=>{if(e.target.closest("button"))setGameNav(false);},true);
@@ -879,7 +881,7 @@ function randomAura() {
 let revealTimer=0;
 function revealGrade(odds){return odds>=100000?"transcendent":odds>=10000?"celestial":"rare";}
 function notificationsBlocked(){
- return menuOpen||!!rewardVault||$("reveal").classList.contains("show")||document.body.classList.contains("store-open")||document.body.classList.contains("nav-expanded")||["inventory","settingsPanel","questPanel"].some(id=>$(id).classList.contains("open"))||!$("mapWindow")?.hidden;
+ return menuOpen||!!rewardVault||$("reveal").classList.contains("show")||document.body.classList.contains("store-open")||document.body.classList.contains("nav-expanded")||["inventory","settingsPanel","questPanel"].some(id=>$(id).classList.contains("open"))||!$("mapWindow")?.hidden||!$("tutorialPanel").hidden||$("adventureChoice")?.style.display==="flex";
 }
 function showReward(title,detail,color="#bfa5ff"){
  const message={title:String(title).replace(/✦/g,"").trim(),detail:String(detail||""),color};
@@ -982,11 +984,14 @@ function roll() {
         inventory();
         if(state.rolls===1)renderAura();
         refreshJourney();
-        if (baseOdds > 2500) reveal(win,wonOdds,newAura,personalBest);
-        else if(newAura){gameSound("discovery");}
+        // Keep the impressive rare discovery cinematic, never interrupt ordinary
+        // repeat rolls, the tutorial, or active world interactions.
+        const cinematic=baseOdds>2500&&(newAura||personalBest)&&!notificationsBlocked()&&!activeAdventure&&!gliding;
+        if(cinematic)reveal(win,wonOdds,newAura,personalBest);
+        else if(newAura){gameSound("discovery");if(baseOdds>2500)showReward("RARE AURA DISCOVERED",auraDisplayName(win)+" · 1 in "+wonOdds.toLocaleString(),hex(auraColor(win)));}
         checkMilestones();updateTutorial("roll");busy = false;if(!$("merchantPanel").hidden)renderMerchant();
         $("rollButton").disabled = false;
-        if (auto&&!menuOpen) autoTimer=setTimeout(()=>{if(auto)roll();}, baseOdds > 2500 ? 4900 : Math.max(220,800/speedUsed))
+        if (auto&&!menuOpen) autoTimer=setTimeout(()=>{if(auto)roll();}, cinematic ? 4900 : Math.max(220,800/speedUsed))
     }
     requestAnimationFrame(tick)
 }
