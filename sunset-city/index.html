@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0a192a"><title>SUNSET CITY V10.4 — SAFE EDGES & SMARTER COPS</title>
+<meta name="theme-color" content="#0a192a"><title>SUNSET CITY V11.0 — GARAGE LOBBY</title>
 <style>
 :root{--ink:#0c1a2b;--panel:#101f30f2;--line:#ffffff29;--cyan:#63e6e5;--orange:#ffb36b;--muted:#a8bbc9;--green:#89f4ac}
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#081b2b;color:#fff;font-family:Inter,Arial,Helvetica,sans-serif;user-select:none;touch-action:none}
@@ -118,12 +118,26 @@ button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5
 @media(max-width:800px){.atlasLayout{grid-template-columns:1fr}.atlasLegend{display:none}.atlasHead{align-items:start}.atlasHead .btn{min-height:39px;padding:8px 12px;font-size:10px}#atlasCanvas{max-height:65vh}}
 
 #tint{background:radial-gradient(ellipse at 77% 19%,#ffb97c20,transparent 42%),radial-gradient(ellipse at 9% 72%,#3cc3bd0e,transparent 42%),linear-gradient(180deg,#ffcb9909,transparent 46%,#05152e55)}
+
+/* V11 - in-world lobby */
+#lobbyHUD{display:none;position:fixed;inset:0;pointer-events:none;z-index:11;font-family:Inter,Arial,sans-serif}
+#lobbyHUD.active{display:block}
+.lobbyTop{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lobbyBrand{font:italic 1000 28px Impact,'Arial Black',sans-serif;letter-spacing:1px;text-shadow:0 2px 12px #000}.lobbyBrand b{color:#ffb76b}.lobbyBrand small{display:block;font:800 10px Arial,sans-serif;letter-spacing:3px;color:#8ffce0;margin-top:6px}
+.lobbyStats{display:flex;gap:9px;text-align:right}.lobbyStats>div{padding:10px 15px;background:#10232ee8;border:1px solid #8fb4bd40;border-radius:6px;box-shadow:0 7px 20px #0004}.lobbyStats small{display:block;font-size:9px;font-weight:800;color:#acc4ce;letter-spacing:1px}.lobbyStats strong{font-size:17px;color:#9bffd4}
+#lobbyCross{position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);background:#eef8eb;border-radius:100%;box-shadow:0 0 5px #000}
+#lobbyMarkers{position:absolute;inset:0;overflow:hidden}.lobbyMarker{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#07161de8;border:1px solid #87e9d688;border-left:3px solid #76eed3;border-radius:5px;padding:8px 13px;text-align:center;box-shadow:0 3px 12px #0006;font-size:11px;font-weight:900;letter-spacing:1.5px}.lobbyMarker small{display:block;font-size:9px;letter-spacing:.4px;color:#c1d4d7;margin-top:4px}.lobbyMarker.launch{border-color:#ffbf6c;color:#ffcf8a}
+#lobbyPrompt{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);text-align:center;background:#0a1826ed;border:1px solid #8df3dd90;border-radius:9px;padding:12px 20px;box-shadow:0 10px 25px #0007;font-size:14px;font-weight:800;max-width:85%;white-space:nowrap}#lobbyPrompt[hidden]{display:none}#lobbyPrompt b{display:inline-block;background:#a2ffe6;color:#143833;border-radius:4px;padding:4px 8px;margin-right:8px}
+#lobbyHint{position:absolute;bottom:24px;left:24px;color:#dbe4e3;background:#071720c9;padding:12px 15px;border-radius:6px;font-size:12px;line-height:1.65;border:1px solid #b6ded32b}#lobbyHint b{color:#a2ffe6}
+#lobbyInteract{display:none;pointer-events:auto;position:absolute;bottom:115px;right:17px;background:#b9ffdf;color:#10352c;font-size:16px;font-weight:900;border:0;border-radius:12px;width:70px;height:55px}
+body.inLobby #mobile .nitro,body.inLobby #mobile .drift{display:none}
+@media(pointer:coarse),(max-width:620px){#lobbyInteract{display:block}#lobbyHint{bottom:195px;left:12px;max-width:190px;font-size:10px}#lobbyPrompt{bottom:28%;font-size:11px;padding:8px} .lobbyTop{top:10px;left:12px;right:12px}.lobbyStats>div{padding:7px}.lobbyStats strong{font-size:13px}.lobbyBrand{font-size:22px}.lobbyMarker{font-size:9px;padding:5px}.lobbyMarker small{font-size:8px}}
 </style>
 </head>
 <body>
 <canvas id="game" aria-label="3D third-person police chase driving game"></canvas><div id="tint"></div>
 <div id="hud">
-  <div class="hudTop"><div class="brand">SUNSET <b>CITY</b><small>ISLAND PURSUIT // V10.4 ROAD SAFETY</small></div><div class="hudMid">
+  <div class="hudTop"><div class="brand">SUNSET <b>CITY</b><small>ISLAND PURSUIT // V11.0 GARAGE LOBBY</small></div><div class="hudMid">
    <div class="pill"><label>SURVIVAL</label><strong id="survive">00:00</strong></div><div class="pill cash"><label>RUN EARNINGS</label><strong id="earn">$0</strong></div><div class="pill heat"><label id="heatLabel">LEVEL 1 · 1 COP</label><strong id="stars">★☆☆☆☆</strong></div></div></div>
   <div id="hudLeft"><div class="meter"><div class="meterhead"><span>CAR INTEGRITY</span><span id="healthText">100%</span></div><div class="track"><div class="fill" id="healthbar"></div></div></div><div class="meter"><div class="meterhead"><span>NITRO</span><span id="boostText">100%</span></div><div class="track"><div class="fill boost" id="boostbar"></div></div></div><div class="tips"><b>W/S</b> accelerate / brake<br><b>A/D</b> steer &nbsp; <b>SHIFT</b> boost<br><b>SPACE</b> handbrake drift<br><b>ESC</b> pause<br><b>M</b> map · <b>C</b> camera · <b>R</b> recover · <b>V</b> sound<br><b>MOUNTAINS</b> earn ridge bonuses<br><b>OCEAN</b> ends your run</div></div>
   <button id="escapeBtn" type="button">Ⅱ PAUSE</button>
@@ -131,6 +145,12 @@ button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5
 </div>
 <div id="runbanner"><strong id="bannerTitle">CLOSE CALL!</strong><small id="bannerDesc">+$150 BONUS</small></div>
 <div id="mobile"><button class="touch steerL" data-key="a">◀</button><button class="touch steerR" data-key="d">▶</button><button class="touch accel" data-key="w">▲</button><button class="touch brake" data-key="s">▼</button><button class="touch nitro" data-key="shift">NITRO</button><button class="touch drift" data-key=" ">DRIFT</button></div>
+
+<div id="lobbyHUD" aria-label="Sunset City garage lobby">
+ <div class="lobbyTop"><div class="lobbyBrand">SUNSET <b>CITY</b><small>THE GARAGE // V11.0</small></div><div class="lobbyStats"><div><small>BANK</small><strong id="lobbyMoney">$0</strong></div><div><small>BEST CHASE</small><strong id="lobbyBest">00:00</strong></div></div></div>
+ <div id="lobbyMarkers"></div><div id="lobbyCross"></div><div id="lobbyPrompt" hidden></div>
+ <div id="lobbyHint"><b>WASD</b> Walk &nbsp; <b>E</b> Interact<br>Click the floor to enable mouse look<br>Arrow keys also turn / move</div><button id="lobbyInteract" type="button">USE</button>
+</div>
 <div id="overlay"><div class="screen" id="screen"></div></div>
 <script>
 (()=>{'use strict';
@@ -964,7 +984,7 @@ function spawnTraffic(n=17){
 }
 function spark(x,y,n=9,color='#ffc988',scale=1){if(particles.length>240)return;for(let i=0;i<n;i++){let a=rand(-Math.PI,Math.PI),v=rand(30,140)*scale;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:rand(.2,.55),life:.55,col:color,size:rand(1.5,3.6)})}}
 function createPickups(){pickups=[];let used=[];for(let i=0;i<34;i++){let p=randomRoadSample(0,0,130,960);if(!p||used.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<70))continue;pickups.push({x:p.x,y:p.y,claimed:false,t:Math.random()*TAU,kind:i%7===0?'repair':'cash'});used.push(p)}}
-function beginRun(){keys={};mode='playing';paused=false;runningSeconds=0;earned=0;combo=1;waterTime=0;copTimer=0;spikeTimer=0;scoreTick=0;lastRidgeBonus=-100;wave=1;cops=[];traffic=[];particles=[];skidMarks=[];runInfo={nearMisses:0,drifts:0,rammed:0,trails:0};car=spawnPlayer();startDrivingAudio();spawnTraffic(17);createPickups();camera.x=car.x;camera.y=car.y;camera.zoom=1;for(let k=0;k<6&&cops.length<1;k++)spawnCop();$('overlay').classList.add('hidden');$('hud').classList.add('show');now=0;bannerEnd=0;last=performance.now();updateHud();showBanner('THE CHASE IS ON','Survive longer. Earn more. Upgrade your ride.',3)}
+function beginRun(){lobbyHide();keys={};mode='playing';paused=false;runningSeconds=0;earned=0;combo=1;waterTime=0;copTimer=0;spikeTimer=0;scoreTick=0;lastRidgeBonus=-100;wave=1;cops=[];traffic=[];particles=[];skidMarks=[];runInfo={nearMisses:0,drifts:0,rammed:0,trails:0};car=spawnPlayer();startDrivingAudio();spawnTraffic(17);createPickups();camera.x=car.x;camera.y=car.y;camera.zoom=1;for(let k=0;k<6&&cops.length<1;k++)spawnCop();$('overlay').classList.add('hidden');$('hud').classList.add('show');now=0;bannerEnd=0;last=performance.now();updateHud();showBanner('THE CHASE IS ON','Survive longer. Earn more. Upgrade your ride.',3)}
 function finishRun(reason){if(mode!=='playing'&&mode!=='pause')return;mode='over';finishReason=reason;keys={};const amount=Math.floor(earned);save.wallet+=amount;save.runs++;save.total+=Math.floor(runningSeconds);save.best=Math.max(save.best,Math.floor(runningSeconds));persist();$('hud').classList.remove('show');renderResults()}
 function damage(amount){
  if(!car||car.hitCooldown>0)return;
@@ -1731,7 +1751,7 @@ function vehicle3(mesh,v,kind='traffic'){
  const width=me?v.template.width:(style==='armored'?12:style==='muscle'?10.7:style==='hatch'?8.4:9.7);
  const len=me?v.template.length:(style==='armored'?23:style==='hatch'?15:19);
  const x=v.x,z=v.y,a=v.a,co=Math.cos(a),si=Math.sin(a);
- const groundY=terrainHeight(x,z),color=police?(style==='armored'?'#526579':'#e9f0ee'):me?v.color:v.color;
+ const groundY=v.lobbyGround??terrainHeight(x,z),color=police?(style==='armored'?'#526579':'#e9f0ee'):me?v.color:v.color;
  const sway=me?(v.lean||0):0,tilt=me?(v.pitch||0):0;
  const bounce=me?((v.bump||0)*Math.sin(now*11)*.2+(v.suspension||0)*.46):0;
  function part(lx,ly,lz,w,h,d,paint,glow=0){
@@ -2105,30 +2125,130 @@ function vehicle(v,type){
 
 }
 
-function render(){resize();if(webgl)render3D();else renderSoftware3D()}
-function showOverlay(html){const o=$('overlay');o.classList.remove('hidden');o.classList.remove('homeMode','garageMode','atlasMode');if(mode==='home')o.classList.add('homeMode');if(mode==='garage')o.classList.add('garageMode');if(mode==='atlas')o.classList.add('atlasMode');$('screen').innerHTML=html;keys={};}
+function render(){resize();if(mode==='lobby')renderLobby();else if(webgl)render3D();else renderSoftware3D()}
+function showOverlay(html){lobbyHide();const o=$('overlay');o.classList.remove('hidden');o.classList.remove('homeMode','garageMode','atlasMode');if(mode==='home')o.classList.add('homeMode');if(mode==='garage')o.classList.add('garageMode');if(mode==='atlas')o.classList.add('atlasMode');$('screen').innerHTML=html;keys={};}
 function statsStrip(){return `<div class="heroStats"><div class="heroStat"><span>BANK BALANCE</span><strong class="money">$${fmt(save.wallet)}</strong></div><div class="heroStat"><span>BEST CHASE</span><strong>${timeFmt(save.best)}</strong></div><div class="heroStat"><span>CHASES PLAYED</span><strong>${fmt(save.runs)}</strong></div><div class="heroStat"><span>OWNED VEHICLES</span><strong>${save.owned.length} / ${CARS.length}</strong></div></div>`}
+
+const lobby={x:0,z:26,yaw:0,pitch:0,near:null,mesh:null,buffer:null,carMesh:null,carBuffer:null,carKey:'',touch:null};
+const lobbyStations=[
+ {id:'garage',x:-26,z:-8,title:'GARAGE',sub:'Cars, paint & upgrades',action:'garage'},
+ {id:'start',x:0,z:-13,title:'DEPARTURE',sub:'Start a police chase',action:'start'},
+ {id:'map',x:26,z:-8,title:'ISLAND MAP',sub:'Explore the roads',action:'map'},
+ {id:'help',x:26,z:23,title:'DRIVING SCHOOL',sub:'Controls & tips',action:'help'}
+];
+function lobbyHide(){document.body.classList.remove('inLobby');$('lobbyHUD').classList.remove('active');$('lobbyPrompt').hidden=true;lobby.touch=null;if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();}
 function renderHome(){
- mode='home';paused=false;$('hud').classList.remove('show');
- const selected=CARS.find(c=>c.id===save.selected)||CARS[0];
- showOverlay(`<section class="homeStage">
- <div class="menuEyebrow"><span class="pulseLight"></span> SUNSET CITY · V10.4 <span class="menuSlash">/</span> MOUNTAIN COUNTRY</div>
- <div class="heroLine"></div>
- <div class="heroLogo"><span>ISLAND</span><strong>PURSUIT<span class="heroDot">.</span></strong><em>WILDLANDS</em></div>
- <p class="homeTagline">OUTRUN THE LAW. OWN THE MOUNTAINS.</p>
- <p class="homeDescription">One massive wilderness island. Follow paved switchbacks or discover four marked dirt shortcuts—rock faces and dense forests block direct mountain climbs. Survive the changing weather, protect your engine, earn cash, and upgrade your escape.</p>
- <div class="menuFeatures"><span>⛰ 7 MOUNTAIN REGIONS</span><span>🚔 ESCALATING PURSUIT</span><span>⚡ 7 UNIQUE CARS</span></div>
- <div class="menuActions">
- <button class="btn primary heroStart" data-action="start"><span>▶</span> START CHASE <small>DRIVE THE ISLAND</small></button>
- <button class="btn ghost" data-action="garage">◈ GARAGE & CAR SHOP</button>
- <button class="btn ghost" data-action="map">⌖ EXPLORE ISLAND</button>
- <button class="btn ghost" data-action="help">HOW TO PLAY</button>
- </div>
- <div class="homeStats">${statsStrip()}</div>
- <div class="homeFooter">CURRENT RIDE <b>${selected.name}</b><span>WASD DRIVE · SHIFT NITRO · SPACE DRIFT · ESC PAUSE</span></div>
- </section>
- <aside class="homeRight"><div class="scenicWeather">WILDLANDS // GOLDEN HOUR <span>●</span> LIVE 3D BACKDROP</div><div class="scenicCaption"><span>MOUNTAIN ISLAND</span><strong>NO LIMITS BUT THE COAST.</strong><small>Explore forest trails, coastal roads and high-altitude switchbacks.</small></div></aside>`);
+ mode='lobby';paused=false;keys={};$('hud').classList.remove('show');$('runbanner').classList.remove('show');$('overlay').classList.add('hidden');$('overlay').classList.remove('homeMode','garageMode','atlasMode');
+ document.body.classList.add('inLobby');$('lobbyHUD').classList.add('active');
+ $('lobbyMoney').textContent='$'+fmt(save.wallet);$('lobbyBest').textContent=timeFmt(save.best);
+ $('lobbyHint').innerHTML=webgl?'<b>WASD</b> Walk &nbsp; <b>E</b> Interact<br>Click to enable mouse look<br>Arrow keys also turn / move':'<b>WASD</b> Walk &nbsp; <b>E</b> Interact<br>Arrow keys turn / move<br>Low graphics mode';
+ $('lobbyMarkers').innerHTML=lobbyStations.map(p=>'<div class="lobbyMarker '+(p.id==='start'?'launch':'')+'" id="lobbyMark-'+p.id+'">'+p.title+'<small>'+p.sub+'</small></div>').join('');
+ lobby.near=null;last=performance.now();updateLobby(0);
 }
+function lobbyReset(){lobby.x=0;lobby.z=26;lobby.yaw=0;lobby.pitch=0;}
+function lobbyFree(x,z){
+ if(x<-37||x>37||z<-36||z>36)return false;
+ if(Math.abs(x)<8&&Math.abs(z+24)<10)return false;
+ if(x<-19&&z<-16)return false;
+ if(x>19&&z<-16)return false;
+ if(x>20&&z>28)return false;
+ return true;
+}
+function updateLobby(dt){
+ let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),side=(keys.d?1:0)-(keys.a?1:0);
+ lobby.yaw+=((keys.arrowright?1:0)-(keys.arrowleft?1:0))*dt*1.8;
+ const n=Math.hypot(f,side)||1,v=(keys.shift?22:14)*dt/n;
+ const dx=(Math.sin(lobby.yaw)*f+Math.cos(lobby.yaw)*side)*v,dz=(-Math.cos(lobby.yaw)*f+Math.sin(lobby.yaw)*side)*v;
+ if(lobbyFree(lobby.x+dx,lobby.z))lobby.x+=dx;
+ if(lobbyFree(lobby.x,lobby.z+dz))lobby.z+=dz;
+ let best=null,d=8.6;for(const p of lobbyStations){let q=Math.hypot(lobby.x-p.x,lobby.z-p.z);if(q<d){best=p;d=q}}
+ if(best!==lobby.near||dt===0){lobby.near=best;const el=$('lobbyPrompt');el.hidden=!best;if(best)el.innerHTML='<b>E</b> '+(best.id==='start'?'ENTER YOUR CAR & START CHASE':best.title);}
+}
+function lobbyUse(){if(mode!=='lobby'||!lobby.near)return;const a=lobby.near.action;keys={};if(a==='start'){lobbyReset();beginRun();}else if(a==='garage'){garageFocus=save.selected;renderGarage();}else if(a==='map')renderAtlas();else if(a==='help')renderHelp();}
+function buildLobbyMesh(){
+ const m=new Mesh3(),b=(...args)=>m.box(...args);
+ b(0,-.55,0,84,1,84,'#35414a');
+ for(let x=-36;x<=36;x+=8)b(x,.005,0,.11,.025,80,'#52636b');
+ for(let z=-36;z<=36;z+=8)b(0,.007,z,80,.025,.11,'#52636b');
+ for(const x of [-39.5,39.5]){
+  b(x,8,0,1,16,80,'#273943');
+  b(x,2.1,0,1.2,.35,80,'#c6954c',0,.3);
+  for(let z=-32;z<=32;z+=16){b(x*.98,8,z,2,16,2,'#51646c');b(x*.94,12,z,.5,1,9,'#99d8de',0,.7);}
+ }
+ b(0,8,39.5,80,16,1,'#263b48');b(0,8,-39.5,80,16,1,'#263b48');
+ b(0,16,0,81,1,81,'#26343d');
+ for(let z=-30;z<=30;z+=15){
+  b(0,14.8,z,80,1.3,1.2,'#455863');
+  for(const x of [-25,0,25])b(x,14,z,12,.22,.6,'#d8fff5',0,1);
+ }
+ // Roll-up departure door, amber approach lane, and car display pad.
+ b(0,6,-38.7,23,12,.8,'#6e7f86');
+ for(let y=1;y<12;y+=1.15)b(0,y,-38.2,23,.12,.14,'#31454e');
+ for(const x of [-12,12])b(x,6,-38,1.4,12,1.2,'#ffb762',0,.5);
+ b(0,12.5,-38,25,.65,1.2,'#ffcc80',0,.8);
+ b(0,.07,-24,15,.14,20,'#15262c');
+ for(const x of [-8,8])b(x,.12,-24,.3,.08,20,'#ffcf7c',0,.9);
+ // Workshop, map desk, training desk; collision footprints match the fixtures.
+ b(-28,2,-25,18,4,14,'#26333b');
+ b(-28,4.15,-25,18,.35,14,'#71858b');
+ for(let x=-35;x<-20;x+=4){b(x,2,-17.9,3.4,2.9,.2,'#a34d3d');b(x,2,-17.7,1.5,.15,.15,'#d2c2a7');}
+ b(-28,7,-35,18,5,.5,'#49636a');for(let x=-35;x<-20;x+=3)b(x,7,-34.6,.4,2,.2,'#c0d3d1');
+ b(28,2,-25,18,4,14,'#344b54');b(28,4.2,-25,18,.4,14,'#53737c');
+ b(28,8,-33,16,7,.7,'#142d3a');b(28,8,-32.5,15,6,.2,'#236b78',0,.6);
+ for(let i=0;i<5;i++){b(23+i*2.3,7.6+Math.sin(i*2),-32.3,3.4,.24,.16,'#b0f5d1',.2,1);}
+ b(29,2,33,14,4,8,'#354850');b(29,4.1,33,14,.3,8,'#76939a');
+ for(const p of lobbyStations){let col=p.id==='start'?'#ffc16c':'#67e5d0';
+  b(p.x,.045,p.z,11,.08,9,'#263f46');
+  for(const off of [-1,1]){b(p.x+off*5.5,.11,p.z,.28,.08,9,col,0,.85);b(p.x,.11,p.z+off*4.5,11,.08,.28,col,0,.85);}
+  if(p.id!=='start')b(p.x,6,p.z-6,11,.3,.4,col,0,.7);
+ }
+ // Window-like panels and safety bollards add depth without heavy geometry.
+ for(const x of [-26,26])for(const z of [-37,37]){b(x,9,z,15,5,.18,'#4b7789',0,.55);for(const dx of [-5,0,5])b(x+dx,9,z*.995,.18,5,.23,'#9cbac1',0,.3);}
+ return m;
+}
+function getLobbyMeshes(){
+ if(!lobby.mesh){lobby.mesh=buildLobbyMesh();if(webgl)lobby.buffer=upload3(lobby.mesh);}
+ const c=CARS.find(v=>v.id===save.selected)||CARS[0],paint=save.paint[c.id]||c.color,key=c.id+paint;
+ if(lobby.carKey!==key){if(webgl&&lobby.carBuffer)webgl.deleteBuffer(lobby.carBuffer.buffer);lobby.carKey=key;lobby.carMesh=new Mesh3();vehicle3(lobby.carMesh,{x:0,y:-24,a:Math.PI,template:c,color:paint,health:100,maxHealth:100,speed:0,nitro:0,lobbyGround:.15},'me');if(webgl)lobby.carBuffer=upload3(lobby.carMesh);}
+}
+function lobbyCamera(){
+ const eye=[lobby.x,5.1,lobby.z],cp=Math.cos(lobby.pitch),to=[lobby.x+Math.sin(lobby.yaw)*cp,5.1+Math.sin(lobby.pitch),lobby.z-Math.cos(lobby.yaw)*cp];
+ return {eye,vp:mul3(perspective3(1.05,canvas.width/canvas.height,.15,160),look3(eye,to))};
+}
+function projectLobby(vp,x,y,z){
+ const w=vp[3]*x+vp[7]*y+vp[11]*z+vp[15];if(w<.2)return null;
+ return [(vp[0]*x+vp[4]*y+vp[8]*z+vp[12])/w,(vp[1]*x+vp[5]*y+vp[9]*z+vp[13])/w];
+}
+function renderLobby(){
+ getLobbyMeshes();
+ if(webgl){
+  const gl=webgl,{eye,vp}=lobbyCamera();
+  gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.09,.14,.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(g3.loc.vp,false,new Float32Array(vp));gl.uniform3f(g3.loc.eye,...eye);gl.uniform1f(g3.loc.daylight,.85);gl.uniform1f(g3.loc.storm,0);gl.uniform1f(g3.loc.tick,now);
+  draw3Buffer(lobby.buffer);draw3Buffer(lobby.carBuffer);
+  for(const p of lobbyStations){let el=$('lobbyMark-'+p.id),q=projectLobby(vp,p.x,7.9,p.z);if(!el)continue;el.hidden=!q||Math.abs(q[0])>1.04||Math.abs(q[1])>.98;if(!el.hidden){el.style.left=(q[0]*50+50)+'%';el.style.top=(50-q[1]*50)+'%';}}
+ }else{
+  // Top-down low-graphics lobby retains the same navigation and interaction.
+  const g=ctx,W=view.w,H=view.h,d=view.dpr,scale=Math.min(W/100,H/105),cx=W/2,cy=H/2;
+  g.setTransform(d,0,0,d,0,0);g.fillStyle='#0c1c28';g.fillRect(0,0,W,H);
+  g.save();g.translate(cx,cy);g.scale(scale,scale);
+  g.fillStyle='#354650';g.fillRect(-40,-40,80,80);g.strokeStyle='#607681';g.lineWidth=.12;
+  for(let i=-40;i<=40;i+=8){g.beginPath();g.moveTo(i,-40);g.lineTo(i,40);g.moveTo(-40,i);g.lineTo(40,i);g.stroke()}
+  g.strokeStyle='#b6d1d8';g.lineWidth=1;g.strokeRect(-40,-40,80,80);
+  g.fillStyle='#60717d';g.fillRect(-37,-36,18,20);g.fillRect(19,-36,18,20);g.fillRect(20,28,17,8);
+  g.fillStyle='#162b36';g.fillRect(-8,-34,16,20);
+  const c=CARS.find(v=>v.id===save.selected)||CARS[0];g.fillStyle=save.paint[c.id]||c.color;g.fillRect(-c.width*.335,-24-c.length*.335,c.width*.67,c.length*.67);g.fillStyle='#b0d3e0';g.fillRect(-2,-27,4,5);
+  for(const p of lobbyStations){g.strokeStyle=p.id==='start'?'#ffc16c':'#67e5d0';g.lineWidth=.4;g.strokeRect(p.x-5.5,p.z-4.5,11,9);}
+  g.translate(lobby.x,lobby.z);g.rotate(lobby.yaw);g.fillStyle='#fff4d1';g.beginPath();g.moveTo(0,-2.4);g.lineTo(1.5,1.7);g.lineTo(-1.5,1.7);g.closePath();g.fill();g.restore();
+  for(const p of lobbyStations){let el=$('lobbyMark-'+p.id);if(!el)continue;el.hidden=false;el.style.left=(cx+p.x*scale)+'px';el.style.top=(cy+(p.z-5)*scale)+'px';}
+ }
+}
+canvas.addEventListener('click',()=>{if(mode==='lobby'&&webgl&&matchMedia('(pointer:fine)').matches&&canvas.requestPointerLock&&document.pointerLockElement!==canvas){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}});
+document.addEventListener('mousemove',e=>{if(mode==='lobby'&&document.pointerLockElement===canvas){lobby.yaw+=e.movementX*.0028;lobby.pitch=clamp(lobby.pitch-e.movementY*.0028,-.75,.65)}});
+canvas.addEventListener('pointerdown',e=>{if(mode==='lobby'&&e.pointerType==='touch'){lobby.touch={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);}});
+canvas.addEventListener('pointermove',e=>{if(mode==='lobby'&&lobby.touch?.id===e.pointerId){lobby.yaw+=(e.clientX-lobby.touch.x)*.006;lobby.pitch=clamp(lobby.pitch-(e.clientY-lobby.touch.y)*.006,-.75,.65);lobby.touch.x=e.clientX;lobby.touch.y=e.clientY;}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(lobby.touch?.id===e.pointerId)lobby.touch=null;});
+$('lobbyInteract').addEventListener('click',lobbyUse);
 function dots(count){return `<span class="statdots">${Array.from({length:5},(_,i)=>`<i class="${i<count?'on':''}"></i>`).join('')}</span>`}
 let garageFocus=save.selected;
 // Each vehicle's side silhouette is authored independently; previews reflect actual chassis types.
@@ -2170,12 +2290,12 @@ function renderGarage(){mode='garage';let selected=CARS.find(c=>c.id===garageFoc
  <div class="garageInfo"><div class="kicker">${selected.trait}</div><h2>${selected.name}</h2><p>${selected.desc}</p>
  <div class="specGrid"><span>TOP SPEED <b>${Math.round(selected.speed*PLAYER_SPEED_SCALE*.65)} KM/H</b></span><span>ACCEL <b>${selected.accel}</b></span><span>GRIP <b>${Math.round(selected.grip*100)}%</b></span><span>OFF ROAD <b>${Math.round(selected.offroad*100)}%</b></span><span>ARMOR <b>${selected.armor}</b></span><span>NITRO <b>${selected.boost}</b></span></div>
  <div class="inspectActions"><button class="btn ${save.owned.includes(selected.id)?'primary':'gold'}" data-action="acquire" data-id="${selected.id}" ${selected.id===save.selected?'disabled':''}>${selected.id===save.selected?'✓ EQUIPPED':save.owned.includes(selected.id)?'EQUIP THIS CAR':'BUY FOR $'+fmt(selected.price)}</button><span class="smalltext" id="garageMsg"></span></div>
- </div></div><div class="garageFoot"><div><div class="kicker" style="margin-bottom:8px">YOUR GLOBAL UPGRADES</div><div class="upgradeRow">${buttons}</div><div class="smalltext" style="margin-top:9px">Engine increases acceleration and top speed; armor protects from police rams; nitro lasts longer.</div><div style="display:flex;align-items:center;gap:9px;margin-top:9px"><span class="smalltext">CAR PAINT:</span>${painter}</div></div><div class="buttons"><button class="btn ghost" data-action="home">BACK</button><button class="btn primary" data-action="start">▶ START CHASE</button></div></div>`)}
+ </div></div><div class="garageFoot"><div><div class="kicker" style="margin-bottom:8px">YOUR GLOBAL UPGRADES</div><div class="upgradeRow">${buttons}</div><div class="smalltext" style="margin-top:9px">Engine increases acceleration and top speed; armor protects from police rams; nitro lasts longer.</div><div style="display:flex;align-items:center;gap:9px;margin-top:9px"><span class="smalltext">CAR PAINT:</span>${painter}</div></div><div class="buttons"><button class="btn primary" data-action="home">RETURN TO LOBBY</button></div></div>`)}
 let atlasReturn='home';
 function renderAtlas(){
  atlasReturn=mode==='playing'||mode==='pause'?'playing':'home';
  mode='atlas';
- showOverlay(`<div class="atlasHead"><div><div class="kicker">WILDLANDS // EXPLORATION</div><h1>THE <span>ISLAND.</span></h1><p>Rural highlands, mountain switchbacks, forests, one small village, beaches, and the open ocean.</p></div><button class="btn primary" data-action="mapBack">← ${atlasReturn==='playing'?'RESUME CHASE':'BACK TO MENU'}</button></div>
+ showOverlay(`<div class="atlasHead"><div><div class="kicker">WILDLANDS // EXPLORATION</div><h1>THE <span>ISLAND.</span></h1><p>Rural highlands, mountain switchbacks, forests, one small village, beaches, and the open ocean.</p></div><button class="btn primary" data-action="mapBack">← ${atlasReturn==='playing'?'RESUME CHASE':'BACK TO LOBBY'}</button></div>
  <div class="atlasLayout"><canvas id="atlasCanvas" width="1060" height="720" aria-label="Map of the fictional mountain island, roads and landmarks"></canvas>
  <aside class="atlasLegend">
  <h2>DISCOVER THE ISLAND</h2>
@@ -2244,12 +2364,12 @@ function drawAtlasCanvas(){
  g.font='11px Arial';g.fillStyle='#b4c8d1';g.fillText('SCENIC HIGHWAYS • HIGHLANDS • COAST',25,49);
  g.save();g.translate(W-66,52);g.strokeStyle='#cae4dc';g.lineWidth=3;g.beginPath();g.moveTo(0,22);g.lineTo(0,-23);g.lineTo(-7,-11);g.moveTo(0,-23);g.lineTo(7,-11);g.stroke();g.fillStyle='#e6f1e9';g.font='bold 15px Arial';g.fillText('N',-5,-32);g.restore();
 }
-function renderHelp(){mode='help';showOverlay(`<div class="kicker">SURVIVAL GUIDE // SINGLE-PLAYER ARCADE PURSUIT</div><h1 class="endHeading">ESCAPE. <span>SURVIVE.</span> UPGRADE.</h1><div class="subtitle">The police are chasing you the entire time. Start with one very slow police car. Every 30 seconds the wanted level rises with NO FINAL LEVEL. More cops join up to 18 active at once so your Chromebook can keep up; beyond that, their speed, steering and ramming pressure keep increasing. Seven cars have distinct acceleration, suspension, damage behavior, and grip. Most mountain slopes cannot be driven directly; follow roads or four marked dirt shortcuts. Rain reduces traction, severe damage reduces power, and teal pickups repair your engine. Police look for routes around buildings instead of charging straight through them. Your cash grows continuously while your car is still running. At the end of every run, you keep the money you earned—even if the police wreck your ride.</div><div class="resultGrid"><div class="resultStat"><small>W / ↑</small><strong style="font-size:18px">ACCELERATE</strong></div><div class="resultStat"><small>A/D / ←→</small><strong style="font-size:18px">STEER</strong></div><div class="resultStat"><small>S / ↓</small><strong style="font-size:18px">BRAKE / REVERSE</strong></div><div class="resultStat"><small>SHIFT</small><strong style="font-size:18px">NITRO BOOST</strong></div><div class="resultStat"><small>SPACE</small><strong style="font-size:18px">DRIFT</strong></div><div class="resultStat"><small>R</small><strong style="font-size:18px">RECOVER TO ROAD</strong></div><div class="resultStat"><small>ESC</small><strong style="font-size:18px">PAUSE</strong></div></div><p class="smalltext">Collect gold cash and teal repair pickups, pull off drifts, and narrowly miss civilian cars for bonus cash. Dirt trails are the safe shortcuts through high mountains; dense forests, rocks and steep grades stop your car. The coastline has no invisible walls, but the ocean is NOT driveable. Driving into the sea ends your run and banks your earned money. All cars physically bounce during impacts and buildings are solid. Most steep mountains are NOT driveable. Use paved mountain roads, the four signed dirt shortcuts, and occasional gentle clearings; 4×4 and rally cars have stronger off-road handling. Cars and upgrades persist in this browser.</p><div class="buttons"><button class="btn primary" data-action="start">START CHASE</button><button class="btn ghost" data-action="home">BACK</button></div>`)}
-function renderResults(){showOverlay(`<div class="kicker">PURSUIT ENDED // RUN ${save.runs}</div><h1 class="endHeading">CHASE <span>OVER.</span></h1><p class="reason">${finishReason}</p><div class="resultGrid"><div class="resultStat"><small>SURVIVED</small><strong>${timeFmt(runningSeconds)}</strong></div><div class="resultStat"><small>NEW CASH BANKED</small><strong style="color:#9efcc7">+$${fmt(earned)}</strong></div><div class="resultStat"><small>HEAT REACHED</small><strong>LEVEL ${wave} · ${cops.length} COPS</strong></div><div class="resultStat"><small>NEAR MISSES</small><strong>${fmt(runInfo.nearMisses)}</strong></div><div class="resultStat"><small>DRIFT BONUSES</small><strong>${fmt(runInfo.drifts)}</strong></div><div class="resultStat"><small>TRAIL RUNS</small><strong>${fmt(runInfo.trails||0)}</strong></div><div class="resultStat"><small>BANK TOTAL</small><strong>$${fmt(save.wallet)}</strong></div></div><div class="buttons"><button class="btn primary" data-action="start">↻ TRY AGAIN</button><button class="btn gold" data-action="garage">◈ BUY BETTER CARS</button><button class="btn ghost" data-action="home">MAIN MENU</button></div>`)}
-function togglePause(){if(mode==='playing'){paused=true;mode='pause';showOverlay(`<div class="kicker">SUNSET CITY // CHASE PAUSED</div><h1 class="endHeading">TAKE A <span>BREATHER.</span></h1><p class="subtitle">Your run is paused at ${timeFmt(runningSeconds)}. Cash earned: $${fmt(earned)}. Resume to keep building your payout, or bank it and return to the garage.</p><div class="buttons"><button class="btn primary" data-action="resume">▶ RESUME CHASE</button><button class="btn gold" data-action="cashout">BANK CASH & GARAGE</button><button class="btn ghost" data-action="restart">RESTART</button></div>`)}else if(mode==='pause')resume()}
+function renderHelp(){mode='help';showOverlay(`<div class="kicker">SURVIVAL GUIDE // SINGLE-PLAYER ARCADE PURSUIT</div><h1 class="endHeading">ESCAPE. <span>SURVIVE.</span> UPGRADE.</h1><div class="subtitle">The police are chasing you the entire time. Start with one very slow police car. Every 30 seconds the wanted level rises with NO FINAL LEVEL. More cops join up to 18 active at once so your Chromebook can keep up; beyond that, their speed, steering and ramming pressure keep increasing. Seven cars have distinct acceleration, suspension, damage behavior, and grip. Most mountain slopes cannot be driven directly; follow roads or four marked dirt shortcuts. Rain reduces traction, severe damage reduces power, and teal pickups repair your engine. Police look for routes around buildings instead of charging straight through them. Your cash grows continuously while your car is still running. At the end of every run, you keep the money you earned—even if the police wreck your ride.</div><div class="resultGrid"><div class="resultStat"><small>W / ↑</small><strong style="font-size:18px">ACCELERATE</strong></div><div class="resultStat"><small>A/D / ←→</small><strong style="font-size:18px">STEER</strong></div><div class="resultStat"><small>S / ↓</small><strong style="font-size:18px">BRAKE / REVERSE</strong></div><div class="resultStat"><small>SHIFT</small><strong style="font-size:18px">NITRO BOOST</strong></div><div class="resultStat"><small>SPACE</small><strong style="font-size:18px">DRIFT</strong></div><div class="resultStat"><small>R</small><strong style="font-size:18px">RECOVER TO ROAD</strong></div><div class="resultStat"><small>ESC</small><strong style="font-size:18px">PAUSE</strong></div></div><p class="smalltext">Collect gold cash and teal repair pickups, pull off drifts, and narrowly miss civilian cars for bonus cash. Dirt trails are the safe shortcuts through high mountains; dense forests, rocks and steep grades stop your car. The coastline has no invisible walls, but the ocean is NOT driveable. Driving into the sea ends your run and banks your earned money. All cars physically bounce during impacts and buildings are solid. Most steep mountains are NOT driveable. Use paved mountain roads, the four signed dirt shortcuts, and occasional gentle clearings; 4×4 and rally cars have stronger off-road handling. Cars and upgrades persist in this browser.</p><div class="buttons"><button class="btn primary" data-action="home">RETURN TO LOBBY</button></div>`)}
+function renderResults(){showOverlay(`<div class="kicker">PURSUIT ENDED // RUN ${save.runs}</div><h1 class="endHeading">CHASE <span>OVER.</span></h1><p class="reason">${finishReason}</p><div class="resultGrid"><div class="resultStat"><small>SURVIVED</small><strong>${timeFmt(runningSeconds)}</strong></div><div class="resultStat"><small>NEW CASH BANKED</small><strong style="color:#9efcc7">+$${fmt(earned)}</strong></div><div class="resultStat"><small>HEAT REACHED</small><strong>LEVEL ${wave} · ${cops.length} COPS</strong></div><div class="resultStat"><small>NEAR MISSES</small><strong>${fmt(runInfo.nearMisses)}</strong></div><div class="resultStat"><small>DRIFT BONUSES</small><strong>${fmt(runInfo.drifts)}</strong></div><div class="resultStat"><small>TRAIL RUNS</small><strong>${fmt(runInfo.trails||0)}</strong></div><div class="resultStat"><small>BANK TOTAL</small><strong>$${fmt(save.wallet)}</strong></div></div><div class="buttons"><button class="btn primary" data-action="home">RETURN TO LOBBY</button><button class="btn ghost" data-action="start">TRY AGAIN</button></div>`)}
+function togglePause(){if(mode==='playing'){paused=true;mode='pause';showOverlay(`<div class="kicker">SUNSET CITY // CHASE PAUSED</div><h1 class="endHeading">TAKE A <span>BREATHER.</span></h1><p class="subtitle">Your run is paused at ${timeFmt(runningSeconds)}. Cash earned: $${fmt(earned)}. Resume to keep building your payout, or bank it and return to the lobby.</p><div class="buttons"><button class="btn primary" data-action="resume">▶ RESUME CHASE</button><button class="btn gold" data-action="cashout">BANK CASH & LOBBY</button><button class="btn ghost" data-action="restart">RESTART</button></div>`)}else if(mode==='pause')resume()}
 function resume(){mode='playing';paused=false;keys={};$('overlay').classList.add('hidden');last=performance.now()}
 function clickAction(e){const el=e.target.closest('[data-action]');if(!el)return;const act=el.dataset.action,id=el.dataset.id;
- if(act==='start'){beginRun();return}if(act==='home'){renderHome();return}if(act==='map'){renderAtlas();return}if(act==='mapBack'){leaveAtlas();return}if(act==='garage'){renderGarage();return}if(act==='help'){renderHelp();return}if(act==='resume'){resume();return}if(act==='restart'){finishRun('You ended this chase early.');beginRun();return}if(act==='cashout'){finishRun('You escaped with your earnings.');renderGarage();return}
+ if(act==='start'){beginRun();return}if(act==='home'){renderHome();return}if(act==='map'){renderAtlas();return}if(act==='mapBack'){leaveAtlas();return}if(act==='garage'){renderGarage();return}if(act==='help'){renderHelp();return}if(act==='resume'){resume();return}if(act==='restart'){finishRun('You ended this chase early.');beginRun();return}if(act==='cashout'){finishRun('You escaped with your earnings.');lobbyReset();renderHome();return}
  if(act==='vehicle'){if(CARS.some(c=>c.id===id)){garageFocus=id;renderGarage()}return;}
  if(act==='acquire'){
   const v=CARS.find(c=>c.id===id);if(!v)return;
@@ -2263,13 +2383,13 @@ function clickAction(e){const el=e.target.closest('[data-action]');if(!el)return
 }
 $('screen').addEventListener('click',clickAction);
 $('escapeBtn').addEventListener('click',togglePause);
-addEventListener('keydown',e=>{let k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright','shift','escape','w','a','s','d','m','c','v','r'].includes(k))e.preventDefault();if(k==='m'&&!e.repeat){if(mode==='atlas')leaveAtlas();else if(['home','playing','pause'].includes(mode))renderAtlas();return}if(k==='c'&&!e.repeat){cameraMode=1-cameraMode;if(mode==='playing')showBanner(cameraMode?'WIDE CAMERA':'CLOSE CAMERA',cameraMode?'SCENIC CHASE VIEW':'NEAR ROAD VIEW',1.2);return}if(k==='r'&&!e.repeat){if(mode==='playing')recoverVehicle(false);return}if(k==='v'&&!e.repeat){soundMuted=!soundMuted;if(mode==='playing')showBanner(soundMuted?'AUDIO MUTED':'AUDIO ENABLED','V TO TOGGLE ENGINE & SIRENS',1);return}if(k==='escape'&&!e.repeat){if(mode==='atlas')leaveAtlas();else togglePause();return}if(mode==='playing')keys[k]=true;});
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(mode==='lobby'&&k==='e'){e.preventDefault();if(!e.repeat)lobbyUse();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright','shift','escape','w','a','s','d','m','c','v','r'].includes(k))e.preventDefault();if(k==='m'&&!e.repeat){if(mode==='atlas')leaveAtlas();else if(['lobby','playing','pause'].includes(mode))renderAtlas();return}if(k==='c'&&!e.repeat){cameraMode=1-cameraMode;if(mode==='playing')showBanner(cameraMode?'WIDE CAMERA':'CLOSE CAMERA',cameraMode?'SCENIC CHASE VIEW':'NEAR ROAD VIEW',1.2);return}if(k==='r'&&!e.repeat){if(mode==='playing')recoverVehicle(false);return}if(k==='v'&&!e.repeat){soundMuted=!soundMuted;if(mode==='playing')showBanner(soundMuted?'AUDIO MUTED':'AUDIO ENABLED','V TO TOGGLE ENGINE & SIRENS',1);return}if(k==='escape'&&!e.repeat){if(mode==='atlas')leaveAtlas();else togglePause();return}if(mode==='playing'||mode==='lobby')keys[k]=true;});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{keys={};if(mode==='playing')togglePause()});
-for(let b of document.querySelectorAll('.touch')){const key=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(mode==='playing'){keys[key]=true;b.classList.add('on')}});for(let evt of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(evt,()=>{keys[key]=false;b.classList.remove('on')})}
-function frame(t){requestAnimationFrame(frame);let dt=last?clamp((t-last)/1000,0,.035):.016;last=t;try{if(mode==='playing')updatePlaying(dt);else now+=Math.min(dt,.025);render();drivingAudioUpdate()}catch(err){console.error('ISLAND PURSUIT ERROR',err);$('hud').classList.remove('show');showOverlay(`<div class="kicker">GAME ERROR</div><h1 class="endHeading">A GLITCH <span>OCCURRED.</span></h1><p class="subtitle">${String(err?.message||err).replace(/[<>&]/g,'')} . You can safely return to the garage. Your purchased cars are saved.</p><button class="btn primary" data-action="home">MAIN MENU</button>`);mode='error'}}
+for(let b of document.querySelectorAll('.touch')){const key=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(mode==='playing'||mode==='lobby'){keys[key]=true;b.classList.add('on')}});for(let evt of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(evt,()=>{keys[key]=false;b.classList.remove('on')})}
+function frame(t){requestAnimationFrame(frame);let dt=last?clamp((t-last)/1000,0,.035):.016;last=t;try{if(mode==='playing')updatePlaying(dt);else{now+=Math.min(dt,.025);if(mode==='lobby')updateLobby(dt);}render();drivingAudioUpdate()}catch(err){console.error('ISLAND PURSUIT ERROR',err);$('hud').classList.remove('show');showOverlay(`<div class="kicker">GAME ERROR</div><h1 class="endHeading">A GLITCH <span>OCCURRED.</span></h1><p class="subtitle">${String(err?.message||err).replace(/[<>&]/g,'')} . You can safely return to the garage. Your purchased cars are saved.</p><button class="btn primary" data-action="home">RETURN TO LOBBY</button>`);mode='error'}}
 resize();buildWorld();if(webgl)init3D();else drawWorldBase();renderHome();
-if(new URLSearchParams(location.search).has('qa'))window.__chaseQA={get state(){return {mode,car,cops,traffic,structures,wave,runningSeconds,earned,waterTime,save,stats:g3.stats,webgl:!!webgl}},beginRun,updatePlaying,updateCar,updateCops,resolveVehicleContacts,carCollision,isWater,coastDistance,render3D,spawnCop,renderGarage,finishRun};
+if(new URLSearchParams(location.search).has('qa'))window.__chaseQA={get state(){return {mode,car,cops,traffic,structures,wave,runningSeconds,earned,waterTime,save,stats:g3.stats,webgl:!!webgl}},beginRun,updatePlaying,updateCar,updateCops,resolveVehicleContacts,carCollision,isWater,coastDistance,render3D,spawnCop,renderGarage,finishRun,renderHome,lobby,lobbyStations,updateLobby,lobbyUse,lobbyFree};
 requestAnimationFrame(frame);
 })();
 </script></body></html>
