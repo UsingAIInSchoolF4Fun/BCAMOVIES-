@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.1 — ORIGIN REBORN</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.1.1 — ORIGIN REBORN</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -413,7 +413,10 @@ body.origin-cinematic .top,body.origin-cinematic #rollHistory,body.origin-cinema
 .origin-cine-copy strong{display:block;font-size:clamp(28px,5vw,66px);font-weight:1000;letter-spacing:.09em;margin:8px 0}
 .origin-cine-copy span{display:block;color:#f4e7ff;font-size:clamp(13px,2vw,19px)}
 #originCineSkip{position:absolute;right:18px;bottom:14px;z-index:2;background:#151726d9;border:1px solid #cdb3f777;padding:8px 14px;border-radius:8px;color:#fff;cursor:pointer}
-</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V1.1 — ORIGIN REBORN</div><p>Roll for auras, explore six areas, complete towers, and upgrade your base.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#87e6ff"/><stop offset=".52" stop-color="#b89aff"/><stop offset="1" stop-color="#ffe0a1"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span>Building the world…</span><div class="power-load-bar" aria-hidden="true"><i></i></div></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-menu-motion-v275")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V1.1 · ORIGIN REBORN</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
+
+#redeployHud[hidden]{display:none!important}#redeployHud{position:fixed;left:50%;bottom:23%;transform:translateX(-50%);width:min(300px,88vw);padding:12px 17px;border:1px solid #97dfff88;border-radius:12px;background:#10192be8;box-shadow:0 8px 26px #0008;color:#f4f7ff;text-align:center;pointer-events:none;z-index:13;font:13px Arial,sans-serif}
+#redeployHud small{display:block;font-size:10px;color:#a7e6ff;letter-spacing:.18em;font-weight:bold}#redeployHud strong{display:block;margin:5px 0 8px;font-size:17px;letter-spacing:.05em}#redeployHud span{display:block;margin-top:7px;font-size:11px;color:#c4cbe0}.redeploy-track{height:5px;background:#344057;border-radius:8px;overflow:hidden}.redeploy-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ae91ff,#9feaff);border-radius:8px}
+</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V1.1.1 — ORIGIN REBORN</div><p>Roll for auras, explore six areas, complete towers, and upgrade your base.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#87e6ff"/><stop offset=".52" stop-color="#b89aff"/><stop offset="1" stop-color="#ffe0a1"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span>Building the world…</span><div class="power-load-bar" aria-hidden="true"><i></i></div></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-menu-motion-v275")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V1.1.1 · ORIGIN REBORN</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>⚙ Settings</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
  <h3>DISPLAY</h3>
@@ -932,6 +935,7 @@ for(const [id,key,label] of [["titleMenuButton","menu","Menu"],["inventoryButton
 const navActions=document.querySelector(".top .actions"),navTop=document.querySelector(".top.panel");
 const navToggle=document.createElement("button");navToggle.id="navToggle";navToggle.setAttribute("aria-label","Open game menu");navToggle.setAttribute("aria-expanded","false");navToggle.setAttribute("aria-controls","gameNavActions");navToggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';navActions.id="gameNavActions";navTop.append(navToggle);navActions.append($("quickRespawn"));
 function setGameNav(open){
+ if(redeployRide&&open)return;
  document.body.classList.toggle("nav-expanded",open);navToggle.setAttribute("aria-expanded",String(open));navToggle.setAttribute("aria-label",open?"Close game menu":"Open game menu");
  if(open){clearGameKeys();closeWorldMap();for(const id of ["inventory","settingsPanel","questPanel"])$(id).classList.remove("open");if(document.pointerLockElement)document.exitPointerLock?.();}updateGuideLayout(true);
 }
@@ -1042,7 +1046,7 @@ function finishReveal(a,rolledOdds=displayOdds(a),isNew=false,isBest=false) {
 }
 
 function roll() {
-    if (busy||menuOpen||rewardVault||originCinematic||!$("merchantPanel").hidden) return;
+    if (busy||menuOpen||rewardVault||originCinematic||redeployRide||!$("merchantPanel").hidden) return;
     clearTimeout(autoTimer);
     if($("reveal").classList.contains("show")){if(auto)autoTimer=setTimeout(()=>{if(auto)roll();},500);return;}
     busy = true;gameSound("roll");
@@ -4836,102 +4840,114 @@ function animateCliffBeacons(t){
 
 const launchTowers=[{x:-137,z:-81,h:65,c:0xffd589,a:.9,name:"Origin"},...ASCENSION_REGIONS.map((region,i)=>({x:WORLD_LAYOUT[region.id].fx,z:WORLD_LAYOUT[region.id].fz,h:72+i%3*4,c:region.color,a:Math.atan2(-WORLD_LAYOUT[region.id].fx,-WORLD_LAYOUT[region.id].fz),name:region.name,id:region.id}))];
 const launchEntrances=[];
-function buildSpiralRamp(group,tower,turns,radius,railMat){
- // Tangential, overlapping deck segments: the ramp is a continuous walkable helix.
- const steps=Math.ceil(turns*40)+1;tower.rampTurns=turns;tower.rampRadius=radius;tower.rampRise=tower.h+.55-1.2;tower.top=tower.base+tower.h+.55;tower.summitRadius=9.7;tower.exitAngle=(tower.startAngle||0)+turns*Math.PI*2;tower.rampDecks=[];
- for(let i=0;i<steps;i++){
-  const u=i/(steps-1),a=(tower.startAngle||0)+u*Math.PI*2*turns,h=1.2+u*tower.rampRise;
-  const px=Math.cos(a)*radius,pz=Math.sin(a)*radius;
-  const deck=box(6,.55,5,mats.wood,group,px,h-.275,pz);
-  deck.rotation.y=-a;
-  if(i%4===0&&i<steps-4){
-   const rail=box(.3,.9,4.6,railMat,group,px+Math.cos(a)*2.8,h+.6,pz+Math.sin(a)*2.8);
-   rail.rotation.y=-a;
-  }
-  tower.rampDecks.push({x:tower.x+px,z:tower.z+pz,y:tower.base+h,c:Math.cos(a),s:Math.sin(a),halfRadial:3,halfTangent:2.5});
+let redeployRide=null;
+const REDEPLOY_RIDE_SECONDS=5.6,REDEPLOY_RETURN_SECONDS=3.4;
+function redeployEase(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+function redeployHeight(tower,progress){return tower.bottomY+(tower.top-tower.bottomY)*redeployEase(progress);}
+function buildRedeployTower(tower){
+ const g=new T.Group();g.position.set(tower.x,tower.base,tower.z);g.rotation.y=-tower.startAngle;scene.add(g);
+ const accent=new T.MeshStandardMaterial({color:tower.c,emissive:tower.c,emissiveIntensity:.62,metalness:.44,roughness:.36});
+ const metal=new T.MeshStandardMaterial({color:0x656174,metalness:.48,roughness:.54});
+ const stone=tower.name==="Origin"?new T.MeshStandardMaterial({color:0xd6cab6,roughness:.7}):mats.stone;
+ tower.bottomY=tower.base+1.2;tower.top=tower.base+tower.h+.55;tower.summitRadius=10.3;tower.liftRadius=5.5;tower.returnProgress=null;
+ // Broad solid entrance floor and an open centre shaft. No solid core or spiral stairs.
+ cyl(10.6,11.1,1.2,stone,g,0,.6,0,40);
+ for(const sx of [-1,1])for(const sz of [-1,1]){
+  const x=sx*6.5,z=sz*6.5,h=tower.h-2;
+  box(1.75,h,1.75,metal,g,x,1.2+h/2,z);
+  box(2.25,1,2.25,stone,g,x,1.7,z);
+  box(2.25,1,2.25,accent,g,x,tower.h-.6,z);
+  box(.24,h-.4,.28,accent,g,x-sx*.99,1.2+h/2,z);
+  const co=Math.cos(tower.startAngle),si=Math.sin(tower.startAngle),wx=tower.x+x*co-z*si,wz=tower.z+x*si+z*co;
+  registerBoxCollider(wx,wz,1.75,1.75,tower.top-ground(wx,wz)-.7,-tower.startAngle);
  }
+ // Thin metal cross-braces on the sides, leaving the entrance and view open.
+ for(let y=13;y<tower.h-5;y+=13){
+  for(const z of [-6.5,6.5])box(13.4,.42,.55,metal,g,0,y,z);
+  for(const x of [-6.5,6.5])box(.55,.42,13.4,metal,g,x,y,0);
+ }
+ for(const z of [-6.5,6.5])box(.55,6.6,.55,accent,g,9.1,3.9,z);
+ box(.7,.65,14,metal,g,9.1,7.2,0);
+ const sign=new T.Sprite(new T.SpriteMaterial({map:landmarkSign("REDEPLOY  ·  STEP ON LIFT",tower.c),transparent:false,alphaTest:.45,depthTest:true,depthWrite:true}));sign.position.set(9.4,9,0);sign.scale.set(15,3,1);g.add(sign);
+ // Summit ring has a real centre opening which the moving lift fills.
+ const roof=mesh(new T.RingGeometry(tower.liftRadius-.08,tower.summitRadius,56),stone,g,0,tower.h+.55,0);roof.rotation.x=-Math.PI/2;
+ for(const rad of [tower.liftRadius+.12,tower.summitRadius-.35])torus(rad,.15,accent,g,0,tower.h+.61,0).castShadow=false;
+ const lift=new T.Group();lift.position.y=1.2;g.add(lift);tower.lift=lift;
+ cyl(tower.liftRadius,tower.liftRadius,.52,metal,lift,0,-.26,0,48);
+ cyl(tower.liftRadius-.23,tower.liftRadius-.23,.1,stone,lift,0,-.05,0,48);
+ torus(tower.liftRadius-.15,.14,accent,lift,0,.07,0).castShadow=false;
+ for(let i=0;i<4;i++){const a=i*Math.PI/2;const arrow=mesh(new T.ConeGeometry(.55,1.75,3),accent,lift,Math.cos(a)*2.6,.09,Math.sin(a)*2.6);arrow.rotation.order="YXZ";arrow.rotation.y=-a-Math.PI/2;arrow.rotation.x=Math.PI/2;arrow.castShadow=false;}
+ const disk=mesh(new T.CircleGeometry(1.12,32),accent,lift,0,.055,0);disk.rotation.x=-Math.PI/2;disk.castShadow=false;
+ // Gate-side entry ramps lead onto the ground-level platform.
+ const approachRadius=23.5;
+ for(let j=0;j<15;j++){const u=j/14,rr=approachRadius+(8.5-approachRadius)*u,xx=tower.x+Math.cos(tower.startAngle)*rr,zz=tower.z+Math.sin(tower.startAngle)*rr,surface=ground(xx,zz),top=surface*(1-u)+tower.bottomY*u,h=Math.max(.25,top-surface+.35);const step=box(1.45,h,6,stone,scene,xx,top-h/2,zz);step.rotation.y=-tower.startAngle;step.castShadow=false;launchEntrances.push({x:xx,z:zz,y:top,angle:tower.startAngle});}
+ const beacon=mesh(new T.OctahedronGeometry(1.8),accent,g,-7.8,tower.h+3.6,0);beacon.scale.y=1.75;beacon.castShadow=false;
 }
-// A narrow summit leaves the entire outer spiral open overhead.
-function buildSummit(group,tower,stone,accent){
- const y=tower.h+.55,a=tower.exitAngle,rad=tower.rampRadius,inner=8.6,outer=rad+2.8,mid=(inner+outer)/2;
- // Raise only the connector above the coplanar stone disk and final wooden ramp tread.
- const bridgeLift=.12;
- tower.summitBridge={angle:a,inner,outer,halfWidth:2.7,lift:bridgeLift};
- const disk=cyl(tower.summitRadius,tower.summitRadius,.44,stone,group,0,y-.22,0,40);
- const bridge=box(outer-inner,.44,5.4,stone,group,Math.cos(a)*mid,y-.22+bridgeLift,Math.sin(a)*mid);bridge.rotation.y=-a;
- for(const side of [-1,1]){const edge=box(outer-inner,.12,.12,accent,group,Math.cos(a)*mid-Math.sin(a)*side*2.58,y+.06+bridgeLift,Math.sin(a)*mid+Math.cos(a)*side*2.58);edge.rotation.y=-a;}
- torus(8.25,.12,accent,group,0,y+.08,0).castShadow=false;
- for(let i=0;i<3;i++){const rr=rad-1.5-i*1.7,arrow=mesh(new T.ConeGeometry(.62,1.9,3),accent,group,Math.cos(a)*rr,y+.10+bridgeLift,Math.sin(a)*rr);arrow.rotation.order="YXZ";arrow.rotation.y=-a-Math.PI/2;arrow.rotation.x=Math.PI/2;arrow.castShadow=false;}
- const sign=new T.Sprite(new T.SpriteMaterial({map:landmarkSign("LAUNCH  ·  FOLLOW THE ARROWS",tower.c),transparent:false,alphaTest:.45,depthTest:true,depthWrite:true}));sign.position.set(0,y+7,0);sign.scale.set(12,2.5,1);group.add(sign);
-}
-function summitWalkHeight(tower,x,z){
- const dx=x-tower.x,dz=z-tower.z,b=tower.summitBridge;
- if(b){const c=Math.cos(b.angle),s=Math.sin(b.angle),along=dx*c+dz*s,across=-dx*s+dz*c;
- if(along>=b.inner-.12&&along<=b.outer+.12&&Math.abs(across)<=b.halfWidth)return tower.top+b.lift;}
- return Math.hypot(dx,dz)<=tower.summitRadius?tower.top:-Infinity;
-}
-// Match the rendered rectangular boards, including their start/end overhangs.
-function launchDeckContains(deck,x,z){
- const dx=x-deck.x,dz=z-deck.z;
- return Math.abs(dx*deck.c+dz*deck.s)<=deck.halfRadial+.12&&Math.abs(-dx*deck.s+dz*deck.c)<=deck.halfTangent+.12;
+for(const tower of launchTowers){
+ const pad=landmarkFoundation(tower.x,tower.z,16);tower.base=pad.top;
+ const depth=tower.base-pad.bottom;
+ cyl(10.6,11,depth,mats.stone,scene,tower.x,pad.bottom+depth/2,tower.z,32).castShadow=false;
+ const approach=tower.id?approachPlans[tower.id].flight.at(-1):[-106,-64];tower.startAngle=Math.atan2(approach[1]-tower.z,approach[0]-tower.x);
+ buildRedeployTower(tower);
 }
 function launchSurfaceReachable(top,feet,nextFeet,grounded){
  if(!Number.isFinite(top))return false;
- // Only step onto nearby treads, never snap up to the next revolution.
  if(grounded&&top>=feet-.75&&top<=feet+1.25)return true;
- // A fast fall can cross a tread between frames: sweep the vertical interval.
  return nextFeet<=feet&&feet>=top-.32&&nextFeet<=top+.18;
 }
 function launchTowerFloor(tower,x,z,feet,nextFeet,grounded){
- if(Math.hypot(x-tower.x,z-tower.z)>tower.rampRadius+4)return -Infinity;
- let floor=-Infinity;
- for(const deck of tower.rampDecks){
-  if(deck.y<=floor||!launchSurfaceReachable(deck.y,feet,nextFeet,grounded))continue;
-  if(launchDeckContains(deck,x,z))floor=deck.y;
- }
- const summit=summitWalkHeight(tower,x,z);
- if(launchSurfaceReachable(summit,feet,nextFeet,grounded))floor=Math.max(floor,summit);
+ const r=Math.hypot(x-tower.x,z-tower.z);let floor=-Infinity;
+ if(r<=10.65&&launchSurfaceReachable(tower.bottomY,feet,nextFeet,grounded))floor=tower.bottomY;
+ if(r>=tower.liftRadius-.1&&r<=tower.summitRadius+.08&&launchSurfaceReachable(tower.top,feet,nextFeet,grounded))floor=Math.max(floor,tower.top);
+ // Only the boarded player is carried by a moving platform; no phantom stair surfaces.
+ const deck=tower.base+tower.lift.position.y;
+ if(r<=tower.liftRadius+.08&&tower.returnProgress===null&&launchSurfaceReachable(deck,feet,nextFeet,grounded))floor=Math.max(floor,deck);
  return floor;
 }
-function buildOriginTower(tower){
- const g=new T.Group();g.position.set(tower.x,tower.base,tower.z);scene.add(g);
- const gold=new T.MeshStandardMaterial({color:0xffd589,emissive:0x9d6c23,emissiveIntensity:.34,metalness:.55,roughness:.35});
- const marble=new T.MeshStandardMaterial({color:0xe1d9c8,roughness:.55,metalness:.08});
- cyl(18,22,3.2,mats.stoneDark,g,0,1.4,0,24);
- cyl(14,16,2.2,marble,g,0,3.8,0,20);
- cyl(7.5,9.5,tower.h-6,mats.stoneDark,g,0,(tower.h-6)/2+5,0,20);
- for(let i=0;i<6;i++)cyl(9.2,9.2,1.1,gold,g,0,10+i*(tower.h-18)/5,0,18);
- buildSpiralRamp(g,tower,7.2,13.8,gold);
- buildSummit(g,tower,marble,gold);
- const beacon=mesh(new T.OctahedronGeometry(2.4),gold,g,0,tower.h+4.5,0);beacon.scale.y=1.6;
- const light=new T.PointLight(0xffd589,1.8,60,2);light.position.set(0,tower.h+5,0);g.add(light);
- tower.top=tower.base+tower.h+.55;
+const redeployHud=document.createElement("div");redeployHud.id="redeployHud";redeployHud.hidden=true;
+redeployHud.innerHTML='<small>REDEPLOY ELEVATOR</small><strong id="redeployStatus"></strong><div class="redeploy-track"><i id="redeployProgress"></i></div><span id="redeployHint"></span>';document.body.append(redeployHud);
+document.addEventListener("keydown",e=>{if(redeployRide){e.stopImmediatePropagation();if(e.key!=="Escape")e.preventDefault();}},true);
+function redeployUI(status,hint,progress){redeployHud.hidden=false;$("redeployStatus").textContent=status;$("redeployHint").textContent=hint;$("redeployProgress").style.width=Math.round(progress*100)+"%";}
+function canBoardRedeploy(tower,p,grounded){return tower.returnProgress===null&&grounded&&Math.hypot(p.x-tower.x,p.z-tower.z)<tower.liftRadius-1.0&&Math.abs(p.y-tower.bottomY)<.7;}
+function beginRedeploy(tower){
+ if(redeployRide||gliding||activeAdventure||activeBiomeTrial||rewardVault||originCinematic||busy)return false;
+ auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";clearGameKeys();
+ closeWorldMap();closeMerchant();setGameNav(false);for(const id of ["inventory","settingsPanel","questPanel"])$(id).classList.remove("open");
+ redeployRide={tower,elapsed:0,offset:new T.Vector3(player.position.x-tower.x,0,player.position.z-tower.z),cameraOffset:camera.position.clone().sub(player.position)};
+ // Save a stable ground-level return point, never mid-air elevator coordinates.
+ state.safePosition={x:tower.x+Math.cos(tower.startAngle)*10.2,z:tower.z+Math.sin(tower.startAngle)*10.2,yaw};
+ player.position.y=tower.bottomY;velocityY=0;onGround=true;
+ gameSound("milestone");redeployUI("ASCENDING","Glider deploys at the top",0);return true;
 }
-function buildStandardTower(tower){
- const g=new T.Group();g.position.set(tower.x,tower.base,tower.z);scene.add(g);
- const mat=new T.MeshStandardMaterial({color:tower.c,emissive:tower.c,emissiveIntensity:.35,metalness:.25,roughness:.45});
- cyl(8,10,tower.h,mats.stoneDark,g,0,tower.h/2,0,14);
- for(let i=0;i<5;i++)cyl(9,9,1.3,mat,g,0,9+i*(tower.h-16)/4,0,12);
- buildSpiralRamp(g,tower,6.5,13.2,mat);
- buildSummit(g,tower,mats.stone,mat);
- tower.top=tower.base+tower.h+.55;
+function updateRedeployReturns(dt){
+ for(const tower of launchTowers)if(tower.returnProgress!==null){
+  tower.returnProgress=Math.min(1,tower.returnProgress+dt/REDEPLOY_RETURN_SECONDS);tower.lift.position.y=redeployHeight(tower,1-tower.returnProgress)-tower.base;
+  if(tower.returnProgress>=1){tower.returnProgress=null;tower.lift.position.y=tower.bottomY-tower.base;}
+ }
 }
-for(const tower of launchTowers){
- const pad=landmarkFoundation(tower.x,tower.z,tower.name==="Origin"?21:16);
- tower.base=pad.top;const depth=tower.base-pad.bottom;
- // Remove the dark, wide exposed disk and duplicate terrain apron around redeploy towers.
- // Keep only a smaller buried structural footing under the tower core.
- const radius=tower.name==="Origin"?19.5:10.5;
- const footing=cyl(radius,radius+.3,depth,mats.stone,scene,tower.x,pad.bottom+depth/2-.1,tower.z,24);footing.castShadow=false;
- const startRadius=tower.name==="Origin"?13.8:13.2;
- const approach=tower.id?approachPlans[tower.id].flight.at(-1):[-106,-64];tower.startAngle=Math.atan2(approach[1]-tower.z,approach[0]-tower.x);
- for(let j=0;j<8;j++){const u=j/7,rr=startRadius+(1-u)*11,xx=tower.x+Math.cos(tower.startAngle)*rr,zz=tower.z+Math.sin(tower.startAngle)*rr;const surface=ground(xx,zz),top=surface*(1-u)+(tower.base+1.2)*u;const h=Math.max(.3,top-surface+.4);const step=box(1.9,h,5,mats.stone,scene,xx,top-h/2,zz);step.rotation.y=-tower.startAngle;step.castShadow=false;launchEntrances.push({x:xx,z:zz,y:top,angle:tower.startAngle});}
- if(tower.name==="Origin")buildOriginTower(tower);else buildStandardTower(tower);
- // Core is solid while ramp radius remains clear. Previously players
- // could walk straight through the entire 65–82-unit tower.
- registerCollider(tower.x,tower.z,tower.name==="Origin"?9.5:10,tower.base-ground(tower.x,tower.z)+tower.h-1.5);
- // Tall upper guard posts have collision too, never block the helix.
- tower.coreSolid=true;
+function checkRedeployBoard(){
+ if(gliding||activeAdventure||activeBiomeTrial||rewardVault||originCinematic||menuOpen||!$("merchantPanel").hidden||!mapWindow.hidden||["inventory","settingsPanel","questPanel"].some(id=>$(id).classList.contains("open"))){redeployHud.hidden=true;return false;}
+ const p=player.position,near=launchTowers.find(t=>Math.hypot(p.x-t.x,p.z-t.z)<18&&Math.abs(p.y-t.bottomY)<5);
+ if(!near){redeployHud.hidden=true;return false;}
+ if(canBoardRedeploy(near,p,onGround)&&performance.now()>glideReady&&!busy)return beginRedeploy(near);
+ redeployUI(near.returnProgress!==null?"LIFT RETURNING":"READY TO REDEPLOY",near.returnProgress!==null?"The platform will return shortly.":"Walk onto the centre platform.",near.returnProgress??0);return false;
+}
+function finishRedeploy(){
+ const ride=redeployRide;if(!ride)return;const tower=ride.tower;
+ tower.lift.position.y=tower.top-tower.base;tower.returnProgress=0;
+ redeployRide=null;redeployHud.hidden=true;clearGameKeys();player.position.set(tower.x,tower.top+3.3,tower.z);velocityY=0;
+ startGlide(tower.a,true);gameSound("discovery");showReward("REDEPLOYED","Glider ready · steer with your mouse or A/D","#bcecff");
+}
+function updateRedeployRide(dt,t){
+ const ride=redeployRide;if(!ride)return;const tower=ride.tower;ride.elapsed=Math.min(REDEPLOY_RIDE_SECONDS,ride.elapsed+dt);const progress=ride.elapsed/REDEPLOY_RIDE_SECONDS,y=redeployHeight(tower,progress);
+ tower.lift.position.y=y-tower.base;
+ const center=redeployEase(progress/.25);
+ player.position.set(tower.x+ride.offset.x*(1-center),y,tower.z+ride.offset.z*(1-center));velocityY=0;onGround=true;
+ const offset=ride.cameraOffset.clone().lerp(new T.Vector3(Math.sin(tower.startAngle)*13,6,Math.cos(tower.startAngle)*13),redeployEase(progress*2));
+ camera.position.copy(player.position).add(offset);camera.lookAt(player.position.x,y+2.2,player.position.z);skySphere.position.copy(camera.position);
+ updateDayNight(dt);setWorldUniformTime(skyDomeMaterial,t,'sky');animatePlayerAura(t,dt,false,true,false);redeployUI("ASCENDING",Math.round(y-tower.bottomY)+" / "+Math.round(tower.top-tower.bottomY)+" m · Glider deploys automatically",progress);
+ renderer.render(scene,camera);
+ if(progress>=1)finishRedeploy();
 }
 let gliding=false,glideReady=0,glideBank=0;
 const glideVel=new T.Vector3();
@@ -4950,7 +4966,7 @@ const mapCtx=mapPanel.getContext("2d");let mapBiomeCache=null;
 function updateMapCycle(){if(mapWindow.hidden)return;const c=cycleAt((Date.now()-cycleStart)/1000),panel=$("mapCycle"),kind=String(c.isNight);if(panel.dataset.night!==kind){panel.dataset.night=kind;panel.querySelector("svg").outerHTML=uiIcon(c.isNight?"moon":"sun");}$("mapCycleLabel").textContent=c.isNight?"Nighttime":"Daytime";$("mapCycleRemaining").textContent=Math.floor(c.remaining/60)+":"+String(c.remaining%60).padStart(2,"0")+" left";$("mapCycleTrack").firstElementChild.style.width=(100*(1-c.fraction))+"%";}
 function closeWorldMap(){mapPanel.style.display="none";mapWindow.hidden=true;}
 function toggleWorldMap(){
- if(rewardVault)return;
+ if(rewardVault||redeployRide)return;
  if(!mapWindow.hidden){closeWorldMap();return;}
  if(menuOpen)return;
  closeMerchant();for(const id of ["inventory","settingsPanel","questPanel"])$(id).classList.remove("open");
@@ -6658,6 +6674,7 @@ function refreshTravelControls(){
  const quick=$("quickRespawn");quick.disabled=!!reason;quick.textContent=state.travelUnlocked?(home?"FRONTIER":"ORIGIN"):"TRAVEL LOCKED";
 }
 function useFastTravel(){
+ if(redeployRide)return;
  const reason=travelStatus();if(reason){showReward("FAST TRAVEL",reason);return;}
  const home=player.position.z<-420;
  state.travelReadyAt=Date.now()+TRAVEL_COOLDOWN;
@@ -6773,11 +6790,11 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
  let lastShopTick=0,lastProjectCount=Object.keys(state.owned).length,lastPositionSave=0,perfCount=0,perfStarted=performance.now();
 function safeSaveFloor(x,z){return Math.max(ground(x,z),gradedWalkHeight(x,z),roadWalkHeight(x,z),waystationWalkHeight(x,z),hubWalkHeight(x,z),gameArenaWalkHeight(x,z),forestSanctuaryFloor(x,z),desertWalkHeight(x,z));}
 function safeSavePoint(x,z){if(!worldWalkable(x,z)||isRiverWater(x,z)&&!bridgeAt(x,z))return null;const y=safeSaveFloor(x,z);return Number.isFinite(y)&&canStand(x,z,y+.4)?y:null;}
-function rememberSafePosition(){if(!worldReady||!enteredProfile||gliding||activeAdventure||activeBiomeTrial||rewardVault||!onGround)return;const {x,y,z}=player.position,floor=safeSavePoint(x,z);if(floor!==null&&Math.abs(y-floor)<2)state.safePosition={x,z,yaw};}
+function rememberSafePosition(){if(!worldReady||!enteredProfile||gliding||activeAdventure||activeBiomeTrial||rewardVault||redeployRide||!onGround)return;const {x,y,z}=player.position,floor=safeSavePoint(x,z);if(floor!==null&&Math.abs(y-floor)<2)state.safePosition={x,z,yaw};}
 function restoreSafePosition(){const p=state.safePosition;if(!p)return;const floor=safeSavePoint(p.x,p.z);if(floor===null)return;player.position.set(p.x,floor+.1,p.z);yaw=p.yaw;velocityY=0;onGround=false;wasInOrigin=p.z<-420;}
 let pendingRenderScale=null,slowPerfWindows=0,fastPerfWindows=0;function updatePerfReadout(now){if(now-perfStarted<1000){perfCount++;return;}const fps=perfCount*1000/(now-perfStarted);if(now-perfStarted>2000){slowPerfWindows=fastPerfWindows=0;}else{slowPerfWindows=fps<27?slowPerfWindows+1:0;fastPerfWindows=fps>50?fastPerfWindows+1:0;const maxScale=Math.min(devicePixelRatio,hudPrefs.performance?.85:lowPowerDevice?1:1.18),minScale=Math.min(maxScale,.68);if(slowPerfWindows>=3&&renderScale>minScale+.025){pendingRenderScale=Math.max(minScale,renderScale-.10);slowPerfWindows=0;}else if(fastPerfWindows>=10&&renderScale<maxScale-.025){pendingRenderScale=Math.min(maxScale,renderScale+.05);fastPerfWindows=0;}}const node=$("performanceReadout");if(!node.hidden){const info=renderer.info;node.textContent=Math.round(perfCount*1000/(now-perfStarted))+" FPS\n"+info.render.calls.toLocaleString()+" draw calls · "+Math.round(renderScale*100)+"% render scale\n"+info.render.triangles.toLocaleString()+" triangles\n"+info.memory.geometries+" geometries · "+info.memory.textures+" textures";}perfStarted=now;perfCount=0;}
 window.addEventListener("pagehide",()=>{if(enteredProfile)save();});
-function auraSuppressed(){return !!(activeAdventure||activeBiomeTrial||rewardVault||originCinematic);}
+function auraSuppressed(){return !!(activeAdventure||activeBiomeTrial||rewardVault||originCinematic||redeployRide);}
 function animatePlayerAura(t,dt,moving,onGround,gliding){
     let stride = moving&&onGround ? Math.sin(t * ((sprintToggle||keys.ShiftLeft||keys.ShiftRight) ? 16.5 : 10.5)) * .65 : 0;
     updateAuraPose(t,dt,moving,onGround,gliding,stride);
@@ -6937,6 +6954,9 @@ function finishWorldLoading(){
     }
     const dt=Math.min(clock.getDelta(),.10),t=clock.elapsedTime;
     if(originCinematic){updateOriginCinematic(dt,t);return;}
+    if(redeployRide){updateRedeployRide(dt,t);return;}
+    updateRedeployReturns(dt);
+    if(checkRedeployBoard()){updateRedeployRide(dt,t);return;}
     if(mpPanelOpen()){clock.getDelta();return;}
     if(frameN%8===0||frameN===0){viewAltitude=Math.max(0,player.position.y-ground(player.position.x,player.position.z));highView=highView?viewAltitude>32:viewAltitude>46;const far=farGroundcover?viewAltitude>58:viewAltitude>76;if(far!==farGroundcover){farGroundcover=far;for(const m of altitudeGroundcover)m.visible=!far;}}
     updateGuideLayout();
@@ -6987,16 +7007,7 @@ function finishWorldLoading(){
         let angle = Math.atan2(-dx, -dz);
         player.rotation.y += Math.atan2(Math.sin(angle - player.rotation.y), Math.cos(angle - player.rotation.y)) * Math.min(1, dt * 12)
     }
-    // Towers launch automatically; G also deploys the glider after a high jump.
-    if(!gliding&&!activeAdventure&&performance.now()>glideReady){
-      for(const tw of launchTowers){
-        if(onGround&&Math.hypot(player.position.x-tw.x,player.position.z-tw.z)<7.5&&Math.abs(player.position.y-tw.top)<.8){
-          startGlide(tw.a,true);
-          player.position.y=Math.max(player.position.y,tw.top+3.3);
-          break;
-        }
-      }
-    }
+    // Elevator ascent handles automatic glider launch; G still deploys manually.
     if(keys.KeyG&&!activeAdventure&&!glideKeyLatch&&!gliding&&performance.now()>glideReady&&
        player.position.y-ground(player.position.x,player.position.z)>13&&velocityY<4){
       startGlide(player.rotation.y,false);
@@ -7082,7 +7093,7 @@ function finishWorldLoading(){
     // The plaza and the broad staircase are real walkable collision surfaces.
     floor=Math.max(floor,hubWalkHeight(player.position.x,player.position.z));
     floor=Math.max(floor,gameArenaWalkHeight(player.position.x,player.position.z),forestSanctuaryFloor(player.position.x,player.position.z),desertWalkHeight(player.position.x,player.position.z));
-    // Launch tower floors are the actual boards, entrance treads and summit.
+    // Redeploy lifts, entrance treads and summit platforms.
     // Sweep falling feet to avoid tunneling through them on a slow Chromebook.
     {
       const px=player.position.x,pz=player.position.z,feet=player.position.y;
@@ -7091,7 +7102,7 @@ function finishWorldLoading(){
       for(const entry of launchEntrances){
         if(!launchSurfaceReachable(entry.y,feet,nextFeet,standing))continue;
         const dx=px-entry.x,dz=pz-entry.z,c=Math.cos(entry.angle),s=Math.sin(entry.angle);
-        if(Math.abs(dx*c+dz*s)<=1.07&&Math.abs(-dx*s+dz*c)<=2.62)floor=Math.max(floor,entry.y);
+        if(Math.abs(dx*c+dz*s)<=.85&&Math.abs(-dx*s+dz*c)<=3.12)floor=Math.max(floor,entry.y);
       }
       for(const tw of launchTowers)floor=Math.max(floor,launchTowerFloor(tw,px,pz,feet,nextFeet,standing));
     }
@@ -7289,7 +7300,7 @@ function refreshJourney(){
  $("questClaim").textContent=completed?"Origin restored":"Restore the Origin";
 }
 function toggleJourney(){
- if(rewardVault)return;
+ if(rewardVault||redeployRide)return;
  if(questPanel.classList.contains("open")){questPanel.classList.remove("open");return;}
  closeMerchant();closeWorldMap();$("inventory").classList.remove("open");$("settingsPanel").classList.remove("open");
  for(const k of Object.keys(keys))keys[k]=false;
@@ -7586,6 +7597,7 @@ function playStoreEntrance(tab){
  setTimeout(()=>panel.classList.remove("store-arrival"),950);
 }
 function openMerchant(tab){
+ if(redeployRide)return;
  if(tab==="architect"&&!state.journey.completed){showReward("CUSTOMIZATION LOCKED","Recover the six shards and restore the Origin first.","#c8b4ff");return;}
  if(originCinematic||menuOpen||activeAdventure||activeBiomeTrial||rewardVault||gliding)return;if(tab!=="architect"&&(Math.hypot(player.position.x+(tab==="shop"?61.5:-61.5),player.position.z-ORIGIN_Z+9.36)>=19||gliding||activeAdventure))return;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";merchantTab=tab;setGameNav(false);document.body.classList.toggle("customization-open",tab==="architect");closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();$("merchantPanel").hidden=false;document.body.classList.add("store-open");renderMerchant();$("merchantPanel").querySelector(".store-content").scrollTop=0;playStoreEntrance(tab);updateTutorial(tab==="architect"?"customization":tab);
 }
@@ -7656,7 +7668,7 @@ function updateTitleStats(){
 }
 function clearGameKeys(){for(const k of Object.keys(keys))keys[k]=false;jumpBufferUntil=0;}
 function showMainMenu(){
- if(originCinematic)return;
+ if(originCinematic||redeployRide)return;
  if(rewardVault){leaveRewardVault(true);return;}
  if(activeAdventure)giveUpAdventure();
  setGameNav(false);
