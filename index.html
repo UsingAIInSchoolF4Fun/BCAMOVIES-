@@ -1821,6 +1821,19 @@ body>#movies{border-color:#bb77ff9c!important;box-shadow:0 0 30px #8b5cf630,0 20
  setInterval(tick,200);tick();
 })();
 </script>
+<script id="bca-game-analytics-v1">
+(function(){
+ const games={"infinity-rng":"Infinity RNG","bunker-survival":"Bunker Survival","void-crew":"Void Crew","impostor.html":"Impostor","mog-off.html":"Mog Off"};
+ document.addEventListener("click",e=>{
+  const a=e.target.closest?.(".bca-game-link,#bca-infinity-launch-play");if(!a)return;
+  const href=a.getAttribute("href")||"",game=Object.entries(games).find(([key])=>href.includes(key))?.[1];if(!game)return;
+  try{if(typeof bcaPresenceChannel==="undefined"||!bcaPresenceChannel)return;
+   const event_id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+   Promise.resolve(bcaPresenceChannel.send({type:"broadcast",event:"bca-game-open-v1",payload:{game,event_id}})).catch(()=>{});
+  }catch(e){}
+ },true);
+})();
+</script>
 <script id="infinity-menu-tile-renderer">
 (function(){
  const menu=document.getElementById("infinityMenuTile");
