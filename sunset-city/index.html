@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0a192a"><title>SUNSET CITY V12.0 — THE COMPOUND</title>
+<meta name="theme-color" content="#0a192a"><title>SUNSET CITY V13.0 — THE COMPOUND</title>
 <style>
 :root{--ink:#0c1a2b;--panel:#101f30f2;--line:#ffffff29;--cyan:#63e6e5;--orange:#ffb36b;--muted:#a8bbc9;--green:#89f4ac}
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#081b2b;color:#fff;font-family:Inter,Arial,Helvetica,sans-serif;user-select:none;touch-action:none}
@@ -138,7 +138,7 @@ body.inLobby #mobile .nitro,body.inLobby #mobile .drift{display:none}
 <body>
 <canvas id="game" aria-label="3D third-person police chase driving game"></canvas><div id="tint"></div>
 <div id="hud">
-  <div class="hudTop"><div class="brand">SUNSET <b>CITY</b><small>ISLAND PURSUIT // V12.0 THE COMPOUND</small></div><div class="hudMid">
+  <div class="hudTop"><div class="brand">SUNSET <b>CITY</b><small>ISLAND PURSUIT // V13.0 THE COMPOUND</small></div><div class="hudMid">
    <div class="pill"><label>SURVIVAL</label><strong id="survive">00:00</strong></div><div class="pill cash"><label>RUN EARNINGS</label><strong id="earn">$0</strong></div><div class="pill heat"><label id="heatLabel">LEVEL 1 · 1 COP</label><strong id="stars">★☆☆☆☆</strong></div></div></div>
   <div id="hudLeft"><div class="meter"><div class="meterhead"><span>CAR INTEGRITY</span><span id="healthText">100%</span></div><div class="track"><div class="fill" id="healthbar"></div></div></div><div class="meter"><div class="meterhead"><span>NITRO</span><span id="boostText">100%</span></div><div class="track"><div class="fill boost" id="boostbar"></div></div></div><div class="tips"><b>W/S</b> accelerate / brake<br><b>A/D</b> steer &nbsp; <b>SHIFT</b> boost<br><b>SPACE</b> handbrake drift<br><b>ESC</b> pause<br><b>M</b> map · <b>C</b> camera · <b>R</b> recover · <b>V</b> sound<br><b>MOUNTAINS</b> earn ridge bonuses<br><b>OCEAN</b> ends your run</div></div>
   <button id="escapeBtn" type="button">Ⅱ PAUSE</button>
@@ -148,7 +148,7 @@ body.inLobby #mobile .nitro,body.inLobby #mobile .drift{display:none}
 <div id="mobile"><button class="touch steerL" data-key="a">◀</button><button class="touch steerR" data-key="d">▶</button><button class="touch accel" data-key="w">▲</button><button class="touch brake" data-key="s">▼</button><button class="touch nitro" data-key="shift">NITRO</button><button class="touch drift" data-key=" ">DRIFT</button></div>
 
 <div id="lobbyHUD" aria-label="Sunset City garage lobby">
- <div class="lobbyTop"><div class="lobbyBrand">SUNSET <b>CITY</b><small>THE COMPOUND // V12.0</small></div><div class="lobbyStats"><div><small>BANK</small><strong id="lobbyMoney">$0</strong></div><div><small>BEST CHASE</small><strong id="lobbyBest">00:00</strong></div></div></div>
+ <div class="lobbyTop"><div class="lobbyBrand">SUNSET <b>CITY</b><small>THE COMPOUND // V13.0</small></div><div class="lobbyStats"><div><small>BANK</small><strong id="lobbyMoney">$0</strong></div><div><small>BEST CHASE</small><strong id="lobbyBest">00:00</strong></div></div></div>
  <div id="lobbyMarkers"></div><div id="lobbyCross"></div><div id="lobbyPrompt" hidden></div>
  <div id="lobbyHint"><b>WASD</b> Walk &nbsp; <b>E</b> Interact<br>Click the floor to enable mouse look<br>Arrow keys also turn / move</div><button id="lobbyInteract" type="button">USE</button>
 </div>
@@ -182,9 +182,9 @@ let mode='home',paused=false,keys={},now=0,last=0,runningSeconds=0,earned=0,comb
 let car=null,cops=[],traffic=[],particles=[],pickups=[],skidMarks=[],camera={x:0,y:0,zoom:1};let runInfo={nearMisses:0,drifts:0,rammed:0,trails:0};
 const view={w:innerWidth,h:innerHeight,dpr:1};
 function resize(){view.dpr=Math.min(1.25,window.devicePixelRatio||1);view.w=innerWidth;view.h=innerHeight;let w=Math.round(view.w*view.dpr),h=Math.round(view.h*view.dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;if(webgl)webgl.viewport(0,0,w,h);} }
-const CITY_COMPACT=1.18; // Preserve island footprint and saved player/world coordinates.
+const CITY_COMPACT=1.85; // Larger island with unchanged vehicle and lane widths.
 const ROAD_SCALE=1.72, WILDERNESS_SCALE=1.40, MOUNTAIN_HEIGHT_SCALE=1.27, NPC_SCALE=.76;
-const STATIC={canvas:null,bounds:{minX:-1750,minY:-1350,maxX:1750,maxY:1350},scale:1};
+const STATIC={canvas:null,bounds:{minX:-2650,minY:-2050,maxX:2650,maxY:2050},scale:1};
 let roads=[],roadSamples=[],structures=[],trees=[],streetProps=[],parkingLots=[];
 const OBSTACLE_CELL=64,obstacleGrid=new Map();
 const landmarks=[
@@ -582,8 +582,8 @@ function curveRoad(id,points,width,style){
  const control=points.map(p=>({x:p[0]*CITY_COMPACT,y:p[1]*CITY_COMPACT})),ps=[];
  for(let i=0;i<control.length-1;i++){
   const a=control[i],b=control[i+1],prev=control[Math.max(0,i-1)],next=control[Math.min(control.length-1,i+2)];
-  const length=Math.hypot(b.x-a.x,b.y-a.y),steps=Math.max(7,Math.min(34,Math.ceil(length/9)));
-  function tangent(x,y){const n=Math.hypot(x,y)||1,strength=length*.50;return {x:x/n*strength,y:y/n*strength};}
+  const length=Math.hypot(b.x-a.x,b.y-a.y),steps=Math.max(7,Math.min(100,Math.ceil(length/10)));
+  function tangent(x,y){const n=Math.hypot(x,y)||1,strength=length*.72;return {x:x/n*strength,y:y/n*strength};}
   const m0=tangent(b.x-prev.x,b.y-prev.y),m1=tangent(next.x-a.x,next.y-a.y);
   for(let j=0;j<steps;j++){
    const t=j/steps,t2=t*t,t3=t2*t;
@@ -595,7 +595,7 @@ function curveRoad(id,points,width,style){
  ps.push(control.at(-1));
  makeRoad(id,ps,width,style);
 }
-function ringRoad(id,cx,cy,rx,ry,w=30,style='boulevard'){cx*=CITY_COMPACT;cy*=CITY_COMPACT;rx*=CITY_COMPACT;ry*=CITY_COMPACT;const pts=[];for(let i=0;i<=170;i++){let a=TAU*i/170;pts.push({x:cx+Math.cos(a)*rx,y:cy+Math.sin(a)*ry})}makeRoad(id,pts,w,style)}
+function ringRoad(id,cx,cy,rx,ry,w=30,style='boulevard'){cx*=CITY_COMPACT;cy*=CITY_COMPACT;rx*=CITY_COMPACT;ry*=CITY_COMPACT;const pts=[];for(let i=0;i<=192;i++){let a=TAU*i/192;pts.push({x:cx+Math.cos(a)*rx,y:cy+Math.sin(a)*ry})}makeRoad(id,pts,w,style)}
 function nearestRoad(x,y){const r=roadSurfaceAt(x,y);return r?r.edge:1e9;}
 function roadsNear(x,y,max=20){return nearestRoad(x,y)<max;}
 function roadCrossesLot(x,y,w,h,rot,gap=13){
@@ -674,31 +674,25 @@ function addLandmark(x,y,w,h,rot=0,kind='office',zone=null){
 function insideBuilding(x,y,r=0){for(const b of structures){if(Math.hypot(x-b.x,y-b.y)>b.rad+r)continue;let cs=Math.cos(b.rot),sn=Math.sin(b.rot),dx=x-b.x,dy=y-b.y;let lx=dx*cs+dy*sn,ly=-dx*sn+dy*cs,ax=Math.abs(lx)-b.w*.5,ay=Math.abs(ly)-b.h*.5;if(Math.max(ax,ay)<r&&Math.hypot(Math.max(0,ax),Math.max(0,ay))<r+0.1)return true}return false}
 function buildWorld(){
   roads=[];roadSamples=[];structures=[];trees=[];streetProps=[];parkingLots=[];
-  // Every mountain road connects to a readable valley network rather than a sprawling square grid.
+  // Deliberate planar road network with long drives and clear junctions.
+  const belt=(deg)=>[735*Math.cos(deg*Math.PI/180),578*Math.sin(deg*Math.PI/180)];
+  const west=[-735,0],east=[735,0],north=[0,-578],south=[0,578],village=[45,120],westJ=[-230,120],eastJ=[280,120],southJ=[55,260];
   ringRoad('SCENIC COAST BELT',0,0,735,578,28,'coastal');
-  ringRoad('SUNSET VILLAGE LOOP',35,120,205,144,28,'boulevard');
-  ringRoad('VILLAGE CENTRAL CIRCLE',45,120,60,50,24,'roundabout');
-  curveRoad('MAIN STREET',[[-175,115],[-80,119],[45,120],[155,118],[260,120]],28,'urban');
-  curveRoad('PINE STREET',[[42,-60],[46,50],[45,120],[52,225],[45,260]],26,'urban');
-  curveRoad('RIVER ROAD',[[-240,290],[-190,275],[-155,245],[-85,176],[25,212],[130,195],[230,205]],24,'rural');
-  curveRoad('COVE VILLAGE ACCESS',[[-510,375],[-465,300],[-395,275],[-320,280],[-240,290]],21,'rural');
-  curveRoad('BAYFRONT CONNECTOR',[[230,205],[340,220],[435,270],[510,360],[635,410],[730,480]],24,'rural');
-  curveRoad('AIRSTRIP CONNECTOR',[[260,120],[365,35],[490,-75],[635,-150],[705,-195]],24,'rural');
-  curveRoad('CLOUD PEAK SWITCHBACK',[[-190,85],[-310,-60],[-450,-170],[-575,-160],[-650,-275],[-515,-325],[-390,-300],[-430,-455],[-600,-515],[-710,-415]],21,'mountain');
-  curveRoad('EAGLE RIDGE PASS',[[260,105],[355,-40],[495,-155],[605,-275],[510,-360],[320,-370],[260,-500],[380,-585],[560,-570]],22,'mountain');
-  curveRoad('PINE CREST TRAIL',[[-265,280],[-360,350],[-510,375],[-595,460],[-470,515],[-295,470],[-220,590],[-155,592],[-110,570]],20,'mountain');
-  curveRoad('CANYON LOOP',[[340,220],[435,150],[540,238],[610,365],[535,470],[380,425],[280,535],[455,620],[610,570],[730,480]],21,'mountain');
-  curveRoad('HIGHLAND CUT-THROUGH',[[-390,-300],[-295,-265],[-215,-245],[-60,-350],[70,-475],[210,-420],[320,-370]],22,'mountain');
-  curveRoad('WEST VALLEY ROAD',[[-710,-415],[-690,-255],[-675,-90],[-625,60],[-525,145],[-435,285],[-425,390]],22,'rural');
-  curveRoad('EAST CLIFF ROAD',[[560,-570],[650,-555],[700,-510],[795,-320],[805,-80],[770,145],[730,480]],23,'coastal');
-  // Deliberate mountain shortcuts: narrow dirt corridors with carved grades.
-  // The surrounding ungraded mountains are not unrestricted driving surfaces.
-  curveRoad('TIMBER LOGGING TRACK',[[-270,310],[-205,375],[-190,425],[-260,470],[-295,470]],14,'trail');
-  curveRoad('CLOUD QUARRY CUT',[[-155,245],[-185,146],[-243,93],[-280,22],[-310,-60]],15,'trail');
-  curveRoad('EAGLE FOREST TRACK',[[365,35],[410,-43],[458,-100],[475,-145],[495,-155]],14,'trail');
-  curveRoad('CANYON RANGER TRACK',[[230,205],[292,260],[347,322],[366,388],[380,425]],13,'trail');
-
-  curveRoad('COMPOUND DRIVE',[[-735,0],[-770,12],[-805,35],[-825,50],[-855,65]],25,'rural');
+  curveRoad('WEST VALLEY ROAD',[west,[-575,20],[-410,62],westJ],25,'rural');
+  curveRoad('MAIN STREET',[westJ,[-90,120],village,[155,120],eastJ],28,'urban');
+  curveRoad('EAST COAST CONNECTOR',[eastJ,[425,105],[580,50],east],25,'rural');
+  curveRoad('CLOUD PEAK PASS',[westJ,[-320,-60],[-470,-120],[-390,-240],[-500,-300],belt(-135)],23,'mountain');
+  curveRoad('HIGHLAND HIGHWAY',[village,[60,-60],[-40,-220],[70,-380],north],24,'mountain');
+  curveRoad('EAGLE RIDGE PASS',[eastJ,[360,-20],[450,-120],[360,-250],[490,-325],belt(-45)],23,'mountain');
+  curveRoad('SOUTH VALLEY ROAD',[village,southJ,[30,420],south],25,'rural');
+  curveRoad('TIMBER COVE ROAD',[westJ,[-260,290],[-360,350],belt(135)],22,'rural');
+  curveRoad('BAYFRONT ROAD',[eastJ,[340,220],[435,270],belt(45)],23,'rural');
+  curveRoad('AIRSTRIP CONNECTOR',[[580,50],[645,-70],[650,-180],belt(-22.5)],23,'rural');
+  curveRoad('TIMBER LOGGING TRACK',[[-360,350],[-230,430],[-100,340],southJ],14,'trail');
+  curveRoad('CLOUD QUARRY CUT',[[-390,-240],[-265,-300],[-160,-270],[-40,-220]],14,'trail');
+  curveRoad('EAGLE FOREST TRACK',[[70,-380],[185,-440],[260,-340],[360,-250]],14,'trail');
+  curveRoad('CANYON RANGER TRACK',[[340,220],[235,345],[130,350],southJ],14,'trail');
+  curveRoad('COMPOUND DRIVE',[west,[-770,12],[-805,35],[-825,50],[-855,65]],25,'rural');
   rebuildRoadGrid();buildRoadJunctions();buildRoadGuards();
   addLandmark(-825*CITY_COMPACT,-20*CITY_COMPACT,45,32,0,'warehouse',DISTRICTS[1]);
   addLandmark(-865*CITY_COMPACT,10*CITY_COMPACT,28,22,0,'villa',DISTRICTS[1]); // Grade, join and guard mountain roads before scenery.
@@ -737,7 +731,7 @@ function buildWorld(){
     addBuilding(px,py,w,h,(hash(id+81)-.5)*.24,kind,zone);
   }
   // The majority of the scenery is highland forests.
-  for(let i=0;i<1740;i++){
+  for(let i=0;i<2800;i++){
     const x=(hash(i+213)*2-1)*1320*CITY_COMPACT,y=(hash(i+723)*2-1)*970*CITY_COMPACT;
     const shore=coastDistance(x,y),elev=terrainHeight(x,y);
     if(shore<38||insideBuilding(x,y,10)||roadsNear(x,y,27))continue;
@@ -746,7 +740,7 @@ function buildWorld(){
     const kind=shore<95?'palm':elev>105?'fir':hash(i+33)>.53?'pine':hash(i+57)>.42?'cypress':'oak';
     trees.push({x,y,s:.6+hash(i+119)*1.05,kind});
   }
-  for(let i=0;i<250;i++){
+  for(let i=0;i<360;i++){
     const x=(hash(i+1841)*2-1)*950*CITY_COMPACT,y=(hash(i+7221)*2-1)*700*CITY_COMPACT;
     if(coastDistance(x,y)<48||terrainHeight(x,y)<42||roadsNear(x,y,29)||insideBuilding(x,y,12))continue;
     trees.push({x,y,s:.75+hash(i+310)*1.3,kind:'rock'});
@@ -826,13 +820,13 @@ function drawBuilding(g,b){
  g.restore();
 }
 function drawWorldBase(){
- const wc=document.createElement('canvas'),scale=1.04,W=Math.ceil((STATIC.bounds.maxX-STATIC.bounds.minX)*scale),H=Math.ceil((STATIC.bounds.maxY-STATIC.bounds.minY)*scale);wc.width=W;wc.height=H;const g=wc.getContext('2d',{alpha:false});
+ const wc=document.createElement('canvas'),scale=.65,W=Math.ceil((STATIC.bounds.maxX-STATIC.bounds.minX)*scale),H=Math.ceil((STATIC.bounds.maxY-STATIC.bounds.minY)*scale);wc.width=W;wc.height=H;const g=wc.getContext('2d',{alpha:false});
  g.setTransform(scale,0,0,scale,-STATIC.bounds.minX*scale,-STATIC.bounds.minY*scale);
  g.fillStyle='#1b607c';g.fillRect(STATIC.bounds.minX,STATIC.bounds.minY,W/scale,H/scale);
  // Waves and ocean currents
  g.lineWidth=1.35;for(let row=-1100;row<1100;row+=33)for(let col=-1260;col<1260;col+=46){let h=hash(row*17+col*3),x=col+h*17,y=row+hash(col*11+row)*13;g.strokeStyle=h>.45?'#96e2e01d':'#83d1ea16';g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+9,y-3,x+18,y);g.stroke();}
  pathIsland(g,0);g.fillStyle='#d7bd90';g.shadowBlur=23;g.shadowColor='#f7e1b48c';g.fill();g.shadowBlur=0;
- g.save();pathIsland(g,24);g.clip();g.fillStyle='#4d735e';g.fillRect(-1200,-1000,2400,2000);
+ g.save();pathIsland(g,24);g.clip();g.fillStyle='#4d735e';g.fillRect(-2650,-2050,5300,4100);
  // Ground color zoning
  for(const d of DISTRICTS){const gr=g.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r*1.55);gr.addColorStop(0,d.name==='HARBOR WORKS'?'#78856b':d.name==='NEON QUARTER'?'#5c7772':d.name==='GOLD COAST'?'#95a280':'#699579');gr.addColorStop(1,'#60866f00');g.fillStyle=gr;g.fillRect(d.x-d.r*1.6,d.y-d.r*1.6,d.r*3.2,d.r*3.2)}
  // Terrain contours, visible on the atlas when WebGL is unavailable.
@@ -878,7 +872,7 @@ function drawWorldBase(){
  pathIsland(g,0);g.strokeStyle='#d4eff7c3';g.lineWidth=4;g.stroke();pathIsland(g,16);g.strokeStyle='#f9e5b39b';g.lineWidth=2;g.stroke();
  STATIC.canvas=wc;STATIC.scale=scale;
 }
-function randomRoadSample(x=0,y=0,minD=120,maxD=1000){let choices=[];for(let j=0;j<80;j++){const p=roadSamples[Math.floor(Math.random()*roadSamples.length)],d=Math.hypot(p.x-x,p.y-y);if(d>minD&&d<maxD&&coastDistance(p.x,p.y)>35)choices.push(p)}return choices.length?choices[Math.floor(Math.random()*choices.length)]:roadSamples[Math.floor(Math.random()*roadSamples.length)]}
+function randomRoadSample(x=0,y=0,minD=120,maxD=1000){const lo=minD*minD,hi=maxD*maxD,choices=roadSamples.filter(p=>{const d=(p.x-x)**2+(p.y-y)**2;return d>=lo&&d<=hi&&coastDistance(p.x,p.y)>35;});return choices.length?choices[Math.floor(Math.random()*choices.length)]:null;}
 // Lightweight procedural driving audio. Starts only from the Play click
 // (browser user gesture), and is safe on school devices without Web Audio.
 let sound=null,soundMuted=false;
@@ -928,7 +922,7 @@ function impactAudio(strength){
  }catch(e){}
 }
 function showBanner(title,desc,duration=1.8){$('bannerTitle').textContent=title;$('bannerDesc').textContent=desc;$('runbanner').classList.add('show');bannerEnd=now+duration}
-function carStats(c){return {maxSpeed:c.speed*PLAYER_SPEED_SCALE*(1+save.upgrades.engine*.063),accel:c.accel*.88*(1+save.upgrades.engine*.078),turn:c.turn*.94,health:c.armor*(1+save.upgrades.armor*.20),boost:c.boost*(1+save.upgrades.nitro*.22),grip:c.grip,offroad:Math.max(.82,c.offroad),brake:c.brake,turbo:c.turbo}}
+function carStats(c){return {maxSpeed:c.speed*PLAYER_SPEED_SCALE*(1+save.upgrades.engine*.063),accel:c.accel*.48*(1+save.upgrades.engine*.078),turn:c.turn*.84,health:c.armor*(1+save.upgrades.armor*.20),boost:c.boost*(1+save.upgrades.nitro*.22),grip:c.grip,offroad:Math.max(.82,c.offroad),brake:c.brake,turbo:c.turbo}}
 function spawnPlayer(){
  let template=CARS.find(c=>c.id===save.selected)||CARS[0],s=carStats(template);
  // Spawn directly on Main Street, pointing along the asphalt rather than into a forest.
@@ -952,11 +946,11 @@ function roadLanePoint(v,index){
 // limited only for rendering performance: later levels become more aggressive,
 // more numerous up to the active pool, and more damaging instead of slowing down.
 const HEAT_SECONDS=30, MAX_ACTIVE_COPS=18;
-const PLAYER_CAR_SCALE=.67, PLAYER_SPEED_SCALE=.74;
+const PLAYER_CAR_SCALE=.67, PLAYER_SPEED_SCALE=.49;
 function heatLevelAt(seconds){return 1+Math.floor(Math.max(0,seconds)/HEAT_SECONDS);}
 function maxCopsAt(level){return Math.min(MAX_ACTIVE_COPS,Math.max(1,level));}
-function copTopSpeed(level,heavy=false){return Math.max(55,78+(level-1)*13+Math.max(0,level-12)*2.5-(heavy?15:0));}
-function copAcceleration(level,heavy=false){return (heavy?.80:1)*(50+(level-1)*7);}
+function copTopSpeed(level,heavy=false){return Math.max(33,45+(level-1)*8+Math.max(0,level-12)*1.4-(heavy?9:0));}
+function copAcceleration(level,heavy=false){return (heavy?.80:1)*(29+(level-1)*4);}
 function copAggression(level){return 1+Math.max(0,level-5)*.055;}
 function spawnCop(){
  if(!car)return;
@@ -980,7 +974,7 @@ function spawnTraffic(n=17){
   if(!road||road.points.length<8)continue;
   const dir=Math.random()<.5?1:-1,idx=Math.floor(rand(2,road.points.length-3));
   const v={road:road.id,roadRef:road,pathIndex:idx,dir,lane:dir*road.width*.20,
-   x:0,y:0,a:0,speed:0,cruise:rand(49,76),color:palette[k%palette.length],
+   x:0,y:0,a:0,speed:0,cruise:rand(27,43),color:palette[k%palette.length],
    near:false,hitCooldown:0,knockVX:0,knockVY:0,stun:0,wait:0,shape:['sedan','hatch','muscle','armored'][k%4]};
   const q=roadLanePoint(v,idx),dest=roadLanePoint(v,idx+dir);
   v.x=q.x;v.y=q.y;v.a=Math.atan2(dest.x-q.x,-(dest.y-q.y));
@@ -989,7 +983,7 @@ function spawnTraffic(n=17){
  }
 }
 function spark(x,y,n=9,color='#ffc988',scale=1){if(particles.length>240)return;for(let i=0;i<n;i++){let a=rand(-Math.PI,Math.PI),v=rand(30,140)*scale;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:rand(.2,.55),life:.55,col:color,size:rand(1.5,3.6)})}}
-function createPickups(){pickups=[];let used=[];for(let i=0;i<34;i++){let p=randomRoadSample(0,0,130,960);if(!p||used.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<70))continue;pickups.push({x:p.x,y:p.y,claimed:false,t:Math.random()*TAU,kind:i%7===0?'repair':'cash'});used.push(p)}}
+function createPickups(){pickups=[];let used=[];for(let i=0;i<65;i++){let p=randomRoadSample(0,0,130,2250);if(!p||used.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<70))continue;pickups.push({x:p.x,y:p.y,claimed:false,t:Math.random()*TAU,kind:i%7===0?'repair':'cash'});used.push(p)}}
 function beginRun(){lobbyHide();keys={};mode='playing';paused=false;runningSeconds=0;earned=0;combo=1;waterTime=0;copTimer=0;spikeTimer=0;scoreTick=0;lastRidgeBonus=-100;wave=1;cops=[];traffic=[];particles=[];skidMarks=[];runInfo={nearMisses:0,drifts:0,rammed:0,trails:0};car=spawnPlayer();startDrivingAudio();spawnTraffic(17);createPickups();camera.x=car.x;camera.y=car.y;camera.zoom=1;for(let k=0;k<6&&cops.length<1;k++)spawnCop();$('overlay').classList.add('hidden');$('hud').classList.add('show');now=0;bannerEnd=0;last=performance.now();updateHud();showBanner('THE CHASE IS ON','Survive longer. Earn more. Upgrade your ride.',3)}
 function finishRun(reason){if(mode!=='playing'&&mode!=='pause')return;mode='over';finishReason=reason;keys={};const amount=Math.floor(earned);save.wallet+=amount;save.runs++;save.total+=Math.floor(runningSeconds);save.best=Math.max(save.best,Math.floor(runningSeconds));persist();$('hud').classList.remove('show');renderResults()}
 function damage(amount){
@@ -1056,17 +1050,18 @@ function updateCar(dt){if(!car)return;
  let boosting=!!keys.shift&&car.nitro>1&&throttle>0&&Math.abs(car.speed)>25&&healthRatio>.18;car.steer=steer;
  if(boosting){car.nitro=Math.max(0,car.nitro-dt*34);if(Math.random()<dt*26)spark(car.x-Math.sin(car.a)*15,car.y+Math.cos(car.a)*15,2,'#65e9ff',.4)}else car.nitro=Math.min(s.boost,car.nitro+dt*5);
  if(throttle>0)car.speed+=(s.accel*damagePower*(boosting?s.turbo:1)*loose)*dt;
- else if(throttle<0)car.speed-=s.accel*(car.speed>0?s.brake:.60)*dt;
+ else if(throttle<0)car.speed-=s.accel*(car.speed>0?s.brake*1.85:.42)*dt;
  else car.speed*=Math.pow(.984,dt*60);
  car.speed-=grade*(throttle>0?33:27)*dt;
- let max=s.maxSpeed*damagePower*(boosting?1+.22*s.turbo:1)*loose*(beach?.85:1)*(car.slip>0?.56:1);
+ let max=s.maxSpeed*damagePower*(boosting?1+.13*s.turbo:1)*loose*(beach?.85:1)*(car.slip>0?.56:1);
  if(!ground.passable)max=Math.min(max,18);
- car.speed=clamp(car.speed,-100,max);
+ car.speed=clamp(car.speed,-29,max);
  if(drifting)car.speed*=Math.pow(.991,dt*60);
- let speedRatio=clamp(Math.abs(car.speed)/135,.16,1.0);
- if(Math.abs(car.speed)>9)car.a+=steer*s.turn*speedRatio*(drifting?1.55:1)*(car.speed<0?-.7:1)*dt;
+ const pace=Math.abs(car.speed),speedRatio=clamp(pace/35,.15,1)*(1-.48*clamp((pace-35)/95,0,1));
+ car.steerSmooth=lerp(car.steerSmooth||0,steer,1-Math.exp(-dt*10));
+ if(pace>3)car.a+=car.steerSmooth*s.turn*speedRatio*(drifting?1.35:1)*(car.speed<0?-.7:1)*dt;
  let dirX=Math.sin(car.a),dirY=-Math.cos(car.a),targetX=dirX*car.speed,targetY=dirY*car.speed;
- const grip=(drifting?.052:trail?.18:offroad?.135:.28)*s.grip*(ground.passable?1:.6)*(wet?.72:1);
+ const grip=(drifting?.085:trail?.22:offroad?.17:.40)*s.grip*(ground.passable?1:.6)*(wet?.72:1);
  car.vx=lerp(car.vx,targetX,clamp(grip*dt*60,0,1));car.vy=lerp(car.vy,targetY,clamp(grip*dt*60,0,1));
  // Body and wheels react to terrain height, turn input and spring stiffness.
  const sideX=Math.cos(car.a)*car.template.width*.39,sideY=Math.sin(car.a)*car.template.width*.39;
@@ -1164,9 +1159,9 @@ function updateCar(dt){if(!car)return;
  else car.stuckTime=Math.max(0,car.stuckTime-dt*2);
  if(car.stuckTime>2.7){recoverVehicle(true);return;}
  
- if(drifting&&Math.abs(car.speed)>65&&Math.abs(steer)>.1){car.driftScore+=dt;if(car.driftScore>1.2){earned+=75;runInfo.drifts++;showBanner('CLEAN DRIFT!','+$75 STUNT BONUS',1.1);car.driftScore=0;}if(Math.random()<dt*28)spark(car.x-dirX*11,car.y-dirY*11,2,'#aebbbd',.19)}else car.driftScore=Math.max(0,car.driftScore-dt);
+ if(drifting&&Math.abs(car.speed)>35&&Math.abs(steer)>.1){car.driftScore+=dt;if(car.driftScore>1.2){earned+=75;runInfo.drifts++;showBanner('CLEAN DRIFT!','+$75 STUNT BONUS',1.1);car.driftScore=0;}if(Math.random()<dt*28)spark(car.x-dirX*11,car.y-dirY*11,2,'#aebbbd',.19)}else car.driftScore=Math.max(0,car.driftScore-dt);
  // Trail mastery rewards intentional mountain shortcuts without rewarding random cliff driving.
- if(trail&&Math.abs(car.speed)>34)car.trailTime+=dt;
+ if(trail&&Math.abs(car.speed)>24)car.trailTime+=dt;
  else car.trailTime=Math.max(0,car.trailTime-dt*2.8);
  if(car.trailTime>=5&&runningSeconds-car.lastTrailReward>19){
    car.trailTime=0;car.lastTrailReward=runningSeconds;
@@ -1206,7 +1201,7 @@ function updateCar(dt){if(!car)return;
      spark(p.x,p.y,18,'#fff0a7',.75);
    }
  }
- for(let v of traffic){const d=Math.hypot(v.x-car.x,v.y-car.y);if(d<27&&!v.near&&Math.abs(car.speed)>80){v.near=true;runInfo.nearMisses++;earned+=120*combo;showBanner('NEAR MISS!',`+$${fmt(120*combo)} BONUS`,1.1)}if(d>65)v.near=false;
+ for(let v of traffic){const d=Math.hypot(v.x-car.x,v.y-car.y);if(d<27&&!v.near&&Math.abs(car.speed)>43){v.near=true;runInfo.nearMisses++;earned+=120*combo;showBanner('NEAR MISS!',`+$${fmt(120*combo)} BONUS`,1.1)}if(d>65)v.near=false;
  // Contact is solved using impulse-based physics after all cars have moved.
  }
 }
@@ -1408,7 +1403,7 @@ function updatePlaying(dt){runningSeconds+=dt;now+=dt;updateCar(dt);if(mode!=='p
  let lvl=wave;let dollars=(14+lvl*7)*dt*(1+Math.min(1.5,runningSeconds/160));earned+=dollars;
  let newCombo=Math.min(4,1+Math.floor(runningSeconds/42));if(newCombo!==combo){combo=newCombo;if(runningSeconds%HEAT_SECONDS>3)showBanner(`EARNINGS ×${combo}`,`HEAT ${wave} · STAY ALIVE`,2)}
  let xlook=car.x+clamp(car.vx*.35,-105,105),ylook=car.y+clamp(car.vy*.35,-105,105);camera.x=lerp(camera.x,xlook,clamp(dt*3.7,0,1));camera.y=lerp(camera.y,ylook,clamp(dt*3.7,0,1));
- if(terrainHeight(car.x,car.y)>85&&Math.abs(car.speed)>55&&runningSeconds-lastRidgeBonus>22){lastRidgeBonus=runningSeconds;earned+=260;showBanner('RIDGE RUNNER','+$260 · HIGH PASS SURVIVAL',1.8)}
+ if(terrainHeight(car.x,car.y)>85&&Math.abs(car.speed)>37&&runningSeconds-lastRidgeBonus>22){lastRidgeBonus=runningSeconds;earned+=260;showBanner('RIDGE RUNNER','+$260 · HIGH PASS SURVIVAL',1.8)}
  const targetZoom=clamp(1.02-Math.abs(car.speed)/1200,.74,1.05);camera.zoom=lerp(camera.zoom,targetZoom,clamp(dt*2.1,0,1));shake=Math.max(0,shake-dt*18);
  if(now>bannerEnd)$('runbanner').classList.remove('show');
  hudTick+=dt;if(hudTick>.08){hudTick=0;updateHud()}
@@ -1539,13 +1534,13 @@ function build3DCity(){
    elevationCache.set(key,height);
    return height;
  }
- let terrain=new Mesh3(),step=18;
+ let terrain=new Mesh3(),step=26;
  // Recess the static land below paved corridors; road triangles are above
  // the underlying ground even where coarse hillsides cross a bend.
- function terrainBedY(x,z){const r=roadSurfaceAt(x,z);const t=r?1-clamp((r.edge-2)/25,0,1):0;return surfaceY(x,z)-2.0*t;}
+ function terrainBedY(x,z){const r=roadSurfaceAt(x,z);const t=r?1-clamp((r.edge-2)/25,0,1):0;return surfaceY(x,z)-3.2*t;}
  // Road surface is part of a single continuous height-mapped island mesh.
  // Roads are not overlapping floating strips: a junction is simply one asphalt surface.
- for(let z=-1350;z<1350;z+=step)for(let x=-1728;x<1728;x+=step){
+ for(let z=-2054;z<2054;z+=step)for(let x=-2652;x<2652;x+=step){
    const near=roadSurfaceAt(x+step*.5,z+step*.5);
    const slices=1; // uniform mesh prevents T-junction cracks
    const delta=step/slices;
@@ -1941,14 +1936,14 @@ function render3D(){if(!g3.ready)return;
  let anchorA=playing?target.a:showroom?now*.23+1.0:now*.07+.55;
  let cg=g3.camera,angleDelta=Math.atan2(Math.sin(anchorA-cg.heading),Math.cos(anchorA-cg.heading));
  cg.heading+=angleDelta*(playing?.095:showroom?.058:.019);
- let span=playing?((cameraMode?78:46)+Math.min(9,Math.abs(target.speed)*.04)):showroom?77:127;
- let ht=playing?(cameraMode?40:21):showroom?42:76;
+ let span=playing?((cameraMode?88:56)+Math.min(9,Math.abs(target.speed)*.04)):showroom?77:127;
+ let ht=playing?(cameraMode?44:26):showroom?42:76;
  let xGoal=target.x-Math.sin(cg.heading)*span,zGoal=target.y+Math.cos(cg.heading)*span;
  let yGoal=Math.max(terrainHeight(target.x,target.y)+ht,terrainHeight(xGoal,zGoal)+(playing?13:20));
  let smooth=playing?.19:showroom?.10:.036;
  cg.x=lerp(cg.x,xGoal,smooth);cg.y=lerp(cg.y,yGoal,smooth);cg.z=lerp(cg.z,zGoal,smooth);
  let fwdX=target.x+Math.sin(cg.heading)*(playing?21:showroom?0:38),fwdZ=target.y-Math.cos(cg.heading)*(playing?21:showroom?0:38);
- gl.uniformMatrix4fv(g3.loc.vp,false,new Float32Array(mul3(perspective3(.79,w/h,.2,1150),look3([cg.x,cg.y,cg.z],[fwdX,terrainHeight(fwdX,fwdZ)+(playing?3:showroom?4:18),fwdZ]))));
+ gl.uniformMatrix4fv(g3.loc.vp,false,new Float32Array(mul3(perspective3(.88,w/h,.2,1150),look3([cg.x,cg.y,cg.z],[fwdX,terrainHeight(fwdX,fwdZ)+(playing?3:showroom?4:18),fwdZ]))));
  gl.uniform3f(g3.loc.eye,cg.x,cg.y,cg.z);gl.uniform1f(g3.loc.tick,now);
  // Water is redrawn around the camera, with no invisible world boundary.
  let ocean=new Mesh3();ocean.box(cg.x,-.46,cg.z,2600,.34,2600,'#1c7397');
@@ -2142,7 +2137,7 @@ let departTime=0;
 function clearLobbyMesh(){if(webgl&&lobby.buffer)webgl.deleteBuffer(lobby.buffer.buffer);lobby.mesh=null;lobby.buffer=null;}
 function renderProperty(){mode='property';const level=save.propertyLevel,next=PROPERTY[level+1];showOverlay('<div class="kicker">WEST COAST // YOUR PROPERTY</div><h1 class="endHeading">THE <span>COMPOUND.</span></h1><p class="subtitle">Build your own vehicle compound with chase earnings. Upgrades visibly change your garage.</p><div class="wallet">$'+fmt(save.wallet)+'</div><div class="resultGrid">'+PROPERTY.map((p,i)=>'<div class="resultStat" style="border-color:'+(i===level?'#79efc5':'#ffffff24')+'"><small>'+(i<=level?'OWNED':i===level+1?'NEXT UPGRADE':'LOCKED')+'</small><strong style="font-size:19px">'+p.name+'</strong><p class="smalltext">'+p.desc+'</p><small>'+(i<=level?'INSTALLED':'$'+fmt(p.cost))+'</small></div>').join('')+'</div><div class="buttons">'+(next?'<button class="btn gold" data-action="propertyBuy" '+(save.wallet<next.cost?'disabled':'')+'>UPGRADE · $'+fmt(next.cost)+'</button>':'<span class="kicker">FULLY UPGRADED</span>')+'<button class="btn primary" data-action="home">RETURN TO GARAGE</button></div>');}
 function startDeparture(){if(mode==='departure')return;mode='departure';departTime=0;keys={};lobbyHide();$('overlay').classList.add('hidden');$('hud').classList.remove('show');startDrivingAudio();$('departure').classList.add('active');}
-function updateDeparture(dt){departTime+=dt;$('departLabel').textContent=departTime<1.8?'OPENING GARAGE':departTime<3.7?'LEAVING THE COMPOUND':'HIT THE ROAD';$('departure').style.setProperty('--fade',String(clamp((departTime-3.75)/.55,0,1)));if(departTime>=4.3){$('departure').classList.remove('active');$('departure').style.setProperty('--fade','0');lobbyReset();beginRun();car.speed=26;car.vx=Math.sin(car.a)*car.speed;car.vy=-Math.cos(car.a)*car.speed;if(webgl){g3.camera.heading=car.a;g3.camera.x=car.x-Math.sin(car.a)*46;g3.camera.z=car.y+Math.cos(car.a)*46;g3.camera.y=terrainHeight(car.x,car.y)+21;}}}
+function updateDeparture(dt){departTime+=dt;$('departLabel').textContent=departTime<1.8?'OPENING GARAGE':departTime<3.7?'LEAVING THE COMPOUND':'HIT THE ROAD';$('departure').style.setProperty('--fade',String(clamp((departTime-3.75)/.55,0,1)));if(departTime>=4.3){$('departure').classList.remove('active');$('departure').style.setProperty('--fade','0');lobbyReset();beginRun();car.speed=18;car.vx=Math.sin(car.a)*car.speed;car.vy=-Math.cos(car.a)*car.speed;if(webgl){g3.camera.heading=car.a;g3.camera.x=car.x-Math.sin(car.a)*56;g3.camera.z=car.y+Math.cos(car.a)*56;g3.camera.y=terrainHeight(car.x,car.y)+26;}}}
 const lobbyStations=[
  {id:'garage',x:-26,z:-8,title:'GARAGE',sub:'Cars, paint & upgrades',action:'garage'},
  {id:'start',x:0,z:-13,title:'DEPARTURE',sub:'Start a police chase',action:'start'},
@@ -2338,7 +2333,7 @@ function drawAtlasCanvas(){
  const ocean=g.createLinearGradient(0,0,W,H);
  ocean.addColorStop(0,'#092844');ocean.addColorStop(.55,'#0f5067');ocean.addColorStop(1,'#071e38');
  g.fillStyle=ocean;g.fillRect(0,0,W,H);
- g.save();g.translate(W*.52,H*.52);g.scale(.28,.28);
+ g.save();g.translate(W*.52,H*.52);g.scale(.18,.18);
  g.shadowColor='#051423';g.shadowBlur=32;pathIsland(g,0);g.fillStyle='#d1b18a';g.fill();g.shadowBlur=0;
  pathIsland(g,25);g.fillStyle='#50735f';g.fill();
  g.save();pathIsland(g,27);g.clip();
