@@ -1742,7 +1742,9 @@ body>#movies{border-color:#bb77ff9c!important;box-shadow:0 0 30px #8b5cf630,0 20
 @media(prefers-reduced-motion:reduce){.bca-infinity-crystal,.bca-infinity-orbit,#bca-infinity-launch[open],.bca-launch-ring,.bca-launch-gem,.bca-launch-shimmer{animation:none}}
 
 
-#htmlToolsPanel #infinityMenuTile{display:block;position:relative;background:linear-gradient(#060917,#060917) padding-box,conic-gradient(from var(--spin),#8864eb,#d5beff,#89e6ff,#a788f6,#8864eb) border-box;border:3px solid transparent;border-radius:24px;box-shadow:0 0 20px #a855f755;animation:bcaCoverSpin 6s linear infinite}
+#htmlToolsPanel #infinityMenuTile{display:block;position:relative;background:#060917;border:3px solid #b8f4ff;border-radius:24px;box-shadow:0 0 8px #b8f4ff88,0 0 24px #68dff266,inset 0 0 12px #b8f4ff33;animation:irDiamondBorder 3.5s ease-in-out infinite alternate}
+@keyframes irDiamondBorder{to{border-color:#effdff;box-shadow:0 0 12px #dcfaffbb,0 0 30px #68dff288,inset 0 0 12px #b8f4ff55}}
+#htmlToolsPanel .bca-game-link:hover #infinityMenuTile{box-shadow:0 0 30px #b8f4ffbb}
 #htmlToolsPanel #infinityMenuTile:before{display:none}
 #infinityMenuTile canvas{display:block;position:absolute;pointer-events:none}
 #infinityMenuTile .ir-menu-tile-sky{inset:0;width:100%;height:100%}
@@ -1808,7 +1810,7 @@ body>#movies{border-color:#bb77ff9c!important;box-shadow:0 0 30px #8b5cf630,0 20
  const sky=menu.querySelector(".ir-menu-tile-sky"),art=menu.querySelector(".ir-menu-tile-crystal");
  const bg=sky.getContext("2d"),ctx=art.getContext("2d");if(!bg||!ctx)return;
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
- let raf=0,last=0,elapsed=0,visible=false;
+ let lastPaint=null,elapsed=0;
  // Original Infinity RNG menu renderer, shared verbatim from livingMenuScript.
  const stars=Array.from({length:160},(_,i)=>({x:((i*71.371)%1000)/1000,y:((i*193.417)%1000)/1000,s:.6+(i%5)*.36,v:8+(i%9)*5,phase:i*2.399}));
  function size(canvas,context){
@@ -1859,13 +1861,21 @@ body>#movies{border-color:#bb77ff9c!important;box-shadow:0 0 30px #8b5cf630,0 20
   ctx.restore();menu.classList.add("canvas-ready");
  }
 
- function drawable(){return visible&&!document.hidden&&menu.getBoundingClientRect().width>0}
- function tick(now){raf=0;if(!drawable())return;if(!last)last=now;elapsed+=Math.min(.06,(now-last)/1000);last=now;render(elapsed);if(!reduced.matches)raf=requestAnimationFrame(tick)}
- function restart(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(drawable()){if(reduced.matches)render(elapsed);else raf=requestAnimationFrame(tick)}}
- if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart()},{threshold:0}).observe(menu)}
- else{visible=true;const panel=document.getElementById("htmlToolsPanel");if(panel)new MutationObserver(restart).observe(panel,{attributes:true,attributeFilter:["style","class","hidden"]});restart()}
- if("ResizeObserver" in window)new ResizeObserver(restart).observe(menu);
- document.addEventListener("visibilitychange",restart);window.addEventListener("resize",restart);if(reduced.addEventListener)reduced.addEventListener("change",restart);
+
+ // Like the existing animated game previews, keep a single frame loop alive.
+ // Hidden tiles do not paint, and a hidden tab does not accumulate elapsed time.
+ function tick(now){
+  if(!menu.isConnected)return;
+  requestAnimationFrame(tick);
+  if(document.hidden||!menu.getClientRects().length||menu.clientWidth<2){lastPaint=null;return}
+  if(lastPaint!==null&&now-lastPaint<33)return;
+  const dt=lastPaint===null?0:Math.min(.1,(now-lastPaint)/1000);
+  lastPaint=now;
+  // The tile is intentionally animated; offer gentler motion for reduced-motion settings.
+  elapsed+=dt*(reduced.matches?.35:1);
+  render(elapsed);
+ }
+ requestAnimationFrame(tick);
 })();
 </script>
 </body></html>
