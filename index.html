@@ -1708,35 +1708,77 @@ body>#movies{border-color:#bb77ff9c!important;box-shadow:0 0 30px #8b5cf630,0 20
 .bca-infinity-wordmark span{display:block;font-size:.56em;letter-spacing:.45em;margin-top:6px;color:#d9caff}
 .bca-infinity-new{position:absolute;top:9px;left:9px;font-size:9px;font-weight:900;letter-spacing:.07em;background:#e9deff;color:#21133e;padding:5px 7px;border-radius:5px;z-index:2}
 @keyframes bcaInfinityPulse{to{opacity:.55;transform:rotateX(55deg) rotateZ(20deg) scale(1.12)}}@keyframes bcaInfinityFloat{to{transform:translateY(-8px)}}
-#bca-infinity-launch{box-sizing:border-box;width:min(480px,calc(100% - 30px));max-height:calc(100% - 30px);padding:0;border:1px solid #a98ce8;border-radius:20px;background:#111326;color:#fff;box-shadow:0 18px 85px #070510cc,0 0 45px #a17bff55;overflow:auto;position:fixed;margin:auto}
-#bca-infinity-launch:not([open]){display:none}#bca-infinity-launch::backdrop{background:#070912c9;backdrop-filter:blur(4px)}
-#bca-infinity-launch[open]{animation:bcaInfinityEnter .35s ease-out}
-@keyframes bcaInfinityEnter{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
-.bca-infinity-launch-art{height:190px}.bca-infinity-launch-art .bca-infinity-wordmark{font-size:34px;bottom:12%}.bca-infinity-launch-art .bca-infinity-crystal{top:16%}
-#bca-infinity-launch-close{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;display:grid;place-items:center;z-index:5;border:1px solid #ffffff66;border-radius:50%;background:#131429e8;color:#fff;font-size:25px;line-height:1;cursor:pointer}
-.bca-infinity-launch-copy{padding:22px;text-align:center}.bca-infinity-launch-copy h2{font-size:19px;line-height:1.25;margin:0 0 10px;color:#fff;letter-spacing:.04em}.bca-infinity-launch-copy p{font-size:14px;line-height:1.55;color:#c8c5df;margin:0 0 18px}
-#bca-infinity-launch-play{display:block;padding:13px 16px;border-radius:9px;background:linear-gradient(100deg,#b1a0ff,#ddbdff);color:#1a1033;text-decoration:none;font-weight:900;letter-spacing:.08em;box-shadow:0 0 22px #9e75ff44}
-#bca-infinity-launch-later{margin-top:12px;padding:8px 16px;background:transparent;color:#b9b5d1;border:0;cursor:pointer;font-size:13px;text-decoration:underline}
-@media(prefers-reduced-motion:reduce){.bca-infinity-crystal,.bca-infinity-orbit,#bca-infinity-launch[open]{animation:none}}
+
+#bca-infinity-launch{box-sizing:border-box;width:min(660px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:0;border:1px solid #a98bdf88;border-radius:22px;background:#0d1020;color:white;box-shadow:0 28px 100px #000c,0 0 55px #8554d94a;overflow:auto;position:fixed;margin:auto}
+#bca-infinity-launch:not([open]){display:none}#bca-infinity-launch::backdrop{background:#060711b8;backdrop-filter:blur(6px)}
+#bca-infinity-launch[open]{animation:bcaInfinityEnter .55s cubic-bezier(.2,.85,.25,1) both}
+@keyframes bcaInfinityEnter{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+#bca-infinity-launch .bca-infinity-launch-art{height:clamp(200px,34vh,300px);display:block;background:#111126;overflow:hidden}
+.bca-launch-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bca-launch-ring{transform-origin:400px 137px;animation:bcaLaunchRing 10s linear infinite}
+@keyframes bcaLaunchRing{to{transform:rotate(360deg)}}
+.bca-launch-gem{animation:bcaLaunchGem 3.2s ease-in-out infinite alternate;transform-origin:400px 139px}
+@keyframes bcaLaunchGem{to{transform:translateY(-9px)}}
+.bca-launch-shimmer{animation:bcaLaunchShimmer 4s ease-in-out infinite alternate}
+@keyframes bcaLaunchShimmer{to{opacity:.35}}
+.bca-launch-top{position:absolute;top:15px;left:17px;z-index:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;letter-spacing:.14em;font-weight:800;color:#e0d8f8}
+.bca-launch-tag{padding:6px 9px;background:#d4b8ff;color:#211538;border-radius:5px}
+.bca-launch-logo{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:clamp(30px,7vw,58px);font-weight:1000;letter-spacing:.13em;line-height:.95;text-shadow:0 3px 10px #080816,0 0 28px #b18cff;pointer-events:none}
+.bca-launch-logo span{display:block;font-size:.36em;letter-spacing:.48em;color:#dfcfff;margin-top:9px}
+#bca-infinity-launch-close{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;display:grid;place-items:center;z-index:5;border:1px solid #ffffff40;border-radius:50%;background:#111326a8;color:white;font-size:23px;line-height:1;cursor:pointer}
+.bca-infinity-launch-copy{padding:22px 26px 24px;text-align:left;background:linear-gradient(160deg,#19192e,#0d1020 70%)}
+.bca-infinity-launch-copy h2{font-size:clamp(21px,4vw,28px);line-height:1.1;margin:0 0 9px;color:white;letter-spacing:-.02em}
+.bca-infinity-launch-copy p{font-size:14px;line-height:1.55;color:#c4bfd9;margin:0 0 17px}
+.bca-launch-features{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px}
+.bca-launch-feature{border:1px solid #ab94e12e;background:#b099f00a;border-radius:9px;padding:10px 7px;text-align:center;color:#e5d9ff;font-size:11px;font-weight:750}
+.bca-launch-feature svg{display:block;width:24px;height:24px;margin:0 auto 5px;stroke:#d0b4ff;fill:none;stroke-width:1.7}
+.bca-launch-actions{display:flex;align-items:center;gap:13px}
+#bca-infinity-launch-play{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px;border-radius:10px;background:linear-gradient(105deg,#a88aff,#d6b5ff);color:#1a1033;text-decoration:none;font-size:14px;font-weight:900;letter-spacing:.055em;box-shadow:0 0 24px #9e75ff44;transition:transform .18s,box-shadow .18s}
+#bca-infinity-launch-play:hover{transform:translateY(-2px);box-shadow:0 0 32px #b995ff88}
+#bca-infinity-launch-play svg{width:18px;height:18px;fill:currentColor}
+#bca-infinity-launch-later{padding:10px 5px;background:transparent;color:#bab6d1;border:0;cursor:pointer;font-size:12px;white-space:nowrap}
+#bca-infinity-launch button:focus-visible,#bca-infinity-launch a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:420px){.bca-infinity-launch-copy{padding:17px}.bca-launch-feature{font-size:10px;padding:8px 4px}.bca-launch-actions{gap:7px}}
+@media(prefers-reduced-motion:reduce){.bca-infinity-crystal,.bca-infinity-orbit,#bca-infinity-launch[open],.bca-launch-ring,.bca-launch-gem,.bca-launch-shimmer{animation:none}}
 </style>
 <dialog id="bca-infinity-launch" aria-labelledby="bca-infinity-launch-title">
-  <div class="bca-infinity-launch-art"><span class="bca-infinity-new">V1.0 · OUT NOW</span><div class="bca-infinity-orbit"></div><div class="bca-infinity-crystal"></div><div class="bca-infinity-wordmark" aria-hidden="true">INFINITY<span>RNG</span></div></div>
-  <button type="button" id="bca-infinity-launch-close" aria-label="Close announcement">×</button>
-  <div class="bca-infinity-launch-copy"><h2 id="bca-infinity-launch-title">THE UNIVERSE IS YOURS TO DISCOVER</h2><p>Roll for rare auras, explore a 3D world, conquer towers and build your own Origin. Infinity RNG is officially here.</p><a id="bca-infinity-launch-play" href="infinity-rng/?release=1.0" target="_blank" rel="noopener">PLAY INFINITY RNG</a><button type="button" id="bca-infinity-launch-later">Maybe later</button></div>
+ <div class="bca-infinity-launch-art">
+ <svg class="bca-launch-scene" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><radialGradient id="irSky"><stop stop-color="#68439c"/><stop offset=".55" stop-color="#24234c"/><stop offset="1" stop-color="#0c1021"/></radialGradient><linearGradient id="irCrystal" x2="1" y2="1"><stop stop-color="#f9eaff"/><stop offset=".45" stop-color="#9f82f5"/><stop offset="1" stop-color="#442b86"/></linearGradient><linearGradient id="irGround" x2="0" y2="1"><stop stop-color="#252746"/><stop offset="1" stop-color="#0a0e1e"/></linearGradient><radialGradient id="irHalo"><stop stop-color="#c9aaff" stop-opacity=".72"/><stop offset="1" stop-color="#a575ff" stop-opacity="0"/></radialGradient><linearGradient id="irShade" x2="0" y2="1"><stop offset=".4" stop-color="#090c1c" stop-opacity="0"/><stop offset="1" stop-color="#090c1c" stop-opacity=".95"/></linearGradient></defs>
+ <rect width="800" height="340" fill="url(#irSky)"/><g fill="#e5e1ff"><circle cx="31" cy="17" r="1.7" opacity="0.9"/><circle cx="168" cy="76" r="0.7" opacity="0.45"/><circle cx="305" cy="135" r="0.7" opacity="0.45"/><circle cx="442" cy="194" r="0.7" opacity="0.9"/><circle cx="579" cy="35" r="0.7" opacity="0.45"/><circle cx="716" cy="94" r="0.7" opacity="0.45"/><circle cx="53" cy="153" r="0.7" opacity="0.9"/><circle cx="190" cy="212" r="1.7" opacity="0.45"/><circle cx="327" cy="53" r="0.7" opacity="0.45"/><circle cx="464" cy="112" r="0.7" opacity="0.9"/><circle cx="601" cy="171" r="0.7" opacity="0.45"/><circle cx="738" cy="12" r="0.7" opacity="0.45"/><circle cx="75" cy="71" r="0.7" opacity="0.9"/><circle cx="212" cy="130" r="0.7" opacity="0.45"/><circle cx="349" cy="189" r="1.7" opacity="0.45"/><circle cx="486" cy="30" r="0.7" opacity="0.9"/><circle cx="623" cy="89" r="0.7" opacity="0.45"/><circle cx="760" cy="148" r="0.7" opacity="0.45"/><circle cx="97" cy="207" r="0.7" opacity="0.9"/><circle cx="234" cy="48" r="0.7" opacity="0.45"/><circle cx="371" cy="107" r="0.7" opacity="0.45"/><circle cx="508" cy="166" r="1.7" opacity="0.9"/><circle cx="645" cy="7" r="0.7" opacity="0.45"/><circle cx="782" cy="66" r="0.7" opacity="0.45"/><circle cx="119" cy="125" r="0.7" opacity="0.9"/><circle cx="256" cy="184" r="0.7" opacity="0.45"/><circle cx="393" cy="25" r="0.7" opacity="0.45"/><circle cx="530" cy="84" r="0.7" opacity="0.9"/><circle cx="667" cy="143" r="1.7" opacity="0.45"/><circle cx="4" cy="202" r="0.7" opacity="0.45"/><circle cx="141" cy="43" r="0.7" opacity="0.9"/><circle cx="278" cy="102" r="0.7" opacity="0.45"/><circle cx="415" cy="161" r="0.7" opacity="0.45"/><circle cx="552" cy="2" r="0.7" opacity="0.9"/><circle cx="689" cy="61" r="0.7" opacity="0.45"/><circle cx="26" cy="120" r="1.7" opacity="0.45"/><circle cx="163" cy="179" r="0.7" opacity="0.9"/><circle cx="300" cy="20" r="0.7" opacity="0.45"/><circle cx="437" cy="79" r="0.7" opacity="0.45"/><circle cx="574" cy="138" r="0.7" opacity="0.9"/><circle cx="711" cy="197" r="0.7" opacity="0.45"/><circle cx="48" cy="38" r="0.7" opacity="0.45"/><circle cx="185" cy="97" r="1.7" opacity="0.9"/><circle cx="322" cy="156" r="0.7" opacity="0.45"/><circle cx="459" cy="215" r="0.7" opacity="0.45"/><circle cx="596" cy="56" r="0.7" opacity="0.9"/><circle cx="733" cy="115" r="0.7" opacity="0.45"/><circle cx="70" cy="174" r="0.7" opacity="0.45"/><circle cx="207" cy="15" r="0.7" opacity="0.9"/><circle cx="344" cy="74" r="1.7" opacity="0.45"/><circle cx="481" cy="133" r="0.7" opacity="0.45"/><circle cx="618" cy="192" r="0.7" opacity="0.9"/><circle cx="755" cy="33" r="0.7" opacity="0.45"/><circle cx="92" cy="92" r="0.7" opacity="0.45"/><circle cx="229" cy="151" r="0.7" opacity="0.9"/></g><ellipse class="bca-launch-shimmer" cx="400" cy="145" rx="220" ry="147" fill="url(#irHalo)"/>
+ <path d="M0 226L0 117 78 171 141 92 224 194 288 147 355 226 421 196 471 140 532 186 611 96 695 168 754 111 800 152 800 340H0Z" fill="#24243e"/><path d="M0 240L85 172 148 218 232 164 300 239 398 207 475 248 552 182 630 228 702 166 800 234V340H0Z" fill="#161b32"/>
+ <path d="M0 254L300 233 400 208 500 233 800 254V340H0Z" fill="url(#irGround)"/><path d="M400 214L485 340H315Z" fill="#504564" opacity=".65"/><path d="M400 214L435 340M400 214L365 340" stroke="#a592bf" stroke-opacity=".45" stroke-width="1"/>
+ <g fill="none" stroke="#bda2ff" opacity=".72"><ellipse cx="400" cy="144" rx="121" ry="39" transform="rotate(-17 400 144)"/><ellipse cx="400" cy="144" rx="117" ry="40" transform="rotate(24 400 144)"/><g class="bca-launch-ring"><circle cx="400" cy="137" r="99" stroke-dasharray="2 9 36 14" stroke-width="1.5"/><circle cx="400" cy="38" r="3" fill="#eee2ff"/></g></g>
+ <g class="bca-launch-gem" stroke="#e4d4ff" stroke-width="1.1"><path d="M400 70L443 105 454 148 400 201 346 148 357 105Z" fill="url(#irCrystal)"/><path d="M400 70L414 134 400 201 346 148 414 134 443 105Z" fill="#e8d8ff" fill-opacity=".2"/><path d="M400 70L378 134 400 201 454 148 378 134 357 105" fill="none" opacity=".65"/></g>
+ <rect width="800" height="340" fill="url(#irShade)"/>
+ </svg>
+ <div class="bca-launch-top"><span class="bca-launch-tag">NEW GAME</span><span>V1.0 · OFFICIAL RELEASE</span></div>
+ <div class="bca-launch-logo">INFINITY<span>RNG</span></div>
+ </div>
+ <button type="button" id="bca-infinity-launch-close" aria-label="Close announcement">×</button>
+ <div class="bca-infinity-launch-copy"><h2 id="bca-infinity-launch-title">Your next roll could change everything.</h2><p>Discover rare auras, explore the world and build your own Origin. The adventure starts now.</p>
+ <div class="bca-launch-features"><div class="bca-launch-feature"><svg viewBox="0 0 24 24"><path d="m12 2 8 7-3 9-5 4-5-4-3-9Z"/><path d="m12 2 3 9-3 11-3-11Z"/></svg>Roll rare auras</div><div class="bca-launch-feature"><svg viewBox="0 0 24 24"><path d="m2 20 7-13 4 7 3-5 6 11Z"/><path d="m6 12 3 1 2-2"/></svg>Explore six areas</div><div class="bca-launch-feature"><svg viewBox="0 0 24 24"><path d="M4 21V9h4V4h8v5h4v12Z"/><path d="M9 21v-5h6v5M12 4V1"/></svg>Conquer towers</div></div>
+ <div class="bca-launch-actions"><a id="bca-infinity-launch-play" href="infinity-rng/?release=1.0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 14 8-14 8Z"/></svg> PLAY INFINITY RNG</a><button type="button" id="bca-infinity-launch-later">Maybe later</button></div></div>
 </dialog>
 <script id="bca-infinity-launch-script">
 (function(){
- const modal=document.getElementById('bca-infinity-launch'),key='bca-infinity-rng-launch-1.0';
+ const modal=document.getElementById('bca-infinity-launch'),key='bca-infinity-rng-launch-1.0-v2';
  if(!modal||typeof modal.showModal!=='function')return;
- function seen(){try{return localStorage.getItem(key)==='1'}catch(e){try{return sessionStorage.getItem(key)==='1'}catch(e2){return false}}}
- function mark(){try{localStorage.setItem(key,'1')}catch(e){try{sessionStorage.setItem(key,'1')}catch(e2){}}}
- function close(){if(modal.open)modal.close();}
- document.getElementById('bca-infinity-launch-close').addEventListener('click',close);
- document.getElementById('bca-infinity-launch-later').addEventListener('click',close);
- document.getElementById('bca-infinity-launch-play').addEventListener('click',close);
+ let timer=0,shown=false,loaded=document.readyState==='complete';
+ const landing=document.getElementById('landing'),intro=document.getElementById('bcaLoginTransition'),unlock=document.getElementById('unlockAnimation');
+ function seen(){if(shown)return true;try{return localStorage.getItem(key)==='1'}catch(e){try{return sessionStorage.getItem(key)==='1'}catch(e2){return false}}}
+ function mark(){shown=true;try{localStorage.setItem(key,'1')}catch(e){try{sessionStorage.setItem(key,'1')}catch(e2){}}}
+ function visible(el){return !!el&&!el.hidden&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden'}
+ function ready(){return loaded&&!seen()&&!modal.open&&!document.hidden&&!visible(landing)&&!intro?.classList.contains('playing')&&!unlock?.classList.contains('active')&&!document.body.classList.contains('schoolwork-open')&&!document.querySelector('dialog[open]')}
+ const observer=new MutationObserver(schedule);
+ function schedule(){clearTimeout(timer);if(!ready())return;timer=setTimeout(()=>{if(!ready())return;try{modal.showModal();mark();observer.disconnect();document.removeEventListener('visibilitychange',schedule)}catch(e){}},650)}
+ function close(){if(modal.open)modal.close()}
+ for(const id of ['bca-infinity-launch-close','bca-infinity-launch-later','bca-infinity-launch-play'])document.getElementById(id).addEventListener('click',close);
  modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
- function launch(){if(seen()||modal.open)return;try{modal.showModal();mark()}catch(e){}}
- if(document.readyState==='complete')setTimeout(launch,850);else window.addEventListener('load',()=>setTimeout(launch,850),{once:true});
+ if(seen())return;
+ for(const el of [landing,intro,unlock,document.body])if(el)observer.observe(el,{attributes:true,attributeFilter:['style','class','hidden']});
+ document.addEventListener('visibilitychange',schedule);
+ if(!loaded)window.addEventListener('load',()=>{loaded=true;schedule()},{once:true});else schedule();
 })();
 </script>
 </body></html>
