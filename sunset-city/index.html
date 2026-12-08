@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0a192a"><title>SUNSET CITY V13.0 — THE COMPOUND</title>
+<meta name="theme-color" content="#0a192a"><title>SUNSET CITY V14.0 — HORIZON</title>
 <style>
 :root{--ink:#0c1a2b;--panel:#101f30f2;--line:#ffffff29;--cyan:#63e6e5;--orange:#ffb36b;--muted:#a8bbc9;--green:#89f4ac}
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#081b2b;color:#fff;font-family:Inter,Arial,Helvetica,sans-serif;user-select:none;touch-action:none}
@@ -138,7 +138,7 @@ body.inLobby #mobile .nitro,body.inLobby #mobile .drift{display:none}
 <body>
 <canvas id="game" aria-label="3D third-person police chase driving game"></canvas><div id="tint"></div>
 <div id="hud">
-  <div class="hudTop"><div class="brand">SUNSET <b>CITY</b><small>ISLAND PURSUIT // V13.0 THE COMPOUND</small></div><div class="hudMid">
+  <div class="hudTop"><div class="brand">SUNSET <b>CITY</b><small>ISLAND PURSUIT // V14.0 THE COMPOUND</small></div><div class="hudMid">
    <div class="pill"><label>SURVIVAL</label><strong id="survive">00:00</strong></div><div class="pill cash"><label>RUN EARNINGS</label><strong id="earn">$0</strong></div><div class="pill heat"><label id="heatLabel">LEVEL 1 · 1 COP</label><strong id="stars">★☆☆☆☆</strong></div></div></div>
   <div id="hudLeft"><div class="meter"><div class="meterhead"><span>CAR INTEGRITY</span><span id="healthText">100%</span></div><div class="track"><div class="fill" id="healthbar"></div></div></div><div class="meter"><div class="meterhead"><span>NITRO</span><span id="boostText">100%</span></div><div class="track"><div class="fill boost" id="boostbar"></div></div></div><div class="tips"><b>W/S</b> accelerate / brake<br><b>A/D</b> steer &nbsp; <b>SHIFT</b> boost<br><b>SPACE</b> handbrake drift<br><b>ESC</b> pause<br><b>M</b> map · <b>C</b> camera · <b>R</b> recover · <b>V</b> sound<br><b>MOUNTAINS</b> earn ridge bonuses<br><b>OCEAN</b> ends your run</div></div>
   <button id="escapeBtn" type="button">Ⅱ PAUSE</button>
@@ -148,7 +148,7 @@ body.inLobby #mobile .nitro,body.inLobby #mobile .drift{display:none}
 <div id="mobile"><button class="touch steerL" data-key="a">◀</button><button class="touch steerR" data-key="d">▶</button><button class="touch accel" data-key="w">▲</button><button class="touch brake" data-key="s">▼</button><button class="touch nitro" data-key="shift">NITRO</button><button class="touch drift" data-key=" ">DRIFT</button></div>
 
 <div id="lobbyHUD" aria-label="Sunset City garage lobby">
- <div class="lobbyTop"><div class="lobbyBrand">SUNSET <b>CITY</b><small>THE COMPOUND // V13.0</small></div><div class="lobbyStats"><div><small>BANK</small><strong id="lobbyMoney">$0</strong></div><div><small>BEST CHASE</small><strong id="lobbyBest">00:00</strong></div></div></div>
+ <div class="lobbyTop"><div class="lobbyBrand">SUNSET <b>CITY</b><small>THE COMPOUND // V14.0</small></div><div class="lobbyStats"><div><small>BANK</small><strong id="lobbyMoney">$0</strong></div><div><small>BEST CHASE</small><strong id="lobbyBest">00:00</strong></div></div></div>
  <div id="lobbyMarkers"></div><div id="lobbyCross"></div><div id="lobbyPrompt" hidden></div>
  <div id="lobbyHint"><b>WASD</b> Walk &nbsp; <b>E</b> Interact<br>Click the floor to enable mouse look<br>Arrow keys also turn / move</div><button id="lobbyInteract" type="button">USE</button>
 </div>
@@ -922,7 +922,7 @@ function impactAudio(strength){
  }catch(e){}
 }
 function showBanner(title,desc,duration=1.8){$('bannerTitle').textContent=title;$('bannerDesc').textContent=desc;$('runbanner').classList.add('show');bannerEnd=now+duration}
-function carStats(c){return {maxSpeed:c.speed*PLAYER_SPEED_SCALE*(1+save.upgrades.engine*.063),accel:c.accel*.48*(1+save.upgrades.engine*.078),turn:c.turn*.84,health:c.armor*(1+save.upgrades.armor*.20),boost:c.boost*(1+save.upgrades.nitro*.22),grip:c.grip,offroad:Math.max(.82,c.offroad),brake:c.brake,turbo:c.turbo}}
+function carStats(c){return {maxSpeed:c.speed*PLAYER_SPEED_SCALE*(1+save.upgrades.engine*.063),accel:c.accel*.48*(1+save.upgrades.engine*.078),turn:c.turn*.99,health:c.armor*(1+save.upgrades.armor*.20),boost:c.boost*(1+save.upgrades.nitro*.22),grip:c.grip,offroad:Math.max(.82,c.offroad),brake:c.brake,turbo:c.turbo}}
 function spawnPlayer(){
  let template=CARS.find(c=>c.id===save.selected)||CARS[0],s=carStats(template);
  // Spawn directly on Main Street, pointing along the asphalt rather than into a forest.
@@ -1057,12 +1057,15 @@ function updateCar(dt){if(!car)return;
  if(!ground.passable)max=Math.min(max,18);
  car.speed=clamp(car.speed,-29,max);
  if(drifting)car.speed*=Math.pow(.991,dt*60);
- const pace=Math.abs(car.speed),speedRatio=clamp(pace/35,.15,1)*(1-.48*clamp((pace-35)/95,0,1));
- car.steerSmooth=lerp(car.steerSmooth||0,steer,1-Math.exp(-dt*10));
- if(pace>3)car.a+=car.steerSmooth*s.turn*speedRatio*(drifting?1.35:1)*(car.speed<0?-.7:1)*dt;
+ const pace=Math.abs(car.speed),speedRatio=clamp(pace/23,.18,1)*(1-.36*clamp((pace-35)/110,0,1));
+ // Responsive steering on press, rapid centering on release.
+ car.steerSmooth=lerp(car.steerSmooth||0,steer,1-Math.exp(-dt*(steer?17:24)));
+ if(pace>2)car.a+=car.steerSmooth*s.turn*speedRatio*(drifting?1.27:1)*(car.speed<0?-.82:1)*dt;
+ // Very light corner-speed scrub makes keyboard turns predictable without auto-steering.
+ if(steer&&!drifting&&ground.kind==='ROAD'&&pace>s.maxSpeed*.64)car.speed*=Math.exp(-dt*.48*Math.abs(car.steerSmooth));
  let dirX=Math.sin(car.a),dirY=-Math.cos(car.a),targetX=dirX*car.speed,targetY=dirY*car.speed;
- const grip=(drifting?.085:trail?.22:offroad?.17:.40)*s.grip*(ground.passable?1:.6)*(wet?.72:1);
- car.vx=lerp(car.vx,targetX,clamp(grip*dt*60,0,1));car.vy=lerp(car.vy,targetY,clamp(grip*dt*60,0,1));
+ const grip=(drifting?.10:trail?.28:offroad?.21:.54)*s.grip*(ground.passable?1:.6)*(wet?.72:1);
+ car.vx=lerp(car.vx,targetX,1-Math.exp(-grip*dt*60));car.vy=lerp(car.vy,targetY,1-Math.exp(-grip*dt*60));
  // Body and wheels react to terrain height, turn input and spring stiffness.
  const sideX=Math.cos(car.a)*car.template.width*.39,sideY=Math.sin(car.a)*car.template.width*.39;
  const leftY=terrainHeight(car.x-sideX,car.y-sideY),rightY=terrainHeight(car.x+sideX,car.y+sideY);
@@ -1462,13 +1465,13 @@ void main(){
  c+=vec3(wet*.65,wet*.85,wet);
  c=mix(c,min(vec3(1.),vc*1.60),clamp(ve,0.,1.));
  float dist=distance(pos,eye);
- float haze=clamp((dist-155.)/(710.-storm*110.),0.,.87);
+ float haze=clamp((dist-240.)/(3300.-storm*1350.),0.,.88); haze=haze*haze*(3.-2.*haze);
  float elevation=clamp((pos.y+15.)/235.,0.,1.);
- vec3 warmHorizon=mix(vec3(.085,.14,.23),vec3(.74,.54,.47),daylight);
- vec3 coolHaze=mix(vec3(.07,.115,.19),vec3(.46,.61,.70),daylight);
+ vec3 warmHorizon=mix(vec3(.085,.14,.23),vec3(.91,.64,.48),daylight);
+ vec3 coolHaze=mix(vec3(.07,.115,.19),vec3(.42,.62,.75),daylight);
  vec3 fog=mix(warmHorizon,coolHaze,elevation*.72);
  fog=mix(fog,vec3(.43,.52,.57),storm*.52);
- c=mix(c,fog,haze*.78);
+ c=mix(c,fog,haze*.76); if(ve>1.5)c=vc;
  gl_FragColor=vec4(c,1.);
 }`;
  function compile(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error('WebGL shader: '+gl.getShaderInfoLog(s));return s}
@@ -1564,7 +1567,8 @@ function build3DCity(){
    }
  }
  g3.ground=upload3(terrain);
- const tiles=new Map();function tileAt(x,z){let key=section3(x,z);if(!tiles.has(key))tiles.set(key,{x:Math.floor(x/220)*220+110,z:Math.floor(z/220)*220+110,mesh:new Mesh3()});return tiles.get(key).mesh;}
+ const tiles=new Map();function tileAt(x,z){let key=section3(x,z);if(!tiles.has(key))tiles.set(key,{x:Math.floor(x/220)*220+110,z:Math.floor(z/220)*220+110,mesh:new Mesh3(),far:new Mesh3()});return tiles.get(key).mesh;}
+ function farAt(x,z){tileAt(x,z);return tiles.get(section3(x,z)).far;}
  // Roads and T-junctions use a shared asphalt palette and a single intersection
  // mesh. Stripes taper out before the junction, not through or on top of each other.
  const MAT={
@@ -1600,8 +1604,9 @@ function build3DCity(){
    const roadY=(pt,center)=>{const r=roadSurfaceAt(pt.x,pt.y),j=nearestJunction(center.x,center.y);return j&&j.dist<j.junction.radius+22&&r?lerp(surfaceY(center.x,center.y),r.height,.75):surfaceY(center.x,center.y);};
     const yA=roadY(a,start)+rise+bias,yB=roadY(b,start)+rise+bias;
    const yC=roadY(c,end)+rise+bias,yD=roadY(d,end)+rise+bias;
-   tileAt((start.x+end.x)/2,(start.y+end.y)/2).roadQuad(
-     [a.x,yA,a.y],[b.x,yB,b.y],[d.x,yD,d.y],[c.x,yC,c.y],color,glow);
+   const mx=(start.x+end.x)/2,mz=(start.y+end.y)/2;
+   tileAt(mx,mz).roadQuad([a.x,yA,a.y],[b.x,yB,b.y],[d.x,yD,d.y],[c.x,yC,c.y],color,glow);
+   if(rise===.86)farAt(mx,mz).roadQuad([a.x,yA,a.y],[b.x,yB,b.y],[d.x,yD,d.y],[c.x,yC,c.y],color,glow);
  }
  for(const road of roads){
    const p=road.points,half=road.width*.5;
@@ -1681,6 +1686,7 @@ function build3DCity(){
  // Physical building geometry follows the very same rotated rectangles used by building collision code.
  for(const b of structures){let m=tileAt(b.x,b.y),zone=DISTRICTS.find(v=>v.name===b.zone),height=b.kind==='tower'?63:b.kind==='stadium'?17:b.kind==='airport'?8:b.kind==='villa'?8:b.kind==='hotel'?26:b.kind==='warehouse'?12:b.kind==='neon'?24:16+(hash(b.seed+404)*36);b.height=height;
   let groundY=surfaceY(b.x,b.y),rot=-b.rot,col=b.color;
+   const distant=farAt(b.x,b.y);distant.box(b.x,groundY+height*.5,b.y,b.w,height,b.h,col,rot);distant.box(b.x,groundY+height+.5,b.y,b.w+.5,1,b.h+.5,b.roof,rot);
   m.box(b.x,groundY+1.05,b.y,b.w*.95,2.1,b.h*.95,'#56685c',rot);
   if(b.kind==='stadium'){m.cylinder(b.x,groundY+8,b.y,Math.max(b.w,b.h)*.49,16,16,'#c6c8bd');m.cylinder(b.x,groundY+17,b.y,Math.max(b.w,b.h)*.38,2,16,'#536a74');}
   else if(b.kind==='airport'){m.box(b.x,groundY+4,b.y,b.w,8,b.h,col,rot);m.box(b.x,groundY+9,b.y,b.w*.5,2,b.h*.8,'#d7e7e9',rot);}
@@ -1725,6 +1731,7 @@ function build3DCity(){
   if(k==='rock'){const rough=hash(t.x*3+t.y*7),radius=(3.7+rough*5.6)*scale;m.boulder(t.x,base+radius*.10,t.y,radius);continue;}
   if(k==='garden'){m.cylinder(t.x,base+.5,t.y,5.5,1,6,'#4d8d6b');continue}
   const height=(k==='palm'?12:k==='fir'?22:k==='pine'?18:12)*scale;
+  const distant=farAt(t.x,t.y);distant.cone(t.x,base+height*.55,t.y,height*.24,height*.86,4,k==='fir'?'#345e4d':'#44735a');
   m.cylinder(t.x,base+height*.42,t.y,.65*scale,height*.84,5,'#665648');
   if(k==='palm'){
    for(let j=0;j<6;j++){let a=j*TAU/6;m.box(t.x+Math.cos(a)*3.9*scale,base+height+.15,t.y+Math.sin(a)*3.9*scale,7.4*scale,.32,1*scale,'#448b64',-a)}
@@ -1738,7 +1745,7 @@ function build3DCity(){
  }
  for(let p of streetProps){let m=tileAt(p.x,p.y),base=surfaceY(p.x,p.y);if(p.kind==='lamp'){m.box(p.x,base+4.5,p.y,.28,9,.28,'#526373');m.box(p.x+.9,base+9.3,p.y,2,.18,.45,'#dfd5b8',0,.6)}else{m.box(p.x,base+5,p.y,12,9,.9,'#33415b',-p.a);m.box(p.x,base+5.4,p.y+0.6,11,5,.14,'#c6b396',-p.a,.12)}}
  // Crosswalk decorations no longer float on unrelated roads or hide real junction markings.
- for(let [key,obj] of tiles){if(!obj.mesh.d.length)continue;g3.tiles.set(key,{x:obj.x,z:obj.z,draw:upload3(obj.mesh)});g3.stats.triangles+=obj.mesh.d.length/30}g3.stats.tiles=g3.tiles.size;
+ for(let [key,obj] of tiles){if(!obj.mesh.d.length)continue;g3.tiles.set(key,{x:obj.x,z:obj.z,draw:upload3(obj.mesh),far:obj.far.d.length?upload3(obj.far):null});g3.stats.triangles+=obj.mesh.d.length/30}g3.stats.tiles=g3.tiles.size;
 }
 function perspective3(fovy,ratio,near,far){let f=1/Math.tan(fovy*.5),nf=1/(near-far);return [f/ratio,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0]}
 function norm3(v){let l=Math.hypot(...v)||1;return v.map(q=>q/l)}
@@ -1901,17 +1908,17 @@ function vehicle3LOD(mesh,v,kind='traffic'){
    block(1.1,7.33,0,1.9,.55,1.4,flashing?'#438dff':'#ff597b',1);
  }
 }
-function render3D(){if(!g3.ready)return;
+function render3D(frameDt=1/60){if(!g3.ready)return;
  const gl=webgl;
  const w=canvas.width,h=canvas.height,weather=climateAt(now);
  gl.viewport(0,0,w,h);
  // Cheap sunset sky gradient: colored clears, no textures or post-processing.
  // OpenGL's bottom-to-top scissor bands run only 14 passes on Chromebook GPUs.
  gl.enable(gl.SCISSOR_TEST);
- const bands=14;
+ const bands=32;
  for(let b=0;b<bands;b++){
    const t=(b+.5)/bands;
-   const horizon=[.69,.45,.39],zenith=[.18,.36,.58];
+   const horizon=[.86,.56,.42],zenith=[.16,.37,.65];
    const nightLow=[.055,.105,.17],nightHigh=[.018,.045,.105];
    const color=[0,1,2].map(i=>lerp(lerp(nightLow[i],nightHigh[i],t),lerp(horizon[i],zenith[i],t),weather.day)*(weather.rain?.74:1));
    const y=Math.floor(h*b/bands),top=Math.ceil(h*(b+1)/bands);
@@ -1935,22 +1942,26 @@ function render3D(){if(!g3.ready)return;
  let target=playing?(car||scenic):showroom?preview:scenic;
  let anchorA=playing?target.a:showroom?now*.23+1.0:now*.07+.55;
  let cg=g3.camera,angleDelta=Math.atan2(Math.sin(anchorA-cg.heading),Math.cos(anchorA-cg.heading));
- cg.heading+=angleDelta*(playing?.095:showroom?.058:.019);
- let span=playing?((cameraMode?88:56)+Math.min(9,Math.abs(target.speed)*.04)):showroom?77:127;
- let ht=playing?(cameraMode?44:26):showroom?42:76;
+ cg.heading+=angleDelta*(playing?1-Math.exp(-frameDt*13):showroom?.058:.019);
+ let span=playing?((cameraMode?67:30)+Math.min(6,Math.abs(target.speed)*.035)):showroom?77:127;
+ let ht=playing?(cameraMode?29:13.5):showroom?42:76;
  let xGoal=target.x-Math.sin(cg.heading)*span,zGoal=target.y+Math.cos(cg.heading)*span;
- let yGoal=Math.max(terrainHeight(target.x,target.y)+ht,terrainHeight(xGoal,zGoal)+(playing?13:20));
- let smooth=playing?.19:showroom?.10:.036;
- cg.x=lerp(cg.x,xGoal,smooth);cg.y=lerp(cg.y,yGoal,smooth);cg.z=lerp(cg.z,zGoal,smooth);
- let fwdX=target.x+Math.sin(cg.heading)*(playing?21:showroom?0:38),fwdZ=target.y-Math.cos(cg.heading)*(playing?21:showroom?0:38);
- gl.uniformMatrix4fv(g3.loc.vp,false,new Float32Array(mul3(perspective3(.88,w/h,.2,1150),look3([cg.x,cg.y,cg.z],[fwdX,terrainHeight(fwdX,fwdZ)+(playing?3:showroom?4:18),fwdZ]))));
+ let yGoal=Math.max(terrainHeight(target.x,target.y)+ht,terrainHeight(xGoal,zGoal)+(playing?5:20));
+ let smooth=playing?1-Math.exp(-frameDt*15):showroom?.10:.036;
+ // Anchor horizontal position directly to the car; only heading and height ease.
+ cg.x=playing?xGoal:lerp(cg.x,xGoal,smooth);cg.z=playing?zGoal:lerp(cg.z,zGoal,smooth);cg.y=playing?Math.max(terrainHeight(xGoal,zGoal)+5,lerp(cg.y,yGoal,smooth)):lerp(cg.y,yGoal,smooth);
+ let fwdX=target.x+Math.sin(cg.heading)*(playing?(cameraMode?15:7):showroom?0:38),fwdZ=target.y-Math.cos(cg.heading)*(playing?(cameraMode?15:7):showroom?0:38);
+ const lookY=playing?terrainHeight(target.x,target.y)+(cameraMode?5:4.5):terrainHeight(fwdX,fwdZ)+(showroom?4:18);
+ gl.uniformMatrix4fv(g3.loc.vp,false,new Float32Array(mul3(perspective3(playing&&cameraMode?.86:.93,w/h,.45,6800),look3([cg.x,cg.y,cg.z],[fwdX,lookY,fwdZ]))));
  gl.uniform3f(g3.loc.eye,cg.x,cg.y,cg.z);gl.uniform1f(g3.loc.tick,now);
  // Water is redrawn around the camera, with no invisible world boundary.
- let ocean=new Mesh3();ocean.box(cg.x,-.46,cg.z,2600,.34,2600,'#1c7397');
+ // Broad sea and a world-oriented sunset disk beyond the entire island.
+ if(weather.day>.28&&!weather.rain){const sky=new Mesh3(),a=-1.15,dir=[Math.sin(a),.19,-Math.cos(a)],center=[cg.x+dir[0]*4900,cg.y+dir[1]*4900,cg.z+dir[2]*4900],right=[Math.cos(a),0,Math.sin(a)],up=[-dir[0]*.19,1,-dir[2]*.19];for(const [rad,col] of [[125,'#e5ab84'],[91,'#f3c198'],[66,'#ffe4b6']]){for(let k=0;k<28;k++){const p=t=>[center[0]+rad*(right[0]*Math.cos(t)+up[0]*Math.sin(t)),center[1]+rad*up[1]*Math.sin(t),center[2]+rad*(right[2]*Math.cos(t)+up[2]*Math.sin(t))];sky.tri(center,p(k*TAU/28),p((k+1)*TAU/28),col,2);}}draw3Immediate(sky);}
+ let ocean=new Mesh3();ocean.box(cg.x,-.46,cg.z,13000,.34,13000,'#256e91');
  for(let i=0;i<50;i++){let ix=(i*173+Math.floor(cg.x/400)*53)%1000-500,iz=(i*379+Math.floor(cg.z/400)*83)%1000-500;let wx=cg.x+ix,wz=cg.z+iz;if(coastDistance(wx,wz)<-10){ocean.box(wx,.015+Math.sin(now*1.8+i)*.06,wz,18+(i%4)*5,.027,.4,i%3?'#4e9dbb':'#74b9c9',.23,.2)}}
  draw3Immediate(ocean);
  draw3Buffer(g3.ground);
- let cells=0;for(let cell of g3.tiles.values()){if(Math.abs(cell.x-target.x)>545||Math.abs(cell.z-target.y)>545)continue;draw3Buffer(cell.draw);cells++}g3.stats.visible=cells;
+ let cells=0,farCells=0;for(let cell of g3.tiles.values()){const distance=Math.hypot(cell.x-target.x,cell.z-target.y);if(distance<730){draw3Buffer(cell.draw);cells++;}else if(cell.far){draw3Buffer(cell.far);farCells++;}}g3.stats.visible=cells;g3.stats.distant=farCells;
  let dynamic=new Mesh3();
  if(playing&&car&&weather.rain){
    for(let i=0;i<46;i++){
@@ -2002,16 +2013,18 @@ function renderSoftware3D(){
  sky.addColorStop(1,weather.night?'#173047':'#165879');
  g.fillStyle=sky;g.fillRect(0,0,W,H);
  let showing=mode==='garage',showPreview=showing?{x:120*CITY_COMPACT,y:175*CITY_COMPACT,a:now*.24,template:CARS.find(c=>c.id===garageFocus)||CARS[0],color:save.paint[garageFocus]||(CARS.find(c=>c.id===garageFocus)||CARS[0]).color}:null;
- let live=mode==='playing'||mode==='pause'||mode==='over';let target=live?(car||{x:80,y:20,a:0,speed:0}):showing?showPreview:{x:-465*CITY_COMPACT+Math.sin(now*.08)*75,y:-330*CITY_COMPACT,a:.65+now*.02,speed:0};let ang=target.a,co=Math.cos(ang),si=Math.sin(ang),focal=Math.min(W*1.12,H*1.22),eyeY=softwareHeight(target.x,target.y)+(live?(cameraMode?44:22):showing?33:58);
- function proj(x,y,z){let xx=x-target.x,zz=z-target.y,depth=xx*si-zz*co+(live?(cameraMode?80:39):showing?64:100);
-  if(depth<13)return null;let s=focal/depth;return [W/2+(xx*co+zz*si)*s,H*.16+(eyeY-y)*s,depth,s];}
+ let live=mode==='playing'||mode==='pause'||mode==='over';let target=live?(car||{x:80,y:20,a:0,speed:0}):showing?showPreview:{x:-465*CITY_COMPACT+Math.sin(now*.08)*75,y:-330*CITY_COMPACT,a:.65+now*.02,speed:0};let ang=target.a,co=Math.cos(ang),si=Math.sin(ang),focal=Math.min(W*1.12,H*1.22),eyeY=softwareHeight(target.x,target.y)+(live?(cameraMode?29:13.5):showing?33:58);
+ function proj(x,y,z){let xx=x-target.x,zz=z-target.y,depth=xx*si-zz*co+(live?(cameraMode?67:30):showing?64:100);
+  if(depth<13)return null;let s=focal/depth;return [W/2+(xx*co+zz*si)*s,H*(live?.25:.16)+(eyeY-y)*s,depth,s];}
  function polygon(pts,color){let points=[];for(let p of pts){let q=proj(...p);if(!q)return;points.push(q)}g.fillStyle=color;g.beginPath();g.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)g.lineTo(points[i][0],points[i][1]);g.closePath();g.fill();}
  function outline(pts,color,width=1){let points=[];for(let p of pts){let q=proj(...p);if(!q)return;points.push(q)}g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)g.lineTo(points[i][0],points[i][1]);g.closePath();g.stroke();}
  function shade(h,f){if(h[0]!=='#')return h;let x=h.slice(1);if(x.length===3)x=x.split('').map(a=>a+a).join('');return '#'+[0,2,4].map(i=>Math.max(0,Math.min(255,Math.floor(parseInt(x.slice(i,i+2),16)*f))).toString(16).padStart(2,'0')).join('');}
  // The island is a continuous surface, with open ocean beyond the irregular coast.
- const cells=[];let step=60,anchorX=Math.round(target.x/step)*step,anchorZ=Math.round(target.y/step)*step;for(let dx=-810;dx<=810;dx+=step)for(let dz=-810;dz<=810;dz+=step){let x=anchorX+dx,z=anchorZ+dz,center=coastDistance(x,z);if(center<-40)continue;let depth=dx*si-dz*co;if(depth<-70||depth>1100)continue;cells.push({x,z,depth,center})}
+ const cells=[];
+ // Two nested terrain resolutions: the entire distant island, plus local detail.
+ for(const step of [180,60]){const anchorX=Math.round(target.x/180)*180,anchorZ=Math.round(target.y/180)*180,limit=step===180?5400:720;for(let dx=-limit;dx<=limit;dx+=step)for(let dz=-limit;dz<=limit;dz+=step){if(step===180&&Math.abs(dx)<720&&Math.abs(dz)<720)continue;const x=anchorX+dx,z=anchorZ+dz,center=coastDistance(x,z),depth=(x-target.x)*si-(z-target.y)*co;if(center<-step*.45||depth<-step||depth>5500)continue;cells.push({x,z,depth,step});}}
  cells.sort((a,b)=>b.depth-a.depth);
- for(let cell of cells){let x=cell.x,z=cell.z,s=step*.51;let ht=softwareHeight(x,z),fill=terrainStyle(x,z,ht);polygon([[x-s,softwareHeight(x-s,z-s),z-s],[x+s,softwareHeight(x+s,z-s),z-s],[x+s,softwareHeight(x+s,z+s),z+s],[x-s,softwareHeight(x-s,z+s),z+s]],fill)}
+ for(let cell of cells){let x=cell.x,z=cell.z,s=cell.step*.51;let ht=softwareHeight(x,z),fill=blendTerrainHex(terrainStyle(x,z,ht),'#9eb5bf',clamp((cell.depth-450)/3800,0,.66));polygon([[x-s,softwareHeight(x-s,z-s),z-s],[x+s,softwareHeight(x+s,z-s),z-s],[x+s,softwareHeight(x+s,z+s),z+s],[x-s,softwareHeight(x-s,z+s),z+s]],fill)}
  // Chromebook roads use the same unified junction geometry as WebGL.
  function roadEdge(road,index,offset,rise=.4){
    const pos=roadJoinPoint(road,index,offset),center=road.points[index];
@@ -2026,7 +2039,7 @@ function renderSoftware3D(){
    const p=road.points,half=road.width*.5;
    for(let i=0;i<p.length-1;i++){
      const midX=(p[i].x+p[i+1].x)*.5,midY=(p[i].y+p[i+1].y)*.5;
-     if(Math.hypot(midX-target.x,midY-target.y)>435)continue;
+     if(Math.hypot(midX-target.x,midY-target.y)>2000)continue;
      const junction=nearestJunction(midX,midY);
      if(Math.hypot(p[i+1].x-p[i].x,p[i+1].y-p[i].y)<.18)continue;
      const asphalt=junction&&junction.dist<junction.junction.radius+13&&junction.junction.paved?'#454a51':road.style==='trail'?'#968265':'#454a51';
@@ -2044,9 +2057,10 @@ function renderSoftware3D(){
    polygon([[guard.ax,guard.ha+2.4,guard.ay],[guard.bx,guard.hb+2.4,guard.by],
             [guard.bx,guard.hb+3.04,guard.by],[guard.ax,guard.ha+3.04,guard.ay]],'#d5d8ce');
  }
- let objects=[];for(let b of structures){let dx=b.x-target.x,dz=b.y-target.y,depth=dx*si-dz*co;if(depth>-75&&depth<720&&Math.hypot(dx,dz)<780)objects.push({type:'b',obj:b,depth});}
+ let objects=[];for(let b of structures){let dx=b.x-target.x,dz=b.y-target.y,depth=dx*si-dz*co;if(depth>-75&&depth<2700&&Math.hypot(dx,dz)<2800)objects.push({type:'b',obj:b,depth});}
  for(let i=0;i<trees.length;i++){let t=trees[i],dx=t.x-target.x,dz=t.y-target.y,depth=dx*si-dz*co,dist=Math.hypot(dx,dz);
-   if(depth<-75||depth>570||dist>590)continue;
+   if(depth<-75||depth>2100||dist>2200)continue;
+   if(dist>950&&i%5!==0)continue;
    // Far forest is drawn at reduced detail; the road and near pines stay dense.
    if(dist>355&&i%3!==0)continue;
    if(dist>225&&i%2!==0)continue;
@@ -2060,7 +2074,7 @@ function renderSoftware3D(){
   for(let i=0;i<4;i++){let a=corners[i],bb=corners[(i+1)%4],mid=[(a[0]+bb[0])/2,(a[1]+bb[1])/2],depth=(mid[0]-target.x)*si-(mid[1]-target.y)*co;faces.push({depth,pts:[[a[0],base,a[1]],[bb[0],base,bb[1]],[bb[0],base+h,bb[1]],[a[0],base+h,a[1]]],color:shade(b.color,i%2?.86:.66)});}
   faces.sort((a,b)=>b.depth-a.depth);for(let f of faces)polygon(f.pts,f.color);
   polygon(corners.map(v=>[v[0],base+h,v[1]]),shade(b.roof,1.1));outline(corners.map(v=>[v[0],base+h+.03,v[1]]),'#bcd9dd',.55);
-  let face=faces.at(-1);if(face){let q=face.pts;
+  let face=faces.at(-1);if(face&&Math.hypot(b.x-target.x,b.y-target.y)<650){let q=face.pts;
    for(let row=0;row<Math.min(5,Math.floor(h/7));row++)for(let col=0;col<Math.min(5,Math.floor(b.w/9));col++){
     let u=(col+1)/(Math.min(5,Math.floor(b.w/9))+1),v=(row+1)/(Math.min(5,Math.floor(h/7))+1),a=q[0],bb=q[1],height=h*(.19+v*.7),qx=a[0]+(bb[0]-a[0])*u,qz=a[2]+(bb[2]-a[2])*u,pt=proj(qx,base+height,qz);
     if(pt){g.fillStyle=b.kind==='neon'?'#ee9dff':'#90c4ce';g.fillRect(pt[0]-Math.max(1,pt[3]*.65),pt[1]-Math.max(2,pt[3]*1.1),Math.max(2,pt[3]*1.2),Math.max(2,pt[3]*1.6));}
@@ -2071,6 +2085,7 @@ function renderSoftware3D(){
  const base=softwareHeight(t.x,t.y),h=(t.kind==='fir'?22:t.kind==='pine'?18:t.kind==='palm'?11:13)*t.s;
  const foot=proj(t.x,base,t.y),top=proj(t.x,base+h,t.y);if(!foot||!top)return;
  const sz=Math.min(46,foot[3]*t.s*4.7);
+ if(Math.hypot(t.x-target.x,t.y-target.y)>650){g.fillStyle=blendTerrainHex('#355f4c','#9eb5bf',clamp((Math.hypot(t.x-target.x,t.y-target.y)-650)/3000,0,.6));g.beginPath();g.moveTo(top[0],top[1]);g.lineTo(foot[0]+sz*.6,foot[1]);g.lineTo(foot[0]-sz*.6,foot[1]);g.closePath();g.fill();return;}
  if(t.kind==='rock'){g.fillStyle='#8a928c';g.beginPath();g.ellipse(foot[0],foot[1],sz*.9,sz*.56,-.24,0,TAU);g.fill();return;}
  g.lineWidth=Math.max(1,sz*.10);g.strokeStyle='#72573e';g.beginPath();g.moveTo(foot[0],foot[1]);g.lineTo(top[0],top[1]);g.stroke();
  if(t.kind==='pine'||t.kind==='fir'){
@@ -2127,7 +2142,7 @@ function vehicle(v,type){
 
 }
 
-function render(){resize();if(mode==='lobby'||mode==='departure')renderLobby();else if(webgl)render3D();else renderSoftware3D()}
+function render(dt){resize();if(mode==='lobby'||mode==='departure')renderLobby();else if(webgl)render3D(dt);else renderSoftware3D()}
 function showOverlay(html){lobbyHide();const o=$('overlay');o.classList.remove('hidden');o.classList.remove('homeMode','garageMode','atlasMode');if(mode==='home')o.classList.add('homeMode');if(mode==='garage')o.classList.add('garageMode');if(mode==='atlas')o.classList.add('atlasMode');$('screen').innerHTML=html;keys={};}
 function statsStrip(){return `<div class="heroStats"><div class="heroStat"><span>BANK BALANCE</span><strong class="money">$${fmt(save.wallet)}</strong></div><div class="heroStat"><span>BEST CHASE</span><strong>${timeFmt(save.best)}</strong></div><div class="heroStat"><span>CHASES PLAYED</span><strong>${fmt(save.runs)}</strong></div><div class="heroStat"><span>OWNED VEHICLES</span><strong>${save.owned.length} / ${CARS.length}</strong></div></div>`}
 
@@ -2137,7 +2152,7 @@ let departTime=0;
 function clearLobbyMesh(){if(webgl&&lobby.buffer)webgl.deleteBuffer(lobby.buffer.buffer);lobby.mesh=null;lobby.buffer=null;}
 function renderProperty(){mode='property';const level=save.propertyLevel,next=PROPERTY[level+1];showOverlay('<div class="kicker">WEST COAST // YOUR PROPERTY</div><h1 class="endHeading">THE <span>COMPOUND.</span></h1><p class="subtitle">Build your own vehicle compound with chase earnings. Upgrades visibly change your garage.</p><div class="wallet">$'+fmt(save.wallet)+'</div><div class="resultGrid">'+PROPERTY.map((p,i)=>'<div class="resultStat" style="border-color:'+(i===level?'#79efc5':'#ffffff24')+'"><small>'+(i<=level?'OWNED':i===level+1?'NEXT UPGRADE':'LOCKED')+'</small><strong style="font-size:19px">'+p.name+'</strong><p class="smalltext">'+p.desc+'</p><small>'+(i<=level?'INSTALLED':'$'+fmt(p.cost))+'</small></div>').join('')+'</div><div class="buttons">'+(next?'<button class="btn gold" data-action="propertyBuy" '+(save.wallet<next.cost?'disabled':'')+'>UPGRADE · $'+fmt(next.cost)+'</button>':'<span class="kicker">FULLY UPGRADED</span>')+'<button class="btn primary" data-action="home">RETURN TO GARAGE</button></div>');}
 function startDeparture(){if(mode==='departure')return;mode='departure';departTime=0;keys={};lobbyHide();$('overlay').classList.add('hidden');$('hud').classList.remove('show');startDrivingAudio();$('departure').classList.add('active');}
-function updateDeparture(dt){departTime+=dt;$('departLabel').textContent=departTime<1.8?'OPENING GARAGE':departTime<3.7?'LEAVING THE COMPOUND':'HIT THE ROAD';$('departure').style.setProperty('--fade',String(clamp((departTime-3.75)/.55,0,1)));if(departTime>=4.3){$('departure').classList.remove('active');$('departure').style.setProperty('--fade','0');lobbyReset();beginRun();car.speed=18;car.vx=Math.sin(car.a)*car.speed;car.vy=-Math.cos(car.a)*car.speed;if(webgl){g3.camera.heading=car.a;g3.camera.x=car.x-Math.sin(car.a)*56;g3.camera.z=car.y+Math.cos(car.a)*56;g3.camera.y=terrainHeight(car.x,car.y)+26;}}}
+function updateDeparture(dt){departTime+=dt;$('departLabel').textContent=departTime<1.8?'OPENING GARAGE':departTime<3.7?'LEAVING THE COMPOUND':'HIT THE ROAD';$('departure').style.setProperty('--fade',String(clamp((departTime-3.75)/.55,0,1)));if(departTime>=4.3){$('departure').classList.remove('active');$('departure').style.setProperty('--fade','0');lobbyReset();beginRun();car.speed=18;car.vx=Math.sin(car.a)*car.speed;car.vy=-Math.cos(car.a)*car.speed;if(webgl){g3.camera.heading=car.a;g3.camera.x=car.x-Math.sin(car.a)*30;g3.camera.z=car.y+Math.cos(car.a)*30;g3.camera.y=terrainHeight(car.x,car.y)+13.5;}}}
 const lobbyStations=[
  {id:'garage',x:-26,z:-8,title:'GARAGE',sub:'Cars, paint & upgrades',action:'garage'},
  {id:'start',x:0,z:-13,title:'DEPARTURE',sub:'Start a police chase',action:'start'},
@@ -2399,11 +2414,11 @@ function clickAction(e){const el=e.target.closest('[data-action]');if(!el)return
 }
 $('screen').addEventListener('click',clickAction);
 $('escapeBtn').addEventListener('click',togglePause);
-addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(mode==='lobby'&&k==='e'){e.preventDefault();if(!e.repeat)lobbyUse();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright','shift','escape','w','a','s','d','m','c','v','r'].includes(k))e.preventDefault();if(k==='m'&&!e.repeat){if(mode==='atlas')leaveAtlas();else if(['lobby','playing','pause'].includes(mode))renderAtlas();return}if(k==='c'&&!e.repeat){cameraMode=1-cameraMode;if(mode==='playing')showBanner(cameraMode?'WIDE CAMERA':'CLOSE CAMERA',cameraMode?'SCENIC CHASE VIEW':'NEAR ROAD VIEW',1.2);return}if(k==='r'&&!e.repeat){if(mode==='playing')recoverVehicle(false);return}if(k==='v'&&!e.repeat){soundMuted=!soundMuted;if(mode==='playing')showBanner(soundMuted?'AUDIO MUTED':'AUDIO ENABLED','V TO TOGGLE ENGINE & SIRENS',1);return}if(k==='escape'&&!e.repeat){if(mode==='atlas')leaveAtlas();else togglePause();return}if(mode==='playing'||mode==='lobby')keys[k]=true;});
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(mode==='lobby'&&k==='e'){e.preventDefault();if(!e.repeat)lobbyUse();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright','shift','escape','w','a','s','d','m','c','v','r'].includes(k))e.preventDefault();if(k==='m'&&!e.repeat){if(mode==='atlas')leaveAtlas();else if(['lobby','playing','pause'].includes(mode))renderAtlas();return}if(k==='c'&&!e.repeat){cameraMode=1-cameraMode;if(mode==='playing')showBanner(cameraMode?'SCENIC CAMERA':'CHASE CAMERA',cameraMode?'SCENIC CHASE VIEW':'NEAR ROAD VIEW',1.2);return}if(k==='r'&&!e.repeat){if(mode==='playing')recoverVehicle(false);return}if(k==='v'&&!e.repeat){soundMuted=!soundMuted;if(mode==='playing')showBanner(soundMuted?'AUDIO MUTED':'AUDIO ENABLED','V TO TOGGLE ENGINE & SIRENS',1);return}if(k==='escape'&&!e.repeat){if(mode==='atlas')leaveAtlas();else togglePause();return}if(mode==='playing'||mode==='lobby')keys[k]=true;});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{keys={};if(mode==='playing')togglePause()});
 for(let b of document.querySelectorAll('.touch')){const key=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(mode==='playing'||mode==='lobby'){keys[key]=true;b.classList.add('on')}});for(let evt of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(evt,()=>{keys[key]=false;b.classList.remove('on')})}
-function frame(t){requestAnimationFrame(frame);let dt=last?clamp((t-last)/1000,0,.035):.016;last=t;try{if(mode==='playing')updatePlaying(dt);else{now+=Math.min(dt,.025);if(mode==='lobby')updateLobby(dt);else if(mode==='departure')updateDeparture(dt);}render();drivingAudioUpdate()}catch(err){console.error('ISLAND PURSUIT ERROR',err);$('departure').classList.remove('active');$('hud').classList.remove('show');showOverlay(`<div class="kicker">GAME ERROR</div><h1 class="endHeading">A GLITCH <span>OCCURRED.</span></h1><p class="subtitle">${String(err?.message||err).replace(/[<>&]/g,'')} . You can safely return to the garage. Your purchased cars are saved.</p><button class="btn primary" data-action="home">RETURN TO LOBBY</button>`);mode='error'}}
+function frame(t){requestAnimationFrame(frame);let dt=last?clamp((t-last)/1000,0,.035):.016;last=t;try{if(mode==='playing')updatePlaying(dt);else{now+=Math.min(dt,.025);if(mode==='lobby')updateLobby(dt);else if(mode==='departure')updateDeparture(dt);}render(dt);drivingAudioUpdate()}catch(err){console.error('ISLAND PURSUIT ERROR',err);$('departure').classList.remove('active');$('hud').classList.remove('show');showOverlay(`<div class="kicker">GAME ERROR</div><h1 class="endHeading">A GLITCH <span>OCCURRED.</span></h1><p class="subtitle">${String(err?.message||err).replace(/[<>&]/g,'')} . You can safely return to the garage. Your purchased cars are saved.</p><button class="btn primary" data-action="home">RETURN TO LOBBY</button>`);mode='error'}}
 resize();buildWorld();if(webgl)init3D();else drawWorldBase();renderHome();
 if(new URLSearchParams(location.search).has('qa'))window.__chaseQA={get state(){return {mode,car,cops,traffic,structures,wave,runningSeconds,earned,waterTime,save,stats:g3.stats,webgl:!!webgl}},beginRun,updatePlaying,updateCar,updateCops,resolveVehicleContacts,carCollision,isWater,coastDistance,render3D,spawnCop,renderGarage,finishRun,renderHome,lobby,lobbyStations,updateLobby,lobbyUse,lobbyFree};
 requestAnimationFrame(frame);
