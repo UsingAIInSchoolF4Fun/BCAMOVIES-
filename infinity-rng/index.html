@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.0.1 OFFICIAL RELEASE</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.1 — ORIGIN REBORN</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -401,7 +401,19 @@ body.vault-open #vaultHUD .vault-banner{width:min(280px,80vw);gap:3px;text-align
 #mpBadge{position:fixed;right:12px;top:calc(var(--nav-bottom,58px) + 10px);z-index:7;padding:6px 10px;background:#151e32e8;border-color:#9bd4bb88;color:#d1f7df;font-size:10px;pointer-events:auto}
 body.title-open #mpBadge,body.store-open #mpBadge,body.vault-open #mpBadge,body.nav-expanded #mpBadge,body.mp-open #mpBadge{display:none!important}
 body.mp-open .hud{visibility:hidden;pointer-events:none}
-</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V1.0.1 — OFFICIAL RELEASE</div><p>Roll for auras, explore six areas, complete towers, and upgrade your base.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#87e6ff"/><stop offset=".52" stop-color="#b89aff"/><stop offset="1" stop-color="#ffe0a1"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span>Building the world…</span><div class="power-load-bar" aria-hidden="true"><i></i></div></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-menu-motion-v275")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V1.0.1 · OFFICIAL RELEASE</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
+
+#customNav.origin-locked{opacity:.66}#customNav.origin-locked span:after{content:" · Locked";font-size:.72em;color:#b6a2c6}
+#originCineOverlay[hidden]{display:none!important}
+#originCineOverlay{position:fixed;inset:0;z-index:160;pointer-events:auto;color:#fff;overflow:hidden;background:transparent}
+body.origin-cinematic .top,body.origin-cinematic #rollHistory,body.origin-cinematic #tutorialPanel,body.origin-cinematic #guideFocus,body.origin-cinematic #rewardToast,body.origin-cinematic #hud{visibility:hidden!important}
+.origin-cine-bars:before,.origin-cine-bars:after{content:"";position:absolute;left:0;right:0;height:10vh;background:#080912}
+.origin-cine-bars:before{top:0}.origin-cine-bars:after{bottom:0}
+.origin-cine-copy{position:absolute;left:8%;right:8%;bottom:14vh;text-align:center;text-shadow:0 3px 20px #000,0 0 35px #ab83ff;pointer-events:none}
+.origin-cine-copy small{display:block;color:#e2c9ff;letter-spacing:.25em;font-size:12px;font-weight:800}
+.origin-cine-copy strong{display:block;font-size:clamp(28px,5vw,66px);font-weight:1000;letter-spacing:.09em;margin:8px 0}
+.origin-cine-copy span{display:block;color:#f4e7ff;font-size:clamp(13px,2vw,19px)}
+#originCineSkip{position:absolute;right:18px;bottom:14px;z-index:2;background:#151726d9;border:1px solid #cdb3f777;padding:8px 14px;border-radius:8px;color:#fff;cursor:pointer}
+</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V1.1 — ORIGIN REBORN</div><p>Roll for auras, explore six areas, complete towers, and upgrade your base.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleInfo" hidden></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><polygon points="250,109 372,320 128,320" opacity=".5"/><polygon points="250,391 128,180 372,180" opacity=".5"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#87e6ff"/><stop offset=".52" stop-color="#b89aff"/><stop offset="1" stop-color="#ffe0a1"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span>Building the world…</span><div class="power-load-bar" aria-hidden="true"><i></i></div></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-menu-motion-v275")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V1.1 · ORIGIN REBORN</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Return to main menu">Menu</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div class="parkour-hud panel" id="parkourHud">Skybridge Parkour · 0/12</div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>⚙ Settings</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
  <h3>DISPLAY</h3>
@@ -430,7 +442,7 @@ body.mp-open .hud{visibility:hidden;pointer-events:none}
    <button id="settingsMapButton">WORLD MAP (M)</button>
  </div>
  <button id="closeSettings" class="ghost" style="width:100%;margin-top:12px">Close Settings</button>
- </div><div class="side panel" id="questPanel" role="dialog" aria-label="Ascension journey"><h2>JOURNEY</h2><p>Complete all six towers, collect their shards, and finish the goals below.</p><div id="questPercent" class="eyebrow"></div><div class="quest-track"><span id="questBar"></span></div><div id="questTasks"></div><h3>TOWER SHARDS</h3><div id="questRegions"></div><p id="questNote" style="color:#ffe4a5"></p><button id="questClaim" disabled>Restore the Origin</button><button id="questClose" class="ghost" style="width:100%;margin-top:8px">Close journal</button></div><button id="quickRespawn" title="Return to Origin">Return to Origin</button><div class="panel" id="rollHistory" aria-label="Recent rolls"></div><div class="toast panel" id="toast"></div><div id="rewardToast" role="status" aria-live="polite"><strong></strong><span></span></div><div class="overlay" id="reveal"><svg id="revealArt" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="138"/><circle class="wide" cx="150" cy="150" r="126"/><circle cx="150" cy="150" r="108"/><polygon points="150,15 267,82 267,218 150,285 33,218 33,82"/><polygon points="150,36 249,207 51,207"/><polygon points="150,264 51,93 249,93"/></svg><div class="burst"></div><div class="burst two"></div><div class="reveal" id="revealName"></div><div class="revealodds" id="revealOdds"></div><div class="revealhint">A NEW AURA HAS BEEN DISCOVERED</div></div></div>
+ </div><div class="side panel" id="questPanel" role="dialog" aria-label="Ascension journey"><h2>JOURNEY</h2><div id="originStory" style="padding:12px;margin:8px 0 12px;border:1px solid #b18aff55;border-radius:10px;background:#241c39"><strong style="color:#d9c3ff">THE FRACTURE</strong><p style="margin:6px 0;line-height:1.5">Once, the Origin crystal gave life to the six realms. The Null, a force that consumes energy, struck the crystal and shattered it. Its fragments were hidden in six tower vaults. You are the last Wanderer. Bring the shards home and awaken the core.</p><small>Restore the Origin to unlock Customization.</small></div><p>Complete all six towers, collect their shards, and finish the goals below.</p><div id="questPercent" class="eyebrow"></div><div class="quest-track"><span id="questBar"></span></div><div id="questTasks"></div><h3>TOWER SHARDS</h3><div id="questRegions"></div><p id="questNote" style="color:#ffe4a5"></p><button id="questClaim" disabled>Restore the Origin</button><button id="questClose" class="ghost" style="width:100%;margin-top:8px">Close journal</button></div><button id="quickRespawn" title="Return to Origin">Return to Origin</button><div class="panel" id="rollHistory" aria-label="Recent rolls"></div><div class="toast panel" id="toast"></div><div id="rewardToast" role="status" aria-live="polite"><strong></strong><span></span></div><div class="overlay" id="reveal"><svg id="revealArt" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="138"/><circle class="wide" cx="150" cy="150" r="126"/><circle cx="150" cy="150" r="108"/><polygon points="150,15 267,82 267,218 150,285 33,218 33,82"/><polygon points="150,36 249,207 51,207"/><polygon points="150,264 51,93 249,93"/></svg><div class="burst"></div><div class="burst two"></div><div class="reveal" id="revealName"></div><div class="revealodds" id="revealOdds"></div><div class="revealhint">A NEW AURA HAS BEEN DISCOVERED</div></div></div>
 <script id="livingMenuScript">
 (function(){
  "use strict";
@@ -612,7 +624,7 @@ let rollTable = buildRollTable(),
 function displayOdds(a){return odds[auraLookup.get(a[0])]??Infinity;}
 
 function refreshLuck(){
- const active=Math.min(15,Number((permanentLuck()*(1+equippedPower().luck+state.originProjects.core*.035)*Math.max(state.pendingLuck||1,volcanoZoneActive?2:1,state.boostRolls>0?state.shopBoost:1)).toFixed(3)));
+ const active=Math.min(15,Number((permanentLuck()*(1+equippedPower().luck+originProjectLevel("core")*.035)*Math.max(state.pendingLuck||1,volcanoZoneActive?2:1,state.boostRolls>0?state.shopBoost:1)).toFixed(3)));
  if(active!==rollTable.boost){
   rollTable=buildRollTable(active);rollTable.boost=active;odds=rollTable.odds;
  }
@@ -677,7 +689,7 @@ const state = {
     milestones: Array.isArray(stored.milestones)?stored.milestones.filter(x=>typeof x==="string"):[],
     favorites: Array.isArray(stored.favorites)?stored.favorites.filter(n=>auraLookup.has(n)):[],
     recent:Array.isArray(stored.recent)?stored.recent.filter(x=>x&&auraLookup.has(x.name)&&Number.isFinite(x.odds)).slice(0,5):[],
-    journey:{visited:stored.journey?.visited||{},fragments:stored.journey?.fragments||{},completed:!!stored.journey?.completed,best:Math.max(0,Number(stored.journey?.best)||0)}
+    journey:{visited:stored.journey?.visited||{},fragments:stored.journey?.fragments||{},completed:!!stored.journey?.completed,restoredAtOwned:Math.max(0,Math.floor(Number(stored.journey?.restoredAtOwned)||0)),storySeen:stored.journey?.storySeen===true,best:Math.max(0,Number(stored.journey?.best)||0)}
 };
 const hudPrefs={
     compact: stored.hudPrefs?.compact!==false,
@@ -696,6 +708,7 @@ const hudPrefs={
 luckBoost = stored.luckBoost || 1;
 luckExpires = stored.luckExpires || 0;
 lavaSlowUntil = stored.lavaSlowUntil || 0;
+let originCinematic=null;
 let autoTimer=0,menuOpen=true,worldReady=false,rewardTimer=0;const notificationQueue=[];let activeNotification=null;
 let auto = false,
     busy = false,
@@ -734,9 +747,10 @@ const previousVisualOdds=(()=>{
 // Initialized before world construction, including museum colors on existing saves.
 const auraPaletteCache=new Map();
 const ORIGIN_PROJECTS=[{id:"core",name:"Infinity Core",tiers:["Crystal Core","Tall Core","Grand Core"],benefit:"+3.5% luck per level",color:"#c09aff"},{id:"gate",name:"Frontier Gate",tiers:["Gold Walls","Guardian Spires","Large Gate"],benefit:"Larger gate",color:"#f5d38d"},{id:"garden",name:"Gardens",tiers:["Flower Garden","Crystal Gardens","Greenhouse"],benefit:"More garden decorations",color:"#8de0a7"},{id:"market",name:"Market",tiers:["Market Canopy","Market Hall","Large Market"],benefit:"+2.5% roll speed per level",color:"#f1bc72"},{id:"academy",name:"Academy",tiers:["Study Hall","Library","Large Academy"],benefit:"+5% duplicate credits per level",color:"#82d9f4"},{id:"museum",name:"Aura Gallery",tiers:["Small Gallery","Display Hall","Large Museum"],benefit:"Displays rarest owned aura colors",color:"#ee99d9"}];
-function projectPrice(level,index){return {need:[8,25,60][level]+index*2,cost:[45,140,380][level]+index*12};}
+function projectPrice(level,index){const base=[8,25,60][level]+index*2,after=state.journey.restoredAtOwned;return {need:after?Math.max(base,after+[3,12,30][level]+index*2):base,cost:[45,140,380][level]+index*12};}
 function originLevel(){return Object.values(state.originDesigns).reduce((a,b)=>a+b.filter(n=>n>0).length,0);}
-function selectedOriginDesign(id){return state.originDesigns[id].includes(state.originSelected[id])?state.originSelected[id]:0;}
+function selectedOriginDesign(id){return state.journey.completed&&state.originDesigns[id].includes(state.originSelected[id])?state.originSelected[id]:0;}
+function originProjectLevel(id){return state.journey.completed?state.originProjects[id]:0;}
 const WORLD_THEMES=[{id:"origin",name:"Original",need:0,cost:0,color:0xb477fa,emissive:0x7231ff,inner:0xffabed,paving:0xf2dfeb,trim:0xdcb97f,leaf:0x437951},{id:"frost",name:"Ice",need:15,cost:75,color:0x91ddff,emissive:0x258ac8,inner:0xe9faff,paving:0xc6dbea,trim:0xaed9e8,leaf:0x688da4},{id:"grove",name:"Forest",need:35,cost:150,color:0x70e7a0,emissive:0x21945e,inner:0xdbffd0,paving:0xd5e0c3,trim:0xd4ca8b,leaf:0x397b45},{id:"gold",name:"Desert",need:70,cost:300,color:0xffc36d,emissive:0xd58b23,inner:0xffedb0,paving:0xf0d7ac,trim:0xf2c46c,leaf:0x8b9c58},{id:"astral",name:"Space",need:150,cost:650,color:0x9f8bff,emissive:0x4035db,inner:0xc8e6ff,paving:0xb5badf,trim:0x9db4ed,leaf:0x626c9d}];
 const LUCK_UPGRADES=[{id:"u10",need:10,bonus:.10},{id:"u25",need:25,bonus:.15},{id:"u50",need:50,bonus:.20},{id:"u100",need:100,bonus:.25},{id:"u250",need:250,bonus:.30},{id:"u500",need:500,bonus:.50},{id:"u1000",need:1000,bonus:.50}];
 const SHOP_ITEMS=[
@@ -765,7 +779,7 @@ function updateShopCountdown(){
 }
 const SPEED_UPGRADES=[{id:"s15",need:15,bonus:.10},{id:"s40",need:40,bonus:.15},{id:"s75",need:75,bonus:.20},{id:"s150",need:150,bonus:.25},{id:"s350",need:350,bonus:.30}].map(u=>({...u,speed:true}));
 function permanentSpeed(){return 1+SPEED_UPGRADES.reduce((sum,u)=>sum+(state.claimedUpgrades.includes(u.id)?u.bonus:0),0);}
-function activeRollSpeed(){return permanentSpeed()*(state.speedRolls>0?state.speedBoost:1)*(1+equippedPower().speed+state.originProjects.market*.025);}
+function activeRollSpeed(){return permanentSpeed()*(state.speedRolls>0?state.speedBoost:1)*(1+equippedPower().speed+originProjectLevel("market")*.025);}
 function permanentLuck(){return 1+LUCK_UPGRADES.reduce((sum,u)=>sum+(state.claimedUpgrades.includes(u.id)?u.bonus:0),0);}
 function auraIdentity(a){
  const word=a.length>3?a[4]:({Dust:0,Spark:4,Breeze:10,Frost:2,Flame:7,Storm:8,Venom:6,Astral:9,Celestial:12,Void:5,Eternity:14,INFINITY:15}[a[0]]??0);
@@ -783,7 +797,7 @@ const equippedPowerCache=new Map(),noEquippedPower=Object.freeze({luck:0,speed:0
 function equippedPower(){if(!state.owned[state.equipped])return noEquippedPower;const name=state.equipped;if(!equippedPowerCache.has(name))equippedPowerCache.set(name,Object.freeze(auraPower(A[auraLookup.get(name)??0])));return equippedPowerCache.get(name);}
 function auraPowerLabel(a){const p=auraPower(a),labels={luck:"luck",speed:"roll speed",credits:"duplicate credit bonus",move:"exploration speed",glide:"glide speed"};return Object.entries(p).filter(([k,v])=>v>0).map(([k,v])=>"+"+(v*100).toFixed(1).replace(/\.0$/,"")+"% "+labels[k]).join(" · ");}
 function duplicateCredits(a){const rarity=archiveOdds(a);return Math.max(1,Math.min(250,Math.floor(Math.sqrt(Number.isFinite(rarity)?rarity:a[1])/2)));}
-function grantAura(a){if(isVaultAura(a)&&state.owned[a[0]])return 0;const duplicate=!!state.owned[a[0]];const base=duplicate?duplicateCredits(a):0,bonus=base*(equippedPower().credits+state.originProjects.academy*.05)+state.creditBonusCarry;const extra=duplicate?Math.floor(bonus):0,credits=base+extra;if(duplicate)state.creditBonusCarry=bonus-extra;state.owned[a[0]]=(state.owned[a[0]]||0)+1;state.credits=Math.min(1000000000,state.credits+credits);return credits;}
+function grantAura(a){if(isVaultAura(a)&&state.owned[a[0]])return 0;const duplicate=!!state.owned[a[0]];const base=duplicate?duplicateCredits(a):0,bonus=base*(equippedPower().credits+originProjectLevel("academy")*.05)+state.creditBonusCarry;const extra=duplicate?Math.floor(bonus):0,credits=base+extra;if(duplicate)state.creditBonusCarry=bonus-extra;state.owned[a[0]]=(state.owned[a[0]]||0)+1;state.credits=Math.min(1000000000,state.credits+credits);return credits;}
 // Existing clears qualify for their new fixed reward without replaying the tower.
 for(const r of ASCENSION_REGIONS){
  if(!state.trialWins[r.id])continue;
@@ -809,6 +823,7 @@ function gameSound(kind){
  try{
  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
  soundContext=soundContext||new Audio();if(soundContext.state==="suspended")soundContext.resume().catch(()=>{});
+ if(kind==="originBoom"){const now=soundContext.currentTime,o=soundContext.createOscillator(),g=soundContext.createGain();o.type="sine";o.frequency.setValueAtTime(75,now);o.frequency.exponentialRampToValueAtTime(28,now+1.1);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.16,now+.045);g.gain.exponentialRampToValueAtTime(.0001,now+1.3);o.connect(g);g.connect(soundContext.destination);o.start(now);o.stop(now+1.35);return;}
  const now=soundContext.currentTime,notes=({roll:[220,330],rare:[392,523,659,784],celestial:[196,294,392,587,784,988],transcendent:[130,196,261,392,523,784,1046],discovery:[440,659,880],milestone:[330,440,554,660,880],fragment:[523,659,880],jump:[160,240]})[kind]||[330];
  notes.forEach((freq,i)=>{const o=soundContext.createOscillator(),g=soundContext.createGain();const t=now+i*.105;o.type="sine";o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g);g.connect(soundContext.destination);o.start(t);o.stop(t+.25);});
  }catch(e){}
@@ -1027,7 +1042,7 @@ function finishReveal(a,rolledOdds=displayOdds(a),isNew=false,isBest=false) {
 }
 
 function roll() {
-    if (busy||menuOpen||rewardVault||!$("merchantPanel").hidden) return;
+    if (busy||menuOpen||rewardVault||originCinematic||!$("merchantPanel").hidden) return;
     clearTimeout(autoTimer);
     if($("reveal").classList.contains("show")){if(auto)autoTimer=setTimeout(()=>{if(auto)roll();},500);return;}
     busy = true;gameSound("roll");
@@ -2742,7 +2757,7 @@ function buildSpawnHub(){
  return {root,baseY:base,topY:top,themeMaterials:{crystalMat,innerMat,paving,trim,leaves,glow,violet},crystal:animations.crystal,halo:animations.halo,banners:animations.banners,
   waterfalls:animations.waterfalls,lights:animations.lights,motes:animations.motes,
   orbiters:animations.orbiters,
-  spray:animations.spray,foam:animations.foam,magicalLight};
+  spray:animations.spray,sprayMesh:spray,waterfallRing,foam:animations.foam,magicalLight,conditionMaterials:[stone,edge,trim,plaster,violet,glow,cyan,goldLight,leaves,bloom,darkWater,paving,slate,timber]};
 }
 let frontierGateModel=null;
 const frontierGateLeaves=[];let frontierGateCrest=null,frontierGateOpen=0;
@@ -2811,18 +2826,36 @@ function buildOriginIsland(){
 }
 buildOriginIsland();
 const spawnHub=buildSpawnHub();
+// Dormant Origin: the core is shattered, its fountain has stopped and its plaza is scarred.
+const originRuin=new T.Group();spawnHub.root.add(originRuin);
+const ruinStone=new T.MeshStandardMaterial({color:0x514b60,roughness:1,flatShading:true});
+const ruinCrystal=new T.MeshStandardMaterial({color:0x302840,emissive:0x45234f,emissiveIntensity:.09,roughness:.82,flatShading:true});
+for(let i=0;i<9;i++){const a=i*2.39996,rad=2.1+(i%4)*1.05;const shard=mesh(new T.OctahedronGeometry(1.3+(i%3)*.48,0),ruinCrystal,originRuin,Math.cos(a)*rad,6.1+(i%3)*.42,-4+Math.sin(a)*rad);shard.scale.set(.8,1.35,.65);shard.rotation.set(.6+i*.43,a,.55+i*.27);shard.castShadow=false;}
+for(let i=0;i<16;i++){const a=i*Math.PI/8+.19,r=13+(i%3)*3.1;const debris=box(.75+(i%3)*.4,.32+(i%2)*.16,1.25,ruinStone,originRuin,Math.cos(a)*r,2.77,-4+Math.sin(a)*r);debris.rotation.set(.13,a,.21);debris.castShadow=false;}
+const crackMat=new T.MeshBasicMaterial({color:0x302635,side:T.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+for(let i=0;i<9;i++){let a=i*Math.PI*2/9+.13,prev=[Math.cos(a)*11,Math.sin(a)*11-4];for(let j=0;j<5;j++){const rad=11+(j+1)*4.1,ang=a+Math.sin(i*3.7+j*2.1)*.085,n=[Math.cos(ang)*rad,Math.sin(ang)*rad-4],dx=n[0]-prev[0],dz=n[1]-prev[1];const crack=box(Math.hypot(dx,dz),.018,.11+(j%2)*.07,crackMat,originRuin,(prev[0]+n[0])/2,2.531,(prev[1]+n[1])/2);crack.rotation.y=-Math.atan2(dz,dx);crack.castShadow=false;prev=n;}}
+const originMaterialDefaults=spawnHub.conditionMaterials.map(mat=>({mat,color:mat.color.clone(),emissive:mat.emissive?.clone(),intensity:mat.emissiveIntensity,roughness:mat.roughness}));
+function originAwake(){return state.journey.completed&&(!originCinematic||originCinematic.ignited);}
+function syncOriginPower(){
+ const awake=originAwake();
+ for(const o of originMaterialDefaults){o.mat.color.copy(o.color);if(o.emissive)o.mat.emissive.copy(o.emissive);o.mat.emissiveIntensity=o.intensity;o.mat.roughness=o.roughness;if(!awake){o.mat.color.lerp(new T.Color(0x4a4650),.64);if(o.mat.emissive)o.mat.emissive.multiplyScalar(.08);o.mat.emissiveIntensity=0;o.mat.roughness=Math.max(.78,o.roughness);}}
+ originRuin.visible=!awake;spawnHub.crystal.visible=awake;spawnHub.waterfallRing.visible=awake;spawnHub.sprayMesh.visible=awake;spawnHub.foam.visible=awake;spawnHub.motes.forEach(m=>m.mesh.visible=awake);
+ spawnHub.magicalLight.intensity=awake?2.6:0;
+ if(awake)applyWorldTheme();else worldThemeOrnaments.visible=false;
+}
 // Each save owns its own world appearance; only cosmetic materials change.
 const worldThemeOrnaments=new T.Group();spawnHub.crystal.add(worldThemeOrnaments);
 const worldThemeAccent=new T.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.8,metalness:.4,roughness:.35});
 for(let i=0;i<6;i++){const a=i*Math.PI/3;const gem=mesh(new T.OctahedronGeometry(.7,0),worldThemeAccent,worldThemeOrnaments,Math.cos(a)*5.2,12.5,Math.sin(a)*5.2);gem.scale.y=1.8;gem.castShadow=false;}
 const worldThemeCrown=torus(5.2,.11,worldThemeAccent,worldThemeOrnaments,0,12.5,0);worldThemeCrown.rotation.x=Math.PI/2;worldThemeCrown.castShadow=false;
 function applyWorldTheme(){
+ if(!originAwake())return;
  const t=WORLD_THEMES.find(v=>v.id===state.worldTheme)||WORLD_THEMES[0],m=spawnHub.themeMaterials;
  m.crystalMat.color.setHex(t.color);m.crystalMat.emissive.setHex(t.emissive);m.innerMat.color.setHex(t.inner);m.innerMat.emissive.setHex(t.emissive);
  m.paving.color.setHex(t.paving);m.trim.color.setHex(t.trim);m.leaves.color.setHex(t.leaf);m.glow.color.setHex(t.color);m.glow.emissive.setHex(t.emissive);m.violet.color.setHex(t.color).multiplyScalar(.5);m.violet.emissive.setHex(t.emissive).multiplyScalar(.2);
  spawnHub.magicalLight.color.setHex(t.color);worldThemeAccent.color.setHex(t.inner);worldThemeAccent.emissive.setHex(t.emissive);worldThemeOrnaments.visible=t.id!=="origin";
 }
-applyWorldTheme();
+syncOriginPower();
 
 // Independent construction tracks. Each stage is real geometry, saved per Origin.
 const projectStages=new Map(),projectDisplayGems=[];
@@ -2904,7 +2937,7 @@ function buildOriginProjects(){
  }
 }
 function applyOriginProjects(){
- for(const [key,g] of projectStages){const [id,level]=key.split(":");g.visible=selectedOriginDesign(id)>=Number(level);}
+ for(const [key,g] of projectStages){const [id,level]=key.split(":");g.visible=originAwake()&&selectedOriginDesign(id)>=Number(level);}
  const best=Object.keys(state.owned).filter(n=>auraLookup.has(n)).map(n=>A[auraLookup.get(n)]).sort((a,b)=>archiveOdds(b)-archiveOdds(a)).slice(0,3);
  projectDisplayGems.forEach(({o,mat},i)=>{const a=best[i];o.visible=!!a;if(a){mat.color.setHex(auraColor(a));mat.emissive.setHex(auraColor(a));}});
 }
@@ -2925,8 +2958,8 @@ const completedOriginCrown=new T.Group();completedOriginCrown.position.set(0,25,
 const restorationGold=new T.MeshStandardMaterial({color:0xffe3a1,emissive:0xffc65a,emissiveIntensity:1.45,metalness:.45,roughness:.25});
 for(let i=0;i<3;i++){const ring=torus(10+i*2.2,.13,restorationGold,completedOriginCrown,0,i*.9,0,56);ring.rotation.set(Math.PI/2+i*.24,0,i*.65);ring.castShadow=false;}
 for(let i=0;i<6;i++){const a=i*Math.PI/3,o=mesh(new T.OctahedronGeometry(.82),restorationGold,completedOriginCrown,Math.cos(a)*12,1,Math.sin(a)*12);o.scale.y=2.25;o.castShadow=false;}
-completedOriginCrown.visible=state.journey.completed;
-function syncOriginRestoration(){for(const o of originFragmentMonuments)o.root.visible=!!state.journey.fragments[o.region.id];completedOriginCrown.visible=state.journey.completed;}
+completedOriginCrown.visible=originAwake();
+function syncOriginRestoration(){for(const o of originFragmentMonuments)o.root.visible=!!state.journey.fragments[o.region.id];completedOriginCrown.visible=originAwake();}
 function animateOriginRestoration(t){for(let i=0;i<originFragmentMonuments.length;i++){const o=originFragmentMonuments[i];if(!o.root.visible)continue;o.floating.position.y=6.9+Math.sin(t*1.4+i)*.32;o.floating.rotation.y=t*.43+i;o.ring.rotation.z=.32*Math.sin(t*.7+i);o.beam.material.opacity=.19+.07*Math.sin(t*2+i);}if(completedOriginCrown.visible){completedOriginCrown.rotation.y=t*.15;completedOriginCrown.position.y=25+Math.sin(t*.8)*.45;}}
 
 
@@ -3412,6 +3445,7 @@ for(const p of [
 ])worldSign(p[0],p[1],p[2],p[3]);
 
 function animateSpawnHub(t){
+ if(!originAwake()){animateOriginRestoration(t);return;}
  spawnHub.crystal.rotation.y=t*.14;
  spawnHub.crystal.position.y=5.6+Math.sin(t*1.45)*.18;
  spawnHub.halo.forEach((ring,i)=>{ring.rotation.z+=.0015*(i%2?1:-1);ring.rotation.y+=.0025;});
@@ -3427,7 +3461,7 @@ function animateSpawnHub(t){
  spawnHub.lights.forEach((light,i)=>{light.scale.setScalar(1+Math.sin(t*5.5+i)*.045);});
  const restored=ASCENSION_REGIONS.filter(r=>state.journey.fragments[r.id]).length;
  spawnHub.magicalLight.intensity=2.6+restored*.32+Math.sin(t*1.7)*.24;
- spawnHub.crystal.scale.setScalar(1+restored*.065+(state.journey.completed?.16:0));animateOriginRestoration(t);
+ spawnHub.crystal.scale.setScalar(1+restored*.065+(state.journey.completed?.16:0));if(originCinematic){const rise=Math.max(0,Math.min(1,(originCinematic.elapsed-2.9)/2.0)),ease=rise*rise*(3-2*rise);spawnHub.crystal.position.y=2.8+2.8*ease;spawnHub.crystal.scale.multiplyScalar(.35+.65*ease);}animateOriginRestoration(t);
  spawnHub.motes.forEach((m,i)=>{
   m.mesh.position.set(m.x+Math.sin(t*.55+m.phase)*.7,m.y+Math.sin(t*1.3+m.phase)*.55,m.z+Math.cos(t*.55+m.phase)*.65);
   m.mesh.rotation.y=t*.85+i;
@@ -5415,7 +5449,7 @@ function updateAuraPose(t,dt,moving,onGround,gliding,stride){
  const descent=airborne&&velocityY<-.8;
  const idle=!moving&&onGround&&!gliding;
  const stridePower=sprinting?1.35:1;
- const p=equippedAuraProfile,active=!rewardVault?.world&&!!state.owned[state.equipped];
+ const p=equippedAuraProfile,active=!auraSuppressed()&&!!state.owned[state.equipped];
  const float=active&&p.hover&&hudPrefs.auraFX&&!gliding;
  const settled=onGround&&!moving;
  const hoverY=float?(settled?.58+.19*Math.sin(t*1.7):.17+.06*Math.sin(t*2.4)):0;
@@ -6743,11 +6777,13 @@ function rememberSafePosition(){if(!worldReady||!enteredProfile||gliding||active
 function restoreSafePosition(){const p=state.safePosition;if(!p)return;const floor=safeSavePoint(p.x,p.z);if(floor===null)return;player.position.set(p.x,floor+.1,p.z);yaw=p.yaw;velocityY=0;onGround=false;wasInOrigin=p.z<-420;}
 let pendingRenderScale=null,slowPerfWindows=0,fastPerfWindows=0;function updatePerfReadout(now){if(now-perfStarted<1000){perfCount++;return;}const fps=perfCount*1000/(now-perfStarted);if(now-perfStarted>2000){slowPerfWindows=fastPerfWindows=0;}else{slowPerfWindows=fps<27?slowPerfWindows+1:0;fastPerfWindows=fps>50?fastPerfWindows+1:0;const maxScale=Math.min(devicePixelRatio,hudPrefs.performance?.85:lowPowerDevice?1:1.18),minScale=Math.min(maxScale,.68);if(slowPerfWindows>=3&&renderScale>minScale+.025){pendingRenderScale=Math.max(minScale,renderScale-.10);slowPerfWindows=0;}else if(fastPerfWindows>=10&&renderScale<maxScale-.025){pendingRenderScale=Math.min(maxScale,renderScale+.05);fastPerfWindows=0;}}const node=$("performanceReadout");if(!node.hidden){const info=renderer.info;node.textContent=Math.round(perfCount*1000/(now-perfStarted))+" FPS\n"+info.render.calls.toLocaleString()+" draw calls · "+Math.round(renderScale*100)+"% render scale\n"+info.render.triangles.toLocaleString()+" triangles\n"+info.memory.geometries+" geometries · "+info.memory.textures+" textures";}perfStarted=now;perfCount=0;}
 window.addEventListener("pagehide",()=>{if(enteredProfile)save();});
+function auraSuppressed(){return !!(activeAdventure||activeBiomeTrial||rewardVault||originCinematic);}
 function animatePlayerAura(t,dt,moving,onGround,gliding){
     let stride = moving&&onGround ? Math.sin(t * ((sprintToggle||keys.ShiftLeft||keys.ShiftRight) ? 16.5 : 10.5)) * .65 : 0;
     updateAuraPose(t,dt,moving,onGround,gliding,stride);
-    // Vaults suppress visuals, never the equipped aura or its passive benefits.
-    if(rewardVault?.world){aura.visible=false;auraGround.visible=false;auraDominion.visible=false;auraTag.visible=false;auraLight.intensity=0;equipCeremony.visible=false;return;}
+    // Tower trials and vaults suppress the entire aura, not the saved equipment.
+    if(auraSuppressed()){aura.visible=false;auraGround.visible=false;auraDominion.visible=false;auraTag.visible=false;auraLight.intensity=0;equipCeremony.visible=false;equipCeremonyTimer=0;return;}
+    aura.visible=true;auraTag.visible=!!state.owned[state.equipped];
     updateEquipCeremony(dt,t);
     animateAuraSpectrum(t);
     // Rarity controls the tempo and scope of each effect: slow common dust,
@@ -6900,6 +6936,7 @@ function finishWorldLoading(){
       return;
     }
     const dt=Math.min(clock.getDelta(),.10),t=clock.elapsedTime;
+    if(originCinematic){updateOriginCinematic(dt,t);return;}
     if(mpPanelOpen()){clock.getDelta();return;}
     if(frameN%8===0||frameN===0){viewAltitude=Math.max(0,player.position.y-ground(player.position.x,player.position.z));highView=highView?viewAltitude>32:viewAltitude>46;const far=farGroundcover?viewAltitude>58:viewAltitude>76;if(far!==farGroundcover){farGroundcover=far;for(const m of altitudeGroundcover)m.visible=!far;}}
     updateGuideLayout();
@@ -7234,18 +7271,20 @@ function journeyCounts(){
  const owned=Object.keys(state.owned).length,rolls=state.rolls;
  return {visited,fragments,towers,owned,rolls,ready:visited===6&&fragments===6&&towers===6&&owned>=18&&rolls>=50};
 }
-function atJourneyHub(){return Math.hypot(player.position.x,player.position.z-(ORIGIN_Z+35))<30&&!gliding&&!activeAdventure;}
+function atJourneyHub(){return Math.hypot(player.position.x,player.position.z-(ORIGIN_Z+35))<30&&!gliding&&!activeAdventure&&!activeBiomeTrial&&!rewardVault&&!originCinematic;}
 function refreshJourney(){
  const c=journeyCounts(),completed=state.journey.completed;
  const progress=Math.round(100*(c.visited/6+c.fragments/6+c.towers/6+Math.min(1,c.owned/18)+Math.min(1,c.rolls/50))/5);
- $("questObjective").textContent=completed?"Journey complete":c.ready?"Return to Origin to finish":"Journey · "+progress+"% · "+c.fragments+"/6 fragments";
+ $("questObjective").textContent=completed?"Chapter II · Rebuild your Origin":c.ready?"Return to Origin · Awaken the core":"Chapter I · "+progress+"% · "+c.fragments+"/6 shards";
+ $("customNav").title=completed?"Customize your restored Origin":"Locked until the Origin is restored";$("customNav").setAttribute("aria-label",completed?"Customization":"Customization locked until Origin restoration");$("customNav").classList.toggle("origin-locked",!completed);
+ $("originStory").hidden=completed;
  if(!questPanel.classList.contains("open"))return;
- $("questPercent").textContent=completed?"JOURNEY COMPLETE":progress+"% OF JOURNEY COMPLETE";
+ $("questPercent").textContent=completed?"CHAPTER II · ORIGIN REBORN":progress+"% · CHAPTER I: THE FRACTURE";
  $("questBar").style.width=progress+"%";
  const row=(name,n,max)=>'<div class="quest-line '+(n>=max?'done':'')+'"><span>'+name+'</span><span>'+Math.min(n,max)+' / '+max+'</span></div>';
  $("questTasks").innerHTML=row("Visit all six areas",c.visited,6)+row("Collect tower shards",c.fragments,6)+row("Complete the towers",c.towers,6)+row("Discover unique auras",c.owned,18)+row("Roll for auras",c.rolls,50);
  $("questRegions").innerHTML=ASCENSION_REGIONS.map(r=>'<div class="quest-line '+(state.journey.fragments[r.id]?'done':'')+'"><span>'+r.name+'</span><span>'+(state.journey.fragments[r.id]?'Recovered':'Inside tower vault')+(state.trialWins[r.id]?' · Tower cleared':'')+'</span></div>').join("");
- $("questNote").textContent=completed?"You restored the Origin. Infinity Ascendant is yours; keep exploring.":c.ready?(atJourneyHub()?"The core is ready. Restore the Origin to complete the story.":"Return to the spawn plaza to restore the core."):"Complete towers and claim their vault fragments. Gold diamonds mark unclaimed vaults. Best roll: "+(state.journey.best?"1 in "+state.journey.best.toLocaleString():"not recorded yet")+".";
+ $("questNote").textContent=completed?"The Origin lives again. Infinity Ascendant and Customization are unlocked. Discover more auras and earn credits to rebuild your home.":c.ready?(atJourneyHub()?"The six shards are united. Awaken the core and unlock Customization.":"Return to the Origin plaza. The core is ready to awaken."):"The Null shattered the core and scattered its six shards. Clear the towers, recover their vault fragments, and bring them home to restore the Origin.";
  $("questClaim").disabled=completed||!c.ready||!atJourneyHub();
  $("questClaim").textContent=completed?"Origin restored":"Restore the Origin";
 }
@@ -7259,14 +7298,61 @@ function toggleJourney(){
 }
 $("questButton").onclick=toggleJourney;$("questClose").onclick=()=>questPanel.classList.remove("open");
 document.addEventListener("keydown",e=>{if(!menuOpen&&e.code==="KeyJ"&&!e.repeat&&!e.target?.matches?.("input,textarea,select,[contenteditable]"))toggleJourney();});
+// Chapter I finale: real-world camera flight, sky shockwave, crystal reassembly.
+const originCineOverlay=document.createElement("div");originCineOverlay.id="originCineOverlay";originCineOverlay.hidden=true;
+originCineOverlay.innerHTML='<div class="origin-cine-bars"></div><div class="origin-cine-copy"><small>CHAPTER I · THE FRACTURE</small><strong>THE ORIGIN AWAKENS</strong><span>The six shards are returning to the core.</span></div><button id="originCineSkip" type="button">Skip cinematic</button>';
+document.body.append(originCineOverlay);
+function makeOriginCineFX(){
+ const root=new T.Group();root.position.set(0,spawnHub.baseY+13,ORIGIN_Z-6.24);scene.add(root);
+ const rings=[];for(let i=0;i<3;i++){const mat=new T.MeshBasicMaterial({color:[0xd7c4ff,0x97eaff,0xffe5a2][i],transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});const ring=mesh(new T.TorusGeometry(1,.024,8,96),mat,root,0,35+i*1.1,0);ring.rotation.x=Math.PI/2;ring.castShadow=false;rings.push(ring);}
+ const beamMat=new T.MeshBasicMaterial({color:0xcaaeff,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});
+ const beam=mesh(new T.CylinderGeometry(2.1,3.5,140,24,1,true),beamMat,root,0,69,0);beam.castShadow=false;
+ const gems=[];for(let i=0;i<6;i++){const mat=new T.MeshStandardMaterial({color:ASCENSION_REGIONS[i].color,emissive:ASCENSION_REGIONS[i].color,emissiveIntensity:2,roughness:.24});const gem=mesh(new T.OctahedronGeometry(.85,0),mat,root);gem.scale.y=1.8;gem.castShadow=false;gems.push(gem);}
+ const light=new T.PointLight(0xd4b1ff,0,120,2);root.add(light);
+ return {root,rings,beam,gems,light};
+}
+function igniteOrigin(){
+ if(!originCinematic||originCinematic.ignited)return;
+ originCinematic.ignited=true;syncOriginPower();syncOriginRestoration();applyOriginProjects();refreshLuck();
+ if(!hudPrefs.reduced)gameSound("originBoom");
+ originCineOverlay.querySelector("strong").textContent="ORIGIN REBORN";
+ originCineOverlay.querySelector("span").textContent="The Null's silence is broken.";
+}
+function finishOriginCinematic(){
+ const cine=originCinematic;if(!cine)return;
+ igniteOrigin();originCinematic=null;originCineOverlay.hidden=true;document.body.classList.remove("origin-cinematic");
+ scene.remove(cine.fx.root);cine.fx.root.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose()});
+ camera.position.copy(cine.camera);camera.fov=cine.fov;camera.updateProjectionMatrix();renderer.toneMappingExposure=cine.exposure;clearGameKeys();syncOriginPower();syncOriginRestoration();applyOriginProjects();refreshLuck();renderAura();refreshJourney();save();
+ trialNotification("CHAPTER II · ORIGIN REBORN\nCUSTOMIZATION UNLOCKED · Infinity Ascendant unlocked.\nRoll new auras and earn credits to rebuild your Origin.");
+}
+function updateOriginCinematic(dt,t){
+ const cine=originCinematic;if(!cine)return;cine.elapsed+=dt;const s=cine.elapsed,fx=cine.fx;
+ if(s>=2.9)igniteOrigin();
+ animateSpawnHub(t);updateDayNight(dt);setWorldUniformTime(skyDomeMaterial,t,'sky');
+ const coreZ=ORIGIN_Z-6.24,base=spawnHub.baseY;
+ const easing=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+ const orbit=easing(s/7.8),angle=.35+orbit*1.3,rad=64+32*easing((s-2)/2.7)-17*easing((s-5.3)/2.4);
+ const target=new T.Vector3(Math.sin(angle)*rad,base+24+31*easing((s-1.6)/3.4),coreZ+Math.cos(angle)*rad);
+ camera.position.lerpVectors(cine.camera,target,easing(s/.95));camera.lookAt(0,base+12+17*easing((s-2.5)/2.2),coreZ);
+ camera.fov=60+8*easing((s-2.8)/.65)-8*easing((s-4)/2);camera.updateProjectionMatrix();skySphere.position.copy(camera.position);
+ for(let i=0;i<fx.gems.length;i++){const a=i*Math.PI/3+s*.7,r=18*(1-easing((s-.4)/2.5)),g=fx.gems[i];g.visible=s<2.9;g.position.set(Math.cos(a)*r,2+7*easing(s/2.9)+Math.sin(s*2+i)*.55,Math.sin(a)*r);g.rotation.y=s*2+i;}
+ const age=s-2.9;fx.beam.material.opacity=age>=0?Math.min(.65,age*3)*Math.max(0,1-age/3.2):0;fx.light.intensity=age>=0?16*Math.exp(-age*.85):2+Math.max(0,s)*2;
+ for(let i=0;i<fx.rings.length;i++){const a=age-i*.22,ring=fx.rings[i];ring.visible=a>=0&&a<3.6;ring.scale.setScalar(3+Math.max(0,a)*52);ring.material.opacity=ring.visible?.85*(1-a/3.6):0;}
+ if(age>=0&&age<.6)renderer.toneMappingExposure+=.34*(1-age/.6);
+ animatePlayerAura(t,dt,false,true,false);
+ renderer.render(scene,camera);
+ if(s>=7.8)finishOriginCinematic();
+}
+$("originCineSkip").onclick=finishOriginCinematic;
+document.addEventListener("keydown",e=>{if(!originCinematic)return;e.stopImmediatePropagation();e.preventDefault();if(e.key==="Escape")finishOriginCinematic();},true);
 $("questClaim").onclick=()=>{
- if(state.journey.completed||!journeyCounts().ready||!atJourneyHub())return;
- state.journey.completed=true;state.owned[ASCENDANT]=1;state.equipped=ASCENDANT;syncOriginRestoration();
- save();updateHUD();renderAura();refreshJourney();questPanel.classList.remove("open");
- gameSound("transcendent");trialNotification("THE ORIGIN IS RESTORED!\nINFINITY ASCENDANT UNLOCKED\nYour journey is complete. Keep exploring!");
- const overlay=$("reveal");clearTimeout(revealTimer);overlay.classList.remove("tease");overlay.dataset.grade="transcendent";overlay.style.setProperty("--burst","#ffe6aa");
- $("revealName").textContent="INFINITY ASCENDANT";$("revealOdds").textContent="JOURNEY COMPLETE · EXCLUSIVE AURA";overlay.querySelector(".revealhint").textContent="THE ORIGIN IS RESTORED";overlay.classList.add("show");
- revealTimer=setTimeout(()=>overlay.classList.remove("show"),4200);
+ if(state.journey.completed||!journeyCounts().ready||!atJourneyHub()||busy)return;
+ auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";clearTimeout(revealTimer);$("reveal").classList.remove("show","tease","cinematic");questPanel.classList.remove("open");closeMerchant();closeWorldMap();setGameNav(false);clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();
+ state.journey.completed=true;state.owned[ASCENDANT]=1;state.equipped=ASCENDANT;state.journey.restoredAtOwned=Object.keys(state.owned).length;
+ // Save the reward immediately, so closing the tab cannot lose the restoration.
+ originCinematic={elapsed:0,ignited:false,fx:makeOriginCineFX(),camera:camera.position.clone(),fov:camera.fov,exposure:renderer.toneMappingExposure};
+ save();updateHUD();refreshJourney();if(tutorialStep>=0)finishTutorial();originCineOverlay.hidden=false;document.body.classList.add("origin-cinematic");gameSound("transcendent");
+ if(hudPrefs.reduced)finishOriginCinematic();
 };
 for(const site of adventureCourses){
  const [ex,ez]=site.entry||[site.x,site.z+18];let x=ex,z=ez;
@@ -7500,7 +7586,8 @@ function playStoreEntrance(tab){
  setTimeout(()=>panel.classList.remove("store-arrival"),950);
 }
 function openMerchant(tab){
- if(menuOpen||activeAdventure||activeBiomeTrial||rewardVault||gliding)return;if(tab!=="architect"&&(Math.hypot(player.position.x+(tab==="shop"?61.5:-61.5),player.position.z-ORIGIN_Z+9.36)>=19||gliding||activeAdventure))return;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";merchantTab=tab;setGameNav(false);document.body.classList.toggle("customization-open",tab==="architect");closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();$("merchantPanel").hidden=false;document.body.classList.add("store-open");renderMerchant();$("merchantPanel").querySelector(".store-content").scrollTop=0;playStoreEntrance(tab);updateTutorial(tab==="architect"?"customization":tab);
+ if(tab==="architect"&&!state.journey.completed){showReward("CUSTOMIZATION LOCKED","Recover the six shards and restore the Origin first.","#c8b4ff");return;}
+ if(originCinematic||menuOpen||activeAdventure||activeBiomeTrial||rewardVault||gliding)return;if(tab!=="architect"&&(Math.hypot(player.position.x+(tab==="shop"?61.5:-61.5),player.position.z-ORIGIN_Z+9.36)>=19||gliding||activeAdventure))return;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";merchantTab=tab;setGameNav(false);document.body.classList.toggle("customization-open",tab==="architect");closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();$("merchantPanel").hidden=false;document.body.classList.add("store-open");renderMerchant();$("merchantPanel").querySelector(".store-content").scrollTop=0;playStoreEntrance(tab);updateTutorial(tab==="architect"?"customization":tab);
 }
 const merchantMarkers=[];
 for(const [x,color] of [[-61.5,0xffcf76],[61.5,0xa4d9ff]]){const z=ORIGIN_Z-9.36,y=ground(x,z)+5.5;const marker=new T.Group();marker.position.set(x,y,z);scene.add(marker);const m=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.55,metalness:.45,roughness:.32});mesh(new T.OctahedronGeometry(.75),m,marker);const ring=torus(1.3,.07,m,marker);ring.rotation.x=Math.PI/2;merchantMarkers.push({marker,y});}
@@ -7514,12 +7601,12 @@ const TUTORIAL=[
  ["Roll","Press Roll to get an aura. Duplicates give coins. Auto rolls for you.","roll","#rollButton","Press Roll."],
  ["Auras","View your collection and equip an aura for bonuses.","inventory","#inventoryButton","Open the circle menu, then Auras."],
  ["Map","Choose a place on the map to set a waypoint.","map","#mapButton","Open Map or press M."],
- ["Journey","Complete six towers, collect their shards and finish the other goals.","journey","#questButton","Open Journey."],
+ ["Journey","The Null destroyed the Origin. Recover six tower shards to awaken the crystal and unlock rebuilding.","journey","#questButton","Open Journey."],
  ["Luck Shop","The gold shop is on the left of the base. Buy temporary boosts here.","shop","#merchantPrompt","Follow the waypoint and press F."],
  ["Upgrade Store","The blue shop is on the right. Get permanent upgrades here.","upgrades","#merchantPrompt","Follow the waypoint and press F."],
  ["Customization","Choose new designs for your base.","customization","#customNav","Open Customization."],
  ["Preview designs","Select a design to see it in 3D. You do not need to buy it.","design",".custom-options button:nth-child(2)","Select the second design."],
- ["Settings","Change graphics, controls and sound, or enter codes. Help restarts this tutorial.","settings","#settingsButton","Open Settings to finish."]
+ ["Settings","Change graphics, controls and sound. Help restarts this tutorial.","settings","#settingsButton","Open Settings to finish."]
 ];
 let guideLastLayout=0;
 const guideNav=[["inventoryButton","inventory"],["questButton","questPanel"],["mapButton","map"],["customNav","architect"],["settingsButton","settingsPanel"]];
@@ -7554,7 +7641,7 @@ function renderTutorial(){
  updateGuideLayout(true);
 }
 function finishTutorial(){guideMerchantVisited=false;if(["shop","upgrades"].includes(TUTORIAL[tutorialStep]?.[2])){waypoint=null;updateWaypoint();}tutorialStep=-1;state.tutorialDone=true;save();renderTutorial();}
-function advanceTutorial(){if(["shop","upgrades"].includes(TUTORIAL[tutorialStep]?.[2])){waypoint=null;updateWaypoint();closeMerchant();}guideMerchantVisited=false;tutorialStep++;if(tutorialStep>=TUTORIAL.length)finishTutorial();else renderTutorial();}
+function advanceTutorial(){if(["shop","upgrades"].includes(TUTORIAL[tutorialStep]?.[2])){waypoint=null;updateWaypoint();closeMerchant();}guideMerchantVisited=false;tutorialStep++;if(!state.journey.completed&&TUTORIAL[tutorialStep]?.[2]==="customization")tutorialStep+=2;if(tutorialStep>=TUTORIAL.length)finishTutorial();else renderTutorial();}
 let guideMerchantVisited=false;
 function updateTutorial(event){if(tutorialStep<0||TUTORIAL[tutorialStep]?.[2]!==event)return;if(event==="shop"||event==="upgrades"){guideMerchantVisited=true;renderTutorial();}else advanceTutorial();}
 function startTutorial(){if(menuOpen)return;closeMerchant();closeWorldMap();for(const id of ["inventory","questPanel","settingsPanel"])$(id).classList.remove("open");clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";guideMerchantVisited=false;tutorialStep=0;renderTutorial();}
@@ -7569,6 +7656,7 @@ function updateTitleStats(){
 }
 function clearGameKeys(){for(const k of Object.keys(keys))keys[k]=false;jumpBufferUntil=0;}
 function showMainMenu(){
+ if(originCinematic)return;
  if(rewardVault){leaveRewardVault(true);return;}
  if(activeAdventure)giveUpAdventure();
  setGameNav(false);
@@ -7584,6 +7672,7 @@ function enterWorld(){
  if(!worldReady)return;
  const firstEntry=!enteredProfile;if(firstEntry)cycleStart=Date.now();enteredProfile=true;applyCharacter(state.character);applyWorldTheme();if(firstEntry)restoreSafePosition();save();$("profileScreen").hidden=true;
  menuOpen=false;document.body.classList.remove("title-open");$("titleScreen").hidden=true;if(renderer.shadowMap.enabled)renderer.shadowMap.needsUpdate=true;clearGameKeys();clock.getDelta();gameSound("discovery");if(state.resumeVault){const site=adventureCourses.find(c=>c.id===state.resumeVault);if(site&&towerCleared(site)){tutorialStep=-1;beginRewardVault(site,false,true);return;}}if(!state.tutorialDone)startTutorial();else tutorialStep=-1;
+ if(firstEntry&&!state.journey.completed&&!state.journey.storySeen){state.journey.storySeen=true;save();showReward("THE FRACTURE","The Null shattered the Origin crystal. Recover the six tower shards to bring it back to life.","#c8b4ff");}
 }
 let chosenSlot=1,chosenCharacter="wanderer",profileBusy=false;
 function hasSaveSlot(slot){try{return localStorage.getItem(slotKey(slot))!==null;}catch(e){return !!readSlot(slot);}}
