@@ -8813,9 +8813,9 @@ function updateHollow(dt,t){
 }
 function leaveHollow(restoreNature=false){
  const v=hollowRun;if(!v)return;state.rebuilding.hollowMaps[v.stage]=[...v.visited];hollowRun=null;scene.add(player);player.position.copy(v.returnPosition);yaw=v.returnYaw;pitch=v.returnPitch;distance=v.returnDistance;onGround=false;velocityY=0;clearGameKeys();hollowHud.hidden=true;hollowTrapUI.hidden=true;hollowTrapFX.hidden=true;hollowTrapFX.style.opacity="0";document.body.classList.remove("hollow-open","hollow-struggling");rig.rotation.set(0,0,0);rig.position.y=0;disposeHollowStage(v);renderer.shadowMap.needsUpdate=true;sun.userData.shadowReady=false;camera.position.set(player.position.x+Math.sin(yaw)*distance,player.position.y+5,player.position.z+Math.cos(yaw)*distance);save();refreshJourney();
- if(!v.done)showReward("CHECKPOINT SAVED","Return to the Hollow to resume from your latest checkpoint.","#b7e8bd");beginHollowGate(restoreNature?"restore":"exit");
+ if(!v.done)showReward("CHECKPOINT SAVED","Return to the Hollow to resume from your latest checkpoint.","#b7e8bd");beginHollowGate(restoreNature===true?"restore":"exit");
 }
-$("hollowLeave").onclick=leaveHollow;
+$("hollowLeave").onclick=()=>leaveHollow();
 document.addEventListener("keydown",e=>{if(hollowRun&&e.code==="KeyX"&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();leaveHollow();}},true);
 $("hollowWaypoint").onclick=()=>{if(!hollowEntrance||!state.journey.completed)return;waypoint={name:"The Hollow",x:hollowEntrance.entryX,z:hollowEntrance.entryZ};questPanel.classList.remove("open");updateWaypoint();};
 
