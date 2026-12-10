@@ -7017,7 +7017,7 @@ function finishWorldLoading(){
  function animate() {
     requestAnimationFrame(animate);
     pumpNotifications();
-    if(gamePaused){clock.elapsedTime-=clock.getDelta();return;}
+    if(gamePaused){const pausedDelta=clock.getDelta();clock.elapsedTime-=pausedDelta;return;}
     if(menuOpen||document.hidden||graphicsLost){clock.getDelta();return;}
     const now=performance.now();
     if(hollowGateScene){const dt=Math.min(clock.getDelta(),.10);try{updateHollowGate(dt,clock.elapsedTime);}catch(e){console.warn("Hollow gate cinematic",e);finishHollowGate();}return;}
@@ -7948,7 +7948,7 @@ function openPauseMenu(){
  if(mp.mode!=="solo"||mp.busy){showReward("MULTIPLAYER","You cannot pause a shared world.");return;}
  closeMerchant();closeWorldMap();for(const id of ["inventory","settingsPanel","questPanel"])$(id).classList.remove("open");setGameNav(false);clearGameKeys();
  if(document.pointerLockElement)document.exitPointerLock?.();
- pauseStarted=performance.now();pauseAuto=auto;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";gamePaused=true;pauseOverlay.hidden=false;$("pauseStatus").textContent="";$("pauseSettings").disabled=!!(hollowRun||rewardVault);$("pauseResume").focus();
+ pauseStarted=performance.now();pauseAuto=auto;auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";gamePaused=true;pauseOverlay.hidden=false;$("pauseStatus").textContent="";$("pauseSettings").disabled=!!(hollowRun||rewardVault);$("pauseMainMenu").textContent=hollowRun?"SAVE & EXIT HOLLOW":"SAVE & MAIN MENU";$("pauseResume").focus();
 }
 function resumePausedGame(restoreAuto=true){
  if(!gamePaused)return;const elapsed=Math.max(0,performance.now()-pauseStarted);gamePaused=false;pauseOverlay.hidden=true;clearGameKeys();cycleStart+=elapsed;
