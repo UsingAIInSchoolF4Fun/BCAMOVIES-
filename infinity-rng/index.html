@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.9.4 — THE FRACTURE</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.9.5 — THE FRACTURE</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -9262,11 +9262,24 @@ function makeOpeningNull(root){
  const red=new T.MeshBasicMaterial({color:0xff252c,fog:false}),redGlow=new T.MeshBasicMaterial({color:0xff172a,transparent:true,opacity:.16,depthWrite:false,blending:T.AdditiveBlending,fog:false});
  const body=new T.Group();root.add(body);
  function shape(geo,mat,parent,x,y,z,sx=1,sy=1,sz=1){const m=mesh(geo,mat,parent,x,y,z);m.scale.set(sx,sy,sz);m.castShadow=false;m.receiveShadow=false;return m;}
- const rock=new T.IcosahedronGeometry(1,1),head=new T.Group();body.add(head);head.position.y=204;
+ const rock=new T.IcosahedronGeometry(1,1),head=new T.Group();body.add(head);head.position.set(7,204,-4);
+ const spikeGeo=new T.ConeGeometry(1,1,5,1),scarMat=new T.MeshBasicMaterial({color:0xa8122c}),spikeMat=new T.MeshBasicMaterial({color:0x100913});
+ function spike(parent,x,y,z,dx,dy,dz,length,width,mat=spikeMat){
+  const d=new T.Vector3(dx,dy,dz).normalize(),m=shape(spikeGeo,mat,parent,x+d.x*length*.5,y+d.y*length*.5,z+d.z*length*.5,width,length,width*.79);
+  m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);return m;
+ }
  shape(rock,black,body,0,111,0,54,70,30);shape(rock,black,body,0,55,0,39,48,27);
- shape(rock,black,head,0,0,0,25,31,23);shape(rock,black,head,0,-19,-3,19,14,19);
+ shape(rock,black,head,0,0,0,25,31,23);shape(rock,black,head,4,-19,-3,19,14,19).rotation.z=-.2;
+ shape(rock,edge,body,-27,139,7,35,38,26).rotation.z=.42;
+ shape(rock,black,body,34,128,-4,31,51,23).rotation.z=-.31;
+ shape(rock,edge,head,-10,-11,11,18,19,13).rotation.z=.30;
+ // Uneven, broken horns and a jagged ridge rather than a symmetrical demon silhouette.
+ for(const [x,y,z,dx,dy,dz,h,w] of [[-19,18,-3,-.8,1,-.25,49,10],[17,26,1,.48,1,.06,65,11],[-7,28,-12,-.35,1,-.7,29,7],[22,-8,1,1,-.42,.22,28,8],[-20,-5,2,-1,-.3,.12,18,6]])spike(head,x,y,z,dx,dy,dz,h,w);
+ for(let i=0;i<11;i++){const side=i%2?1:-1,y=80+(i%6)*15,x=side*(33+(i%3)*5);spike(body,x,y,-8,side*.9,.55+(i%4)*.15,-.38,23+(i%4)*12,8+(i%3)*2);}
+ for(let i=0;i<7;i++){const x=-30+i*10,y=117+Math.sin(i*2)*11;const m=shape(new T.BoxGeometry(1,1,1),scarMat,body,x,y,25+(i%2)*3,2.4,26+(i%3)*8,1.4);m.rotation.z=-.35+(i%3)*.42;}
  for(const side of [-1,1]){
-  shape(rock,black,head,side*17,24,0,10,26,10).rotation.z=side*-.32;
+  shape(rock,black,head,side*17,24,0,10,side<0?19:30,10).rotation.z=side*-.32;
+  spike(head,side*18,-18,7,side*.8,-.65,.32,side<0?19:31,6);
   shape(new T.BoxGeometry(13,3.5,1),red,head,side*9,2,21).rotation.z=side*.30;
   shape(new T.BoxGeometry(18,8,.6),redGlow,head,side*9,2,21.4).rotation.z=side*.30;
   shape(rock,black,head,side*9,9,20,12,5,3).rotation.z=side*.28;
@@ -9281,9 +9294,27 @@ function makeOpeningNull(root){
   shape(rock,black,hand,0,-1,-7.8,6.4,7.6,2.5);shape(rock,edge,hand,0,-7,-7.2,4.6,3.5,2.6);
   const fingers=[];
   for(let i=0;i<5;i++){const parts=Array.from({length:3},()=>shape(new T.CylinderGeometry(.85,1,1,7),black,hand,0,0,0));const knuckles=Array.from({length:2},()=>shape(rock,edge,hand,0,0,0));fingers.push({parts,knuckles,i});}
-  arms.push({arm,upper,lower,joint,hand,fingers,side});
+  const spikes=Array.from({length:7},()=>shape(spikeGeo,spikeMat,arm,0,0,0));
+  const handGlow=new T.MeshBasicMaterial({color:0xff173d,transparent:true,opacity:.68,depthWrite:false,blending:T.AdditiveBlending,fog:false});
+  const wristRing=shape(new T.TorusGeometry(7.8,.35,5,36),handGlow,hand,0,-7,-7);wristRing.rotation.x=Math.PI/2;
+  for(const side2 of [-1,1])spike(hand,side2*4.8,-5,-9,side2*.8,-.35,-.65,6.8,1.9);
+  arms.push({arm,upper,lower,joint,hand,fingers,side,spikes,wristRing});
  }
- return {body,head,arms};
+ const auraMat=new T.MeshBasicMaterial({color:0xff1235,transparent:true,opacity:.75,depthWrite:false,blending:T.AdditiveBlending,fog:false});
+ const auraDark=new T.MeshBasicMaterial({color:0x9e0027,transparent:true,opacity:.19,depthWrite:false,blending:T.AdditiveBlending,fog:false});
+ const auraMotes=new T.InstancedMesh(new T.OctahedronGeometry(1,0),auraMat,96);auraMotes.frustumCulled=false;body.add(auraMotes);
+ const auraRibbons=[];for(let k=0;k<3;k++){const pts=[];for(let j=0;j<=90;j++){const u=j/90,a=u*Math.PI*3.4+k*2.094,r=60+u*15+Math.sin(u*18+k)*9;pts.push(new T.Vector3(Math.sin(a)*r,42+u*202,Math.cos(a)*r*.65));}
+  const curve=new T.CatmullRomCurve3(pts),m=shape(new T.TubeGeometry(curve,100,1.25+k*.6,5,false),k===0?auraMat:auraDark,body,0,0,0);auraRibbons.push(m);}
+ const auraShell=shape(new T.IcosahedronGeometry(1,1),auraDark,body,0,137,0,66,110,43);auraShell.material.wireframe=true;
+ return {body,head,arms,auraMotes,auraRibbons,auraMat,auraDark,auraShell};
+}
+function animateOpeningNull(v,s){
+ const n=v.monster,active=natureEase((s-5)/2)*(1-natureEase((s-33)/1));
+ n.auraMat.opacity=(.63+.14*Math.sin(s*2.2))*active;n.auraDark.opacity=(.17+.06*Math.sin(s*1.7))*active;
+ for(let i=0;i<n.auraRibbons.length;i++){const m=n.auraRibbons[i];m.rotation.y=s*(i%2?-.48:.34)+i*1.2;m.scale.setScalar(1+.08*Math.sin(s*2+i));}
+ n.auraShell.rotation.y=-s*.12;
+ const d=v.dummy;for(let i=0;i<n.auraMotes.count;i++){const u=(i/n.auraMotes.count+s*.095)%1,a=i*2.399963-s*.65,r=49+u*39+(i%7)*3;d.position.set(Math.cos(a)*r,30+u*220,Math.sin(a)*r*.65);d.rotation.set(s*.7+i,s*.9,a);d.scale.set(1.2+(i%4)*.6,4.5+(i%5)*1.8,1.2+(i%4)*.6);d.updateMatrix();n.auraMotes.setMatrixAt(i,d.matrix);}n.auraMotes.instanceMatrix.needsUpdate=true;
+ n.head.rotation.z=.09+Math.sin(s*.7)*.06;
 }
 function poseOpeningHand(a,center,rotation,grip,size=1){
  a.hand.position.copy(center);a.hand.rotation.copy(rotation);a.hand.scale.setScalar(size);
@@ -9305,6 +9336,7 @@ function poseOpeningArm(v,a,center,rotation,grip,size=1){
  const wrist=new T.Vector3(0,-8,-7.2).multiplyScalar(size).applyEuler(rotation).add(center);
  openingBone(a.upper,shoulder,elbow,22);openingBone(a.lower,elbow,wrist,15);a.joint.position.copy(elbow);
  poseOpeningHand(a,center,rotation,grip,size);
+ for(let i=0;i<a.spikes.length;i++){const onUpper=i<3,u=onUpper?.33+i*.22:.17+(i-3)*.20,base=onUpper?shoulder.clone().lerp(elbow,u):elbow.clone().lerp(wrist,u),dir=new T.Vector3(-.18+(i%2)*.35,.45+(i%3)*.20,-a.side*(.65+(i%2)*.25)).normalize(),length=(onUpper?25:15)+(i%3)*7,rad=(onUpper?8:5)+(i%2)*2,m=a.spikes[i];base.addScaledVector(dir,onUpper?16:10);m.position.copy(base).addScaledVector(dir,length*.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);m.scale.set(rad,length,rad*.75);}
 }
 // Permanent fractured stone around towers, outside roads and collision footprints.
 const fractureScars=new T.Group();scene.add(fractureScars);
@@ -9403,24 +9435,73 @@ function introStoryTime(t){
  const marks=[[0,0],[5,2],[10,3.4],[15,5],[20,9.5],[30,15.8],[48,28.8],[60,33.5],[66,38.5],[80,49]];
  for(let i=1;i<marks.length;i++)if(t<=marks[i][0]){const [a,x]=marks[i-1],[b,y]=marks[i];return x+(y-x)*Math.max(0,(t-a)/(b-a));}return 49;
 }
+// Directional currents: bright moving packets and ribbons make the source and destinations obvious.
+function openingCurrent(v,points,color,count,width,energy){
+ const curve=new T.CatmullRomCurve3(points),tube=mesh(new T.TubeGeometry(curve,90,width,6,false),energy(color,.18),v.root),filament=mesh(new T.TubeGeometry(curve,90,width*.24,5,false),energy(color,.65),v.root);
+ const motes=new T.InstancedMesh(new T.OctahedronGeometry(1,0),energy(color,.96),count);motes.frustumCulled=false;v.root.add(motes);tube.castShadow=false;filament.castShadow=false;
+ return {curve,tube,filament,motes,width,count};
+}
+function animateOpeningCurrent(v,c,s,loss,speed,phase=0){
+ const a=1-loss;c.tube.visible=c.filament.visible=c.motes.visible=a>.001;
+ c.tube.material.opacity=(.24+.055*Math.sin(s*2+phase))*a;c.filament.material.opacity=.73*a;c.motes.material.opacity=.98*a;if(a<=.001)return;
+ const d=v.dummy;for(let i=0;i<c.count;i++){const u=(i/c.count+s*speed+phase)%1,p=c.curve.getPointAt(u),dir=c.curve.getTangentAt(u).normalize();d.position.copy(p);d.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);const size=(c.width*.55+(i%3)*.25)*a;d.scale.set(size, size*(4.5+i%4*2),size);d.updateMatrix();c.motes.setMatrixAt(i,d.matrix);}c.motes.instanceMatrix.needsUpdate=true;
+}
 function openingInfinity(v,energy){
  const g=new T.Group();v.root.add(g);g.position.set(0,230,-155);v.infinity=g;
  const points=[];for(let i=0;i<128;i++){const a=i/128*Math.PI*2;points.push(new T.Vector3(Math.sin(a)*155,Math.sin(2*a)*52,Math.cos(a)*6));}
  const curve=new T.CatmullRomCurve3(points,true,"centripetal");
- const glow=mesh(new T.TubeGeometry(curve,160,3.5,8,true),energy(0xac89ff,.23),g);glow.castShadow=false;
- const core=mesh(new T.TubeGeometry(curve,160,1.2,7,true),energy(0xf5e5ff,.92),g);core.castShadow=false;
- const orbiters=new T.InstancedMesh(new T.OctahedronGeometry(1,0),energy(0xd9f4ff,.92),52);orbiters.frustumCulled=false;g.add(orbiters);
+ const glow=mesh(new T.TubeGeometry(curve,160,4.3,8,true),energy(0xac89ff,.40),g);glow.castShadow=false;
+ const core=mesh(new T.TubeGeometry(curve,160,1.6,7,true),energy(0xf5e5ff,.98),g);core.castShadow=false;
+ const orbiters=new T.InstancedMesh(new T.OctahedronGeometry(1,0),energy(0xd9f4ff,.92),64);orbiters.frustumCulled=false;g.add(orbiters);
  v.infinityCurve=curve;v.infinityGlow=glow;v.infinityCore=core;v.infinityOrbiters=orbiters;
- v.infinityFeed=mesh(new T.CylinderGeometry(1.8,3.5,1,18,1,true),energy(0xcaa3ff,.4),v.root);v.infinityFeed.castShadow=false;
- v.realmBeams=v.fragments.map(f=>{const m=mesh(new T.CylinderGeometry(.4,2.8,1,12,1,true),energy(f.color,.22),v.root);m.castShadow=false;return m;});
+ const p=v.corePoint,center=g.position;
+ v.feedCurrents=[-1,0,1].map((side,i)=>openingCurrent(v,[p.clone(),new T.Vector3(p.x+side*13,p.y+70,p.z+7),new T.Vector3(side*45,190,-475),new T.Vector3(side*24,260,-300),center.clone()], [0x9eb8ff,0xf5e7ff,0xd6a0ff][i],30,side===0?3.6:1.6,energy));
+ v.realmCurrents=[];v.realmPulses=[];
+ for(const f of v.fragments){const site=f.t.site,groundY=ground(site.x,site.z),p=new T.Vector3(site.x,groundY+5,site.z),side=site.x<0?-1:1;
+  const start=new T.Vector3(side*(75+(f.i%3)*25),230+(f.i%2?26:-21),-155),mid=start.clone().lerp(p,.58);mid.y=Math.max(110,mid.y+35);
+  v.realmCurrents.push(openingCurrent(v,[start, start.clone().lerp(p,.25).add(new T.Vector3(side*24,46,0)),mid,p],f.color,23,2.5,energy));
+  const ring=torus(1,.12,energy(f.color,.7),v.root,p.x,groundY+1.3,p.z);ring.castShadow=false;v.realmPulses.push(ring);
+  // Smaller tributaries carry the aura out from the regional source into the surrounding land.
+  for(let j=0;j<3;j++){const a=(j/3)*Math.PI*2+f.i*.71,ex=site.x+Math.cos(a)*85,ez=site.z+Math.sin(a)*85,ey=ground(ex,ez)+5;
+   if(!worldWalkable(ex,ez)||!Number.isFinite(ey))continue;
+   v.realmCurrents.push(openingCurrent(v,[p.clone(),new T.Vector3(site.x+Math.cos(a)*38,Math.max(groundY,ey)+20,site.z+Math.sin(a)*38),new T.Vector3(ex,ey,ez)],f.color,10,1.05,energy));}
+ }
  v.infinityRemnants=new T.InstancedMesh(new T.OctahedronGeometry(1,0),energy(0xe1c9ff,.85),64);v.infinityRemnants.frustumCulled=false;v.infinityRemnants.visible=false;v.root.add(v.infinityRemnants);
 }
 function animateOpeningInfinity(v,s){
- const loss=natureEase((s-13.85)/2),g=v.infinity;g.visible=loss<.999;g.rotation.y=Math.sin(s*.24)*.14;g.rotation.z=Math.sin(s*.4)*.035;
- v.infinityGlow.material.opacity=(.23+.06*Math.sin(s*2.1))*(1-loss);v.infinityCore.material.opacity=.9*(1-loss);
- v.infinityFeed.visible=loss<.999;openingBone(v.infinityFeed,v.corePoint,g.position,2.6*(1-loss)+.02);v.infinityFeed.material.opacity=.46*(1-loss);
- for(let i=0;i<v.realmBeams.length;i++){const b=v.realmBeams[i],f=v.fragments[i],p=new T.Vector3(f.t.site.x,ground(f.t.site.x,f.t.site.z)+3,f.t.site.z);b.visible=loss<.999;openingBone(b,g.position,p,1.9*(1-loss)+.02);b.material.opacity=(.15+.045*Math.sin(s*2+i))*(1-loss);}
- for(let i=0;i<v.infinityOrbiters.count;i++){const p=v.infinityCurve.getPointAt((i/v.infinityOrbiters.count+s*.035)%1);v.dummy.position.copy(p);v.dummy.rotation.set(s*.8,i*.5,s*.6);v.dummy.scale.setScalar((1.5+i%4*.6)*(1-loss)+.001);v.dummy.updateMatrix();v.infinityOrbiters.setMatrixAt(i,v.dummy.matrix);}v.infinityOrbiters.instanceMatrix.needsUpdate=true;
+ const loss=natureEase((s-13.85)/2),g=v.infinity;g.visible=loss<.999;g.rotation.y=Math.sin(s*.24)*.045;g.rotation.z=Math.sin(s*.4)*.018;
+ v.infinityGlow.material.opacity=(.40+.09*Math.sin(s*2.1))*(1-loss);v.infinityCore.material.opacity=.98*(1-loss);
+ for(let i=0;i<v.feedCurrents.length;i++)animateOpeningCurrent(v,v.feedCurrents[i],s,loss,.31,i*.13);
+ for(let i=0;i<v.realmCurrents.length;i++)animateOpeningCurrent(v,v.realmCurrents[i],s,loss,.24+(i%3)*.04,i*.083);
+ for(let i=0;i<v.realmPulses.length;i++){const ring=v.realmPulses[i],q=(s*.6+i*.16)%1;ring.visible=loss<.999;ring.scale.setScalar(3+q*38);ring.material.opacity=.75*(1-q)*(1-loss);}
+ for(let i=0;i<v.infinityOrbiters.count;i++){const p=v.infinityCurve.getPointAt((i/v.infinityOrbiters.count+s*.09)%1);v.dummy.position.copy(p);v.dummy.rotation.set(s*.8,i*.5,s*.6);v.dummy.scale.setScalar((1.6+i%4*.7)*(1-loss)+.001);v.dummy.updateMatrix();v.infinityOrbiters.setMatrixAt(i,v.dummy.matrix);}v.infinityOrbiters.instanceMatrix.needsUpdate=true;
+}
+// Shards originate at the shattered core, collect above the Null's palms, then
+// fly in two outward volleys. Each trail and impact follows that shard's own path.
+function openingShardTiming(f){const side=f.t.site.z<0?1:-1,release=side<0?20.08:20.77;return {side,release,land:release+2.12+(f.i%3)*.13};}
+function openingThrowHand(v,side,s){
+ const core=v.corePoint,which=side<0?20.08:20.77,pull=natureEase((s-15.8)/3.6),cock=natureEase((s-(which-.60))/.36),snap=natureEase((s-(which-.15))/.28),settle=natureEase((s-(which+.15))/1.05);
+ const from=side<0?new T.Vector3(-575,99,-455):core.clone().add(new T.Vector3(-34,19,-8));
+ const held=core.clone().add(new T.Vector3(-94,113,side<0?122:-80));
+ const pos=from.lerp(held,pull);pos.x-=cock*36*(1-snap);pos.y+=cock*32*(1-snap)+snap*30*(1-settle);pos.z+=snap*(side<0?142:88)*(1-.52*settle);pos.x+=snap*66*(1-.55*settle);
+ const lift=natureEase((s-24)/3.8);pos.y+=lift*100;pos.z+=lift*(side<0?170:90);
+ return {pos,rot:new T.Euler(-.70-cock*.35+snap*2.1-settle*.50,.15+side*.32,side*(.35+cock*.52-snap*.90)),grip:.55+.32*cock-.83*snap+.12*settle,size:side<0?3.0:1.25+pull*1.75};
+}
+function openingShardPoint(v,f,s){
+ const timing=openingShardTiming(f),core=v.corePoint,site=f.t.site,groundY=ground(site.x,site.z),angle=f.i*2.399963,scatter=natureEase((s-13.9)/1.9);
+ const origin=core.clone().add(new T.Vector3(Math.cos(angle)*16*scatter,(15+(f.i%3)*7)*scatter,Math.sin(angle)*16*scatter));
+ const handAt=(at)=>openingThrowHand(v,timing.side,at).pos.add(new T.Vector3(Math.cos(angle)*15,22+(f.i%3)*8,Math.sin(angle)*16));
+ if(s<timing.release){const pull=natureEase((s-15.8)/(timing.release-16.15));return origin.lerp(handAt(s),pull);}
+ const u=Math.max(0,Math.min(1,(s-timing.release)/(timing.land-timing.release))),a=handAt(timing.release),b=new T.Vector3(site.x,groundY+3,site.z),q=Math.pow(u,1.30);
+ const p=a.lerp(b,q);p.y+=Math.sin(Math.PI*u)*(108+(f.i%3)*27);return p;
+}
+function animateOpeningShards(v,s){
+ for(const f of v.fragments){const timing=openingShardTiming(f),age=s-timing.land,scale=natureEase((s-13.9)/.45);
+  f.m.visible=s>=13.9&&age<.035;f.m.position.copy(openingShardPoint(v,f,s));f.m.scale.setScalar(.05+scale*(6.4+(f.i%3)*.7));f.m.rotation.set(s*.85,s*1.45+f.i,s*.55);
+  const tether=v.forceLines[f.i];tether.visible=s>=16.1&&s<timing.release;tether.material.opacity=.40*natureEase((s-16.1)/.7);if(tether.visible){const hand=openingThrowHand(v,timing.side,s).pos;openingBone(tether,hand,f.m.position,1.1);}
+  const trail=v.shardTrails[f.i];trail.visible=s>=timing.release&&s<timing.land+.16;
+  if(trail.visible){for(let i=0;i<trail.children.length;i++){const m=trail.children[i],at=Math.max(timing.release,s-(i+1)*.048);m.position.copy(openingShardPoint(v,f,at));m.scale.setScalar((4.6-i*.31)*Math.max(.02,1-natureEase(age/.16)));m.rotation.set(at,i,at*2);m.material.opacity=.78*(1-i/trail.children.length)*Math.max(0,1-natureEase(age/.16));}}
+ }
 }
 function beginOpeningCinematic(){
  if(introCinematic||state.journey.completed)return false;
@@ -9454,7 +9535,8 @@ function beginOpeningCinematic(){
  v.gripRays=new T.Group();root.add(v.gripRays);v.gripRays.visible=false;
  for(let i=0;i<24;i++){const ray=mesh(new T.ConeGeometry(.4,1,5,1,true),energy(i%3===0?0xffffff:0xc9a3ff,0),v.gripRays);ray.castShadow=false;ray.userData.dir=new T.Vector3(Math.sin(i*2.39996),Math.cos(i*1.53)*.55,Math.cos(i*2.39996)).normalize();}
  v.gripLight=new T.PointLight(0xe7c5ff,0,70,1.6);root.add(v.gripLight);
- v.forceLines=v.fragments.map(f=>{const m=mesh(new T.CylinderGeometry(.10,.22,1,6,1,true),energy(f.color,0),root);m.visible=false;m.castShadow=false;return m;});
+ v.forceLines=v.fragments.map(f=>{const m=mesh(new T.CylinderGeometry(.10,.22,1,6,1,true),energy(0xff284c,0),root);m.visible=false;m.castShadow=false;return m;});
+ v.shardTrails=v.fragments.map(f=>{const group=new T.Group();root.add(group);group.visible=false;for(let i=0;i<12;i++){const m=mesh(crystalGeo,energy(i<3?f.color:0xff2149,0),group);m.castShadow=false;}return group;});
  v.groundWaves=v.fragments.map(f=>{const m=torus(1,.09,energy(f.color,0),root,f.t.site.x,ground(f.t.site.x,f.t.site.z)+.7,f.t.site.z);m.castShadow=false;return m;});
  v.sparkLight=new T.PointLight(0xb8baff,0,22,1.5);root.add(v.sparkLight);
  openingInfinity(v,energy);fractureScars.visible=false;
@@ -9468,7 +9550,7 @@ function beginOpeningCinematic(){
 // camera recoil is tied to the exact story impact, not random continuous shaking.
 function openingCamera(v,x,y,z,tx,ty,tz,fov=62){
  const time=v.storyClock||0,raw=v.elapsed,impact=(at,span,strength)=>{const age=time-at;return age>=0&&age<span?Math.pow(1-age/span,2)*strength:0;};
- const shake=hudPrefs.reduced?0:impact(5,1.1,.7)+impact(13.9,1.2,1.9)+impact(20.3,.7,.8)+impact(22.53,1.5,2.2)+impact(24,1.4,1.3)+impact(29.9,.9,.55)+impact(32.0,.7,.45);
+ const shake=hudPrefs.reduced?0:impact(5,1.1,.7)+impact(13.9,1.2,1.9)+impact(20.08,.48,.9)+impact(20.77,.48,1)+impact(22.2,1.25,2.0)+impact(22.9,1.0,1.5)+impact(24,1.4,1.3)+impact(29.9,.9,.55)+impact(32.0,.7,.45);
  const aim=new T.Vector3(tx,ty,tz),pos=new T.Vector3(x,y,z);
  const offset=pos.clone().sub(aim),horizontal=Math.hypot(offset.x,offset.z);
  if(horizontal>.01){
@@ -9492,7 +9574,7 @@ function updateOpeningCinematic(dt,t){
  sun.intensity*=1-shadow*.63;hemisphere.intensity*=1-shadow*.45;renderer.toneMappingExposure*=1-shadow*.22;
  if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor).lerp(new T.Color(0x332332),shadow*.42);
  $("openingFade").style.opacity=String(s<.6?1-e(s/.6):0);
- const story=s<3.4?"The Origin Crystal gave life and aura to every creature.":s<5?"Its light flowed through the Infinity in the sky.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"He reached for the Origin Crystal.":s<15.8?"The Infinity shattered with it.":s<21?"The Null seized the six scattered fragments.":s<24?"He hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<30.5?"The curse spread to the creatures of the world.":s<33.5?"Their auras twisted. He dragged them into the Hollow.":s<38.5?"But one tiny fragment survived.":s<45?"The last light called a traveler to the ruined world.":"The Infinity lives in you. Restore its light.";
+ const story=s<3.4?"The Origin Crystal powered the Infinity and gave life to every creature.":s<5?"From the Infinity, aura flowed into every corner of the world.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"He reached for the Origin Crystal.":s<15.8?"The Infinity shattered with it.":s<20.08?"The Null drew the shattered pieces out of the Origin.":s<24?"With a flick of his hands, he hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<30.5?"The curse spread to the creatures of the world.":s<33.5?"Their auras twisted. He dragged them into the Hollow.":s<38.5?"But one tiny fragment survived.":s<45?"The last light called a traveler to the ruined world.":"The Infinity lives in you. Restore its light.";
  if(v.caption!==story){v.caption=story;$("openingCaption").textContent=story;}
  updateAuraWildlife(t,v,s);v.curseAnimals.visible=false;
  const core=v.corePoint,monster=v.monster,giant=v.nullRoot,base=spawnHub.topY;
@@ -9501,11 +9583,11 @@ function updateOpeningCinematic(dt,t){
  giant.position.set(0,0,0);giant.visible=s>=5&&s<34;const rise=e((s-5)/4);
  monster.body.position.set(-640,-110+rise*124,-590);monster.body.rotation.y=Math.atan2(640,ORIGIN_Z+590);monster.head.rotation.x=.08;
  const farL=vec(-575,99,-455),farR=vec(-575,99,-720);
- if(giant.visible){poseOpeningArm(v,left,farL,new T.Euler(0,1.05,-.2),.1,3);poseOpeningArm(v,right,farR,new T.Euler(0,.8,.2),.1,3);}
+ if(giant.visible){poseOpeningArm(v,left,farL,new T.Euler(0,1.05,-.2),.1,3);poseOpeningArm(v,right,farR,new T.Euler(0,.8,.2),.1,3);animateOpeningNull(v,s);}
  if(s<5){
-  if(s<2){const q=e(s/2),a=-.64+q*1.12;openingOrbit(v,vec(0,65,-110),-.64,.48,570,390,255,150,q,76,35);}
+  if(s<2){const q=e(s/2);openingOrbit(v,vec(0,90,-320),-1.04,-.62,850,710,335,260,q,78,40);}
  else if(s<3.4){const q=e((s-2)/1.4),a=auraWildlife.find(a=>a.index===0)||auraWildlife[0];if(a){a.root.visible=true;const p=a.root.position;const heading=a.root.rotation.y;openingOrbit(v,p,heading+2.45,heading+3.85,7.8,5.4,2.7,1.8,q,52,1.0);}else openingCamera(v,100,180,50,0,215,-155,72);}
- else{const q=e((s-3.4)/1.6),a=.58+q*.4,r=165-q*38;openingCamera(v,Math.sin(a)*r,base+74-q*22,ORIGIN_Z+Math.cos(a)*r+120,0,base+110-q*60,ORIGIN_Z+100,76);}
+ else{const q=e((s-3.4)/1.6);openingOrbit(v,vec(0,125,-340),1.62,1.15,630,530,150,205,q,77,5);}
  }else if(s<9.5){
   const q=e((s-5)/4.5);openingCamera(v,-36-q*85,base+12+q*44,ORIGIN_Z+75-q*40,-640,monster.body.position.y+158+q*22,-590,53-q*10);
   if(!v.rumbled){v.rumbled=true;gameSound("originBoom");}
@@ -9520,7 +9602,7 @@ function updateOpeningCinematic(dt,t){
   for(let i=0;i<v.gripRays.children.length;i++){const ray=v.gripRays.children[i],d=ray.userData.dir,l=(5+charge*(20+i%5*4))*(.75+.25*Math.sin(s*12+i));openingBone(ray,vec(0,0,0),d.clone().multiplyScalar(l),.48+charge*.25);ray.material.opacity=charge*.74;}
   v.gripLight.position.copy(core);v.gripLight.intensity=charge*15;
   if(age>=0&&v.pristine){v.pristine=false;syncOriginPower();originNature.visible=false;gameSound("originBoom");}
-  if(age>=0){
+  if(age>=0){animateOpeningShards(v,s);
    for(const [i,m] of [v.blast,v.blast2].entries()){const a=Math.max(0,age-i*.13);m.scale.setScalar(1+a*43);m.material.opacity=.82*(1-e(a/1.8));}
    v.debris.visible=age<1.9;for(let i=0;i<v.debris.count;i++){const a=i*2.399963,r=age*(6+i%9*2);v.dummy.position.set(Math.cos(a)*r,base+Math.max(.4,7+age*(7+i%7*2)-age*age*7),ORIGIN_Z-6+Math.sin(a)*r);v.dummy.rotation.set(age*2+i,age*2.8,i*.9);v.dummy.scale.setScalar(.6+i%4*.32);v.dummy.updateMatrix();v.debris.setMatrixAt(i,v.dummy.matrix);}v.debris.instanceMatrix.needsUpdate=true;
   }
@@ -9528,34 +9610,30 @@ function updateOpeningCinematic(dt,t){
   openingOrbit(v,core,1.02,0.35,91,49,26,7,q,58-4*q+recoil*10);
   if(age>=0)openingOrbit(v,core,.35,.11,49,78,7,20,recoil,54+recoil*10);
  }else if(s<28.8){
-  // Six simultaneous extractions: raise crystals, flick them into the earth, then raise the prisons.
+  // Gather the fragments from the actual Origin, cock each wrist, then throw.
   v.attack.visible=false;v.gripRays.visible=false;v.gripLight.intensity=0;v.debris.visible=false;v.blast.material.opacity=0;v.blast2.material.opacity=0;
-  monster.body.rotation.y=Math.atan2(640,590);const lift=e((s-15.8)/4.5),flick=e((s-20.3)/.7),shoot=e((s-21)/2.0),build=e((s-24)/4.3);
-  const palmY=85+lift*105-flick*70+build*130;
-  const transition=e((s-15.8)/1.25),lc=farL.clone().lerp(vec(-235,palmY+12,175),transition),rc=core.clone().add(vec(-34,19,-8)).lerp(vec(-285,palmY,-210),transition);
-  poseOpeningArm(v,left,lc,new T.Euler(-.45+flick*1.65-build*1.4,.5,-.4+flick*.8),.08+shoot*.5-build*.5,3.2);
-  poseOpeningArm(v,right,rc,new T.Euler(-.55+flick*1.8-build*1.5,-.5,.4-flick*.8),.08+shoot*.5-build*.5,3.2);
+  monster.body.rotation.y=Math.atan2(640,ORIGIN_Z+590);
+  const lh=openingThrowHand(v,-1,s),rh=openingThrowHand(v,1,s);
+  poseOpeningArm(v,left,lh.pos,lh.rot,lh.grip,lh.size);poseOpeningArm(v,right,rh.pos,rh.rot,rh.grip,rh.size);
+  animateOpeningShards(v,s);
   for(const f of v.fragments){
-   const site=f.t.site,gy=ground(site.x,site.z),delay=f.i*.10,p=e((s-15.8-delay)/4),d=e((s-21-delay)/1.65),b=e((s-24-delay)/3.8);
-   const levitate=gy+9+p*(145+f.i%3*19)+Math.sin(s*2+f.i)*2*p;
-   const draw=e((s-19.1-delay)/1.5),fall=Math.pow(d,1.6),fromX=site.x-55*draw,fromZ=site.z+(site.z>0?1:-1)*18*draw;
-   f.m.visible=p>.06&&fall<.97&&s<23.25;f.m.position.set(fromX+(site.x-fromX)*fall,levitate*(1-fall)+(gy-18)*fall,fromZ+(site.z-fromZ)*fall);f.m.scale.setScalar(6.8+1.3*Math.sin(p*Math.PI));f.m.rotation.set(s*.7,s*1.4+f.i,s*.3);
-   const crash=s-(22.53+delay),burst=v.towerDebris[f.i],blastAge=Math.max(0,crash);burst.visible=crash>=0&&crash<5.2;
+   const site=f.t.site,gy=ground(site.x,site.z),timing=openingShardTiming(f),delay=f.i*.10,b=e((s-24-delay)/3.8);
+   const crash=s-timing.land,burst=v.towerDebris[f.i],blastAge=Math.max(0,crash);burst.visible=crash>=0&&crash<5.2;
    if(burst.visible){for(let k=0;k<burst.count;k++){const a=k*2.399963,vel=7+(k%7)*2.4,r=7+Math.min(blastAge,2.8)*vel,xx=site.x+Math.cos(a)*r,zz=site.z+Math.sin(a)*r;v.dummy.position.set(xx,Math.max(ground(xx,zz)+.5,gy+3+blastAge*(12+k%5*3)-blastAge*blastAge*9),zz);v.dummy.rotation.set(blastAge*1.7+k,k*.8,blastAge*2.4);v.dummy.scale.setScalar(1.1+k%4*.45);v.dummy.updateMatrix();burst.setMatrixAt(k,v.dummy.matrix);}burst.instanceMatrix.needsUpdate=true;}
    const scar=fractureScars.children.find(g=>g.userData.site===site.id);if(scar)scar.visible=crash>=0;
-   const line=v.forceLines[f.i],palm=site.z<0?rc:lc;line.visible=p>0&&d<.99;openingBone(line,palm,f.m.position,1.3);line.material.opacity=.32*Math.sin(p*Math.PI*.65)*(1-d);
    site.towerRoot.visible=b>0;site.towerRoot.position.y=f.t.pos.y-(1-b)*(site.towerHeight+45);
-   const wave=v.groundWaves[f.i],age=s-22.53-delay,age2=s-24-delay;wave.scale.setScalar(1+Math.max(0,age2>0?age2:age)*22);wave.material.opacity=age2>0?.7*(1-e(age2/3.8)):age>0?.85*(1-e(age/.9)):0;
+   const wave=v.groundWaves[f.i],age2=s-24-delay;wave.scale.setScalar(1+Math.max(0,age2>0?age2:crash)*26);wave.material.opacity=age2>0?.7*(1-e(age2/3.8)):crash>0?.95*(1-e(crash/1.2)):0;
+   if(crash>=0&&!f.landed){f.landed=true;fractureScars.visible=true;if(!v.lastImpact||s-v.lastImpact>.24){v.lastImpact=s;gameSound("originBoom");}}
   }
-  if(s>=20.3&&!v.flickSound){v.flickSound=true;gameSound("originBoom");}
-  if(s>=22.53&&!v.landCrystals){v.landCrystals=true;fractureScars.visible=true;gameSound("originBoom");}
+  if(s>=20.08&&!v.flickSound){v.flickSound=true;gameSound("originBoom");}
+  if(s>=20.77&&!v.flickSound2){v.flickSound2=true;gameSound("originBoom");}
   if(s>=24&&!v.raiseSound){v.raiseSound=true;gameSound("originBoom");}
-  // Wide shot keeps the hands and all six crystal paths readable.
-  if(s<20.9){const q=e((s-15.8)/5.1);openingOrbit(v,vec(-70,75,-25),-.36,.30,670,560,505,420,q,76);}
-  else if(s<23.7){const f=v.fragments.find(f=>f.t.site.id==="forest")||v.fragments[0],site=f.t.site,gy=ground(site.x,site.z),q=e((s-20.9)/2.8),focus=vec(site.x,Math.max(gy+5,f.m.visible?f.m.position.y:gy+5),site.z);openingOrbit(v,focus,2.4,1.65,155,108,30,18,q,67);}
+  // Side angle frames the Origin, both hands, and the shards' outbound direction.
+  if(s<20.92){const q=e((s-15.8)/5.12);openingOrbit(v,vec(-120,100,-425),1.60,1.04,590,680,175,300,q,76);}
+  else if(s<23.7){const f=v.fragments.find(f=>f.t.site.id==="forest")||v.fragments[0],site=f.t.site,gy=ground(site.x,site.z),q=e((s-20.92)/2.78),focus=f.m.visible?f.m.position.clone():vec(site.x,gy+5,site.z);openingOrbit(v,focus,2.2,1.62,175,116,45,22,q,70);}
   else {const q=e((s-23.7)/5.1);openingOrbit(v,vec(-35,54,-30),.76,.30,790,620,345,510,q,76);}
  }else if(s<33.5){
-  for(const f of v.fragments){f.m.visible=false;f.t.site.towerRoot.position.copy(f.t.pos);f.t.site.towerRoot.visible=f.t.visible;}for(const line of v.forceLines)line.visible=false;for(const wave of v.groundWaves)wave.material.opacity=0;
+  for(const f of v.fragments){f.m.visible=false;f.t.site.towerRoot.position.copy(f.t.pos);f.t.site.towerRoot.visible=f.t.visible;}for(const line of v.forceLines)line.visible=false;for(const trail of v.shardTrails)trail.visible=false;for(const wave of v.groundWaves)wave.material.opacity=0;
   if(hollowEntrance){const h=hollowEntrance,p=e((s-28.8)/3.2);const hand=vec(h.x-12,h.y+70-29*p,h.z-15);poseOpeningArm(v,left,hand,new T.Euler(1.1*p,0,.28),.3+p*.65,2.8);
    v.hollowShade.visible=p>.30;v.hollowShade.position.set(h.x,h.y+38,h.z+4);v.hollowShade.scale.setScalar(.85+.15*p);renderer.toneMappingExposure*=.65;
    h.root.visible=true;h.root.position.y=h.y-38*(1-p);h.vines.visible=true;h.vines.scale.setScalar(Math.max(.01,p));
