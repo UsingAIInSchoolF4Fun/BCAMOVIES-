@@ -739,7 +739,7 @@ function slotKey(slot){return "infinity-rng-experimental-v2-slot-"+slot;}
 try{if(localStorage.getItem("infinity-rng-experimental-v2-seeded")!=="yes"){for(let n=1;n<=3;n++){const key=slotKey(n),old=n===1?"infinity-rng-save-v1":"infinity-rng-save-slot-"+n,data=localStorage.getItem(old);if(data!==null&&localStorage.getItem(key)===null)localStorage.setItem(key,data);}localStorage.setItem("infinity-rng-experimental-v2-seeded","yes");}}catch(e){console.warn("Experimental save copy unavailable",e);}
 function readSlot(slot){try{const v=JSON.parse(localStorage.getItem(slotKey(slot))||"null");return v&&typeof v==="object"&&!Array.isArray(v)?v:null;}catch(e){return null;}}
 const saveKey=slotKey(activeSlot);
-let enteredProfile=false,worldLoadingPending=false,introCinematic=null;
+let enteredProfile=false,worldLoadingPending=false,introCinematic=null,combatTrial=null;
 let stored = {};
 try {
     stored = JSON.parse(localStorage.getItem(saveKey) || "{}")
@@ -6843,6 +6843,7 @@ for(const b of travelDock.querySelectorAll("[data-travel]"))b.onclick=()=>useFas
 document.addEventListener("pointerdown",e=>{if(!$("travelChoices").hidden&&!travelDock.contains(e.target)&&e.target!==respawnButton)$("travelChoices").hidden=true;});
 const turnButton=$("turnButton");let turnMode=hudPrefs.keyboardTurn;turnButton.textContent=turnMode?"TURN: Q / R":"TURN: MOUSE";turnButton.onclick=()=>{turnMode=!turnMode;hudPrefs.keyboardTurn=turnMode;turnButton.textContent=turnMode?"TURN: Q / R":"TURN: MOUSE";save();}; // Native Pointer Lock: unlimited mouse-look with hidden cursor; Esc unlocks.
 renderer.domElement.addEventListener("click",()=>{
+    if(combatTrial){combatAction("bolt");return;}
     // A click can restore pointer lock during either walking or flight.
     if(menuOpen||!mapWindow.hidden||!$("merchantPanel").hidden||["inventory","questPanel","settingsPanel"].some(id=>$(id).classList.contains("open")))return;
     if(document.pointerLockElement!==renderer.domElement&&renderer.domElement.requestPointerLock)
@@ -6855,6 +6856,7 @@ document.addEventListener("pointerlockchange", () => {
     flightAimX=0;flightAimMotion=0;pointerLast=null;
 });
 document.addEventListener("mousemove",e=>{
+    if(combatTrial)return;
     if(gliding){
       // Locked relative movement drives the same virtual joystick. Unlocked UI movement never steers flight.
       if(document.pointerLockElement===renderer.domElement){flightAimX=Math.max(-1,Math.min(1,flightAimX+Math.max(-80,Math.min(80,e.movementX))*.009*hudPrefs.sensitivity));flightAimMotion=performance.now();}else{flightAimX=0;}
@@ -6865,6 +6867,7 @@ document.addEventListener("mousemove",e=>{
     pitch=Math.max(-.35,Math.min(1.25,pitch+e.movementY*.0035*hudPrefs.sensitivity));
 });
 renderer.domElement.addEventListener("wheel", e => {
+    if(combatTrial)return;
     if(!$("merchantPanel").hidden)return;
     distance = Math.max(5.2, Math.min(17, distance + Math.sign(e.deltaY)))
 }, {
@@ -9700,12 +9703,11 @@ window.addEventListener("keydown",e=>{if(!introCinematic)return;e.preventDefault
 
 
 /* V2.0 EXPERIMENTAL: THE ECHO ARENA. A free, offline, isolated combat prototype. */
-let combatTrial=null;
 const combatCSS=document.createElement("style");
 combatCSS.textContent=`
 #combatEnter{position:fixed;left:16px;bottom:110px;z-index:16;background:#231a39e8;border:1px solid #c29aff;color:#f2e5ff;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:800;box-shadow:0 0 20px #8b50d533}
 #combatEnter[hidden],#combatLab[hidden]{display:none!important}
-body.combat-lab > :not(canvas):not(#combatLab):not(script):not(style){visibility:hidden!important}
+body.combat-lab > :not(canvas):not(#combatLab):not(#graphicsNotice):not(script):not(style){visibility:hidden!important}
 #combatLab{position:fixed;inset:0;z-index:180;pointer-events:none;color:#f6eeff;font:600 14px system-ui;text-shadow:0 2px 8px #000}
 #combatLab button{pointer-events:auto;min-height:35px}
 .combat-top{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:min(470px,88vw);text-align:center;background:#110b1bd9;border:1px solid #6f3d7f;border-radius:12px;padding:11px 17px}
@@ -9725,7 +9727,7 @@ body.combat-lab > :not(canvas):not(#combatLab):not(script):not(style){visibility
 `;
 document.head.append(combatCSS);
 const combatEnter=document.createElement("button");combatEnter.id="combatEnter";combatEnter.textContent="AURA COMBAT · TEST ARENA";combatEnter.hidden=true;document.body.append(combatEnter);
-const combatLab=document.createElement("div");combatLab.id="combatLab";combatLab.hidden=true;combatLab.innerHTML='<div class="combat-top"><small>OPTIONAL TRAINING · NOT THE FINAL BOSS</small><h2>THE NULL\'S ECHO</h2><div id="combatPhase"></div><div class="combat-bar"><i id="combatBossHP"></i></div><span id="combatBossLabel"></span></div><button id="combatExit">EXIT · ESC</button><div id="combatNotice"></div><div class="combat-bottom"><div id="combatAuraName"></div><div class="combat-vitals"><div>HEALTH <span id="combatHPLabel"></span><div class="combat-bar"><i id="combatHP"></i></div></div><div>ENERGY <span id="combatEnergyLabel"></span><div class="combat-bar"><i id="combatEnergy"></i></div></div></div><div class="combat-actions"><button id="combatBolt">Z · AURA BOLT</button><button id="combatBurst">X · AURA BURST</button><button id="combatDodge">SPACE · DODGE</button></div><small>WASD / arrows — move · bolts aim at the Echo · avoid red danger zones</small></div><div id="combatResult" hidden><h2 id="combatResultTitle"></h2><p id="combatResultText"></p><button id="combatRetry">TRY AGAIN</button><button id="combatReturn">RETURN TO WORLD</button></div>';document.body.append(combatLab);
+const combatLab=document.createElement("div");combatLab.id="combatLab";combatLab.hidden=true;combatLab.innerHTML='<div class="combat-top"><small>OPTIONAL TRAINING · NOT THE FINAL BOSS</small><h2>THE NULL\'S ECHO</h2><div id="combatPhase"></div><div class="combat-bar"><i id="combatBossHP"></i></div><span id="combatBossLabel"></span></div><button id="combatExit">EXIT · ESC</button><div id="combatNotice"></div><div class="combat-bottom"><div id="combatAuraName"></div><div class="combat-vitals"><div>HEALTH <span id="combatHPLabel"></span><div class="combat-bar"><i id="combatHP"></i></div></div><div>ENERGY <span id="combatEnergyLabel"></span><div class="combat-bar"><i id="combatEnergy"></i></div></div></div><div class="combat-actions"><button id="combatBolt">Z · AURA BOLT</button><button id="combatBurst">X · AURA BURST</button><button id="combatDodge">SPACE · DODGE</button></div><small>WASD / arrows — move · click or Z to fire · avoid red danger zones</small></div><div id="combatResult" hidden><h2 id="combatResultTitle"></h2><p id="combatResultText"></p><button id="combatRetry">TRY AGAIN</button><button id="combatReturn">RETURN TO WORLD</button></div>';document.body.append(combatLab);
 function combatSpec(a){
  const odds=a?auraRarityOdds(a):1,rank=Math.max(0,Math.min(1,Math.log10(Math.max(1,odds))/7.5)),p=a?auraPower(a):noEquippedPower;
  const specialty=Object.entries(p).sort((a,b)=>b[1]-a[1])[0]?.[0]||"luck";
@@ -9768,11 +9770,11 @@ function buildCombatArena(spec){
 function enterCombatTrial(){
  if(!combatEligible())return;
  const a=state.owned[state.equipped]?A[auraLookup.get(state.equipped)??0]:null,spec=combatSpec(a);
- save();const saved={pos:player.position.clone(),rot:player.rotation.clone(),yaw,pitch,distance,auto,exposure:renderer.toneMappingExposure};
+ save();const saved={pos:player.position.clone(),rot:player.rotation.clone(),yaw,pitch,distance,auto,exposure:renderer.toneMappingExposure,shadowEnabled:renderer.shadowMap.enabled};
  auto=false;clearTimeout(autoTimer);$("autoButton").textContent="AUTO: OFF";clearGameKeys();if(document.pointerLockElement)document.exitPointerLock?.();
  const v={...buildCombatArena(spec),spec,saved,hp:spec.maxHP,energy:100,bossHP:520,maxBoss:520,time:0,phase:1,attackIndex:0,attack:null,nextAttack:2.1,boltCD:0,burstCD:0,dodgeCD:0,dodgeTime:0,inv:0,damageFlash:0,pulseAge:99,impactAge:99,lastMove:new T.Vector3(0,0,-1),result:null,notice:"Prepare your aura",noticeUntil:1.7,damageDealt:0};
  combatTrial=v;v.world.add(player);player.position.set(0,.03,20);player.rotation.y=0;velocityY=0;onGround=true;
- combatEnter.hidden=true;combatLab.hidden=false;$("combatResult").hidden=true;document.body.classList.add("combat-lab");renderer.toneMappingExposure=.95;gameSound("discovery");
+ combatEnter.hidden=true;combatLab.hidden=false;$("combatResult").hidden=true;document.body.classList.add("combat-lab");renderer.toneMappingExposure=.95;renderer.shadowMap.enabled=false;gameSound("discovery");
 }
 function combatMove(v){
  const x=Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft)),z=Number(!!(keys.KeyS||keys.ArrowDown))-Number(!!(keys.KeyW||keys.ArrowUp));
@@ -9808,7 +9810,7 @@ function updateCombatTrial(dt,t){
   let dir=combatMove(v);if(dir.lengthSq()>.01)v.lastMove.copy(dir);if(v.dodgeTime>0)dir=v.dodgeDir;
   const moving=dir.lengthSq()>.01,speed=v.dodgeTime>0?v.spec.dash/.28:10.8;
   const p=player.position,next=combatClamp(p.x+dir.x*speed*dt,p.z+dir.z*speed*dt);p.x=next.x;p.z=next.z;
-  if(Math.hypot(p.x,p.z)<3.6){const d=Math.max(.001,Math.hypot(p.x,p.z));p.x=p.x/d*3.6;p.z=p.z/d*3.6;}
+  if(Math.hypot(p.x,p.z)<3.6){const d=Math.hypot(p.x,p.z);if(d<.001){p.x=0;p.z=3.6;}else{p.x=p.x/d*3.6;p.z=p.z/d*3.6;}}
   if(moving){const heading=Math.atan2(-dir.x,-dir.z);player.rotation.y+=Math.atan2(Math.sin(heading-player.rotation.y),Math.cos(heading-player.rotation.y))*Math.min(1,dt*12);}
   if(keys.KeyZ)combatAction("bolt");
   for(const b of v.bolts){if(!b.active)continue;const dest=new T.Vector3(0,4.5,0),d=dest.sub(b.m.position),dist=d.length();if(dist<=32*dt+1.0){b.active=false;b.m.visible=false;combatDamageBoss(v,v.spec.bolt);}else{b.m.position.addScaledVector(d.normalize(),32*dt);b.m.rotation.y+=dt*7;b.life-=dt;if(b.life<=0){b.active=false;b.m.visible=false;}}}
@@ -9839,7 +9841,7 @@ function updateCombatTrial(dt,t){
 }
 function exitCombatTrial(){
  const v=combatTrial;if(!v)return;combatTrial=null;scene.add(player);player.position.copy(v.saved.pos);player.rotation.copy(v.saved.rot);yaw=v.saved.yaw;pitch=v.saved.pitch;distance=v.saved.distance;velocityY=0;onGround=false;rig.rotation.set(0,0,0);rig.position.y=0;
- combatLab.hidden=true;$("combatResult").hidden=true;document.body.classList.remove("combat-lab");clearGameKeys();renderer.toneMappingExposure=v.saved.exposure;const gs=new Set(),ms=new Set();v.world.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material);});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());v.world.clear();renderer.shadowMap.needsUpdate=true;sun.userData.shadowReady=false;camera.position.set(player.position.x+Math.sin(yaw)*distance,player.position.y+5,player.position.z+Math.cos(yaw)*distance);save();updateHUD();if(v.saved.auto){auto=true;$("autoButton").textContent="AUTO: ON";autoTimer=setTimeout(()=>{if(auto)roll();},250);}
+ combatLab.hidden=true;$("combatResult").hidden=true;document.body.classList.remove("combat-lab");clearGameKeys();renderer.toneMappingExposure=v.saved.exposure;renderer.shadowMap.enabled=v.saved.shadowEnabled;const gs=new Set(),ms=new Set();v.world.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material);});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());v.world.clear();renderer.shadowMap.needsUpdate=true;sun.userData.shadowReady=false;camera.position.set(player.position.x+Math.sin(yaw)*distance,player.position.y+5,player.position.z+Math.cos(yaw)*distance);save();updateHUD();if(v.saved.auto){auto=true;$("autoButton").textContent="AUTO: ON";autoTimer=setTimeout(()=>{if(auto)roll();},250);}
 }
 combatEnter.onclick=enterCombatTrial;$("combatExit").onclick=exitCombatTrial;$("combatReturn").onclick=exitCombatTrial;$("combatRetry").onclick=()=>{exitCombatTrial();enterCombatTrial();};
 $("combatBolt").onclick=()=>combatAction("bolt");$("combatBurst").onclick=()=>combatAction("burst");$("combatDodge").onclick=()=>combatAction("dodge");
