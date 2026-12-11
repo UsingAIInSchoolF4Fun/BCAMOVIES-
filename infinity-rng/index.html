@@ -9317,7 +9317,7 @@ function makeAuraAnimal(parent,kind,index=0){
   for(const z of [-.28,.31]){const f=new T.Group();f.position.set(side*.25,.32,z);rig.add(f);feet.push(f);part(f,fur,0,-.15,-.04,.14,.18,.24);}
  }
  const tail=new T.Group();rig.add(tail);tail.position.set(0,.55,.47);part(tail,fur,0,fox?.24:.06,fox?.30:.10,fox?.20:.22,fox?.36:.22,fox?.50:.22);
- const ring=torus(.86,.025,aura,root,0,.07,0);ring.rotation.x=Math.PI/2;ring.castShadow=false;geos.push(ring.geometry);
+ const ring=mesh(new T.TorusGeometry(.86,.025,5,32),aura,root,0,.07,0);ring.rotation.x=Math.PI/2;ring.castShadow=false;geos.push(ring.geometry);
  for(let i=0;i<5;i++){const g=new T.OctahedronGeometry(.065+i%2*.023);geos.push(g);const m=mesh(g,aura,root);m.castShadow=false;mot.push(m);}
  return {root,rig,head,ears,feet,tail,ring,mot,fur,inner,eye,aura,geos,mats,color,kind,index,baseFur:fur.color.clone(),baseInner:inner.color.clone()};
 }
@@ -9344,7 +9344,7 @@ function buildAuraWildlife(){
 function updateAuraWildlife(t,opening=null,s=0){
  const restored=!!state.rebuilding.hollowComplete;
  for(const a of auraWildlife){const h=a.home,curse=opening?natureEase((s-28.8)/1.05):0,flight=opening?natureEase((s-30.0)/2.25):0;
- a.root.visible=opening?s<32.25:restored&&Math.hypot(player.position.x-h.x,player.position.z-h.z)<110;
+ a.root.visible=opening?s<32.25&&(s>=28.8||Math.hypot(camera.position.x-h.x,camera.position.z-h.z)<240||a.index<3):restored&&Math.hypot(player.position.x-h.x,player.position.z-h.z)<110;
  if(!a.root.visible)continue;
  const theta=t*.32+a.index*2.1,x=h.x+Math.sin(theta)*.8,z=h.z+Math.cos(theta)*.8,y=ground(x,z)+.04;
  a.root.position.set(x,y,z);a.root.rotation.y=theta+Math.PI/2;
@@ -9367,7 +9367,7 @@ function updateHollowWildlife(v,t){
  const visible=d<22&&d>2.4&&hollowCameraClear(v.layout,p.x,p.z,a.root.position.x,a.root.position.z)>.91;
  a.root.visible=visible;if(!visible)continue;
  a.root.rotation.y=Math.atan2(a.root.position.x-p.x,a.root.position.z-p.z);poseAuraAnimal(a,t,1,d>9);
- if(!a.seen&&d<12){a.seen=true;if(v.elapsed>v.warningUntil){v.encounterMessage="The animals remember you. Keep moving.";v.warningUntil=v.elapsed+3;}}
+ if(!a.seen&&d<12){a.seen=true;if(v.elapsed>v.warningUntil){v.encounterMessage="Something is watching from the shadows.";v.warningUntil=v.elapsed+3;}}
  }
 }
 const auraWildlife=buildAuraWildlife();
@@ -9486,7 +9486,7 @@ function updateOpeningCinematic(dt,t){
   v.attack.visible=false;v.gripRays.visible=false;v.gripLight.intensity=0;v.debris.visible=false;v.blast.material.opacity=0;v.blast2.material.opacity=0;
   monster.body.rotation.y=Math.atan2(640,590);const lift=e((s-15.8)/4.5),flick=e((s-20.3)/.7),shoot=e((s-21)/2.0),build=e((s-24)/4.3);
   const palmY=85+lift*105-flick*70+build*130;
-  const lc=vec(-235,palmY+12,175),rc=vec(-285,palmY,-210);
+  const transition=e((s-15.8)/1.25),lc=farL.clone().lerp(vec(-235,palmY+12,175),transition),rc=core.clone().add(vec(-34,19,-8)).lerp(vec(-285,palmY,-210),transition);
   poseOpeningArm(v,left,lc,new T.Euler(-.45+flick*1.65-build*1.4,.5,-.4+flick*.8),.08+shoot*.5-build*.5,3.2);
   poseOpeningArm(v,right,rc,new T.Euler(-.55+flick*1.8-build*1.5,-.5,.4-flick*.8),.08+shoot*.5-build*.5,3.2);
   for(const f of v.fragments){
@@ -9514,8 +9514,9 @@ function updateOpeningCinematic(dt,t){
    v.hollowShade.visible=p>.30;v.hollowShade.position.set(h.x,h.y+38,h.z+4);v.hollowShade.scale.setScalar(.85+.15*p);renderer.toneMappingExposure*=.65;
    h.root.visible=true;h.root.position.y=h.y-38*(1-p);h.vines.visible=true;h.vines.scale.setScalar(Math.max(.01,p));
    v.heart.visible=s<31.7;v.heart.position.set(h.x,h.y+65*(1-p)+3,h.z-3);v.heart.scale.setScalar(4.2*(1-.7*p));v.heart.rotation.y=s;v.curse.visible=true;v.curse.position.set(h.x,h.y+.5,h.z);for(let i=0;i<v.curse.children.length;i++){const m=v.curse.children[i];m.scale.setScalar(1+p*(15+i*6));m.material.opacity=.72*(1-e((s-31.6)/1.7));}
-   if(s<31.05){openingCamera(v,h.x+34*(1-p),h.y+15+8*(1-p),h.z-93+35*p,h.x,h.y+21,h.z,59);}
-   else{const q=e((s-31.05)/2.45);v.curseAnimals.visible=true;v.curseAnimals.position.set(h.x,h.y+.15,h.z-24);for(const a of v.curseCreatures){poseAuraAnimal(a,t,1,false);a.root.rotation.y=Math.PI;a.root.position.z=-.6+(a.index%2)*1.4+q*4;a.root.scale.setScalar(1.8*(1-q*.4));}openingCamera(v,h.x+5-q*2,h.y+3.2,h.z-32-q*2,h.x,h.y+1.8,h.z-21,55);}
+   if(s<30.0&&auraWildlife.length){const a=auraWildlife[0],pos=a.root.position,q=e((s-28.8)/1.2);a.root.rotation.y=0;openingCamera(v,pos.x+3.1-q*.6,pos.y+2.3,pos.z-5.4+q*.6,pos.x,pos.y+1.1,pos.z,49);}
+   else if(s<31.3){openingCamera(v,h.x+34*(1-p),h.y+15+8*(1-p),h.z-93+35*p,h.x,h.y+21,h.z,59);}
+   else{const q=e((s-31.3)/2.2);v.curseAnimals.visible=true;v.curseAnimals.position.set(h.x,h.y+.15,h.z-24);for(const a of v.curseCreatures){poseAuraAnimal(a,t,1,false);a.root.rotation.y=0;a.root.position.z=-.6+(a.index%2)*1.4+q*4;a.root.scale.setScalar(1.8*(1-q*.4));}openingCamera(v,h.x+5-q*2,h.y+3.2,h.z-32-q*2,h.x,h.y+1.8,h.z-21,55);}
   }
   if(!v.hollowSound){v.hollowSound=true;gameSound("originBoom");}
  }else if(s<38.5){
