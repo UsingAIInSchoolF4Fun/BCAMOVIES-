@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.9.0 — THE FRACTURE</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.9.1 — THE FRACTURE</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -476,7 +476,7 @@ body.opening-cinematic .hud{display:none!important}
 #openingCine .opening-copy span{display:block;font-size:clamp(12px,1.8vw,17px);line-height:1.45;max-width:760px;margin:auto;color:#f6f0ff}
 #openingSkip{position:absolute;right:18px;top:9vh;pointer-events:auto;z-index:4;background:#111727d9;font-size:11px;padding:8px 13px;border:1px solid #cabce36b}
 #openingProgress{position:absolute;z-index:3;left:0;bottom:0;height:3px;width:0;background:#c8b4ff}
-</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V1.9.0 — THE FRACTURE</div><p>Roll for auras, explore six areas, complete towers, and upgrade your base.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><path d="M250 250 C210 194 182 174 146 174 C94 174 74 210 74 250 C74 290 94 326 146 326 C182 326 210 306 250 250 C290 194 318 174 354 174 C406 174 426 210 426 250 C426 290 406 326 354 326 C318 326 290 306 250 250 Z" stroke-width="4" opacity=".65" stroke-linecap="round" stroke-linejoin="round"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div id="titleInfo" hidden></div><aside class="menu-code-banner" id="titleCodeBox"><span>FREE 500 CREDITS</span><b>CREDITS500</b><small>Redeem in Settings → Codes</small></aside><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#87e6ff"/><stop offset=".52" stop-color="#b89aff"/><stop offset="1" stop-color="#ffe0a1"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span>Building the world…</span><div class="power-load-bar" aria-hidden="true"><i></i></div></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-menu-motion-v275")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V1.8.3 · ROOTBOUND</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Pause game (Esc)">Pause</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
+</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">BCA MOVIES · ORIGINAL GAME</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V1.9.1 — THE FRACTURE</div><p>Roll for auras, explore six areas, complete towers, and upgrade your base.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#b38dff" stop-opacity=".48"/><stop offset="1" stop-color="#7760e3" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ddff"/><stop offset=".48" stop-color="#8f68dc"/><stop offset="1" stop-color="#322655"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#80ddef"/><stop offset="1" stop-color="#f2c5ff"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#a08bd9"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#e3d2ff"/><circle cx="423" cy="250" r="4" fill="#8de8f5"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#d6b2ff" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><path d="M250 250 C210 194 182 174 146 174 C94 174 74 210 74 250 C74 290 94 326 146 326 C182 326 210 306 250 250 C290 194 318 174 354 174 C406 174 426 210 426 250 C426 290 406 326 354 326 C318 326 290 306 250 250 Z" stroke-width="4" opacity=".65" stroke-linecap="round" stroke-linejoin="round"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#efdeff" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#d5b7ff" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#a3deff" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#68509f"/><polygon points="170,199 250,240 250,405 196,327" fill="#a085dd"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#f2dbff" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div id="titleInfo" hidden></div><aside class="menu-code-banner" id="titleCodeBox"><span>FREE 500 CREDITS</span><b>CREDITS500</b><small>Redeem in Settings → Codes</small></aside><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#87e6ff"/><stop offset=".52" stop-color="#b89aff"/><stop offset="1" stop-color="#ffe0a1"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span>Building the world…</span><div class="power-load-bar" aria-hidden="true"><i></i></div></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-menu-motion-v275")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V1.8.3 · ROOTBOUND</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Pause game (Esc)">Pause</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>SETTINGS</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
  <h3>DISPLAY</h3>
@@ -9227,38 +9227,55 @@ document.addEventListener("keydown",e=>{if(skyfallReveal){e.stopImmediatePropaga
 
 
 /* Prologue: The Fracture. Uses live Three.js world, but never changes save progression. */
-const openingOverlay=document.createElement("div");openingOverlay.id="openingCine";openingOverlay.hidden=true;openingOverlay.innerHTML='<div id="openingFade"></div><div class="opening-copy"><small id="openingChapter"></small><strong id="openingTitle"></strong><span id="openingLine"></span></div><button id="openingSkip" type="button">SKIP INTRO</button><div id="openingProgress"></div>';document.body.append(openingOverlay);
-function openingCaption(v,id,title,line){
- if(v.caption===id)return;v.caption=id;$("openingChapter").textContent="THE FRACTURE · "+id;$("openingTitle").textContent=title;$("openingLine").textContent=line;
+const openingOverlay=document.createElement("div");openingOverlay.id="openingCine";openingOverlay.hidden=true;openingOverlay.innerHTML='<div id="openingFade"></div><button id="openingSkip" type="button">SKIP INTRO</button>';document.body.append(openingOverlay);
+// Only the upper silhouette exists; the Null stays beyond the mountain range.
+function openingBone(m,a,b,r1,r2=r1){
+ const d=b.clone().sub(a);m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());m.scale.set(r1,Math.max(.001,d.length()),r2);
 }
 function makeOpeningNull(root){
- const black=new T.MeshStandardMaterial({color:0x080910,roughness:.82,metalness:.12,flatShading:true});
- const edge=new T.MeshStandardMaterial({color:0x1a1424,roughness:.85,flatShading:true});
- const red=new T.MeshBasicMaterial({color:0xff3037}),redGlow=new T.MeshBasicMaterial({color:0xcc0718,transparent:true,opacity:.24,depthWrite:false,blending:T.AdditiveBlending});
+ const black=new T.MeshBasicMaterial({color:0x08090f}),edge=new T.MeshBasicMaterial({color:0x14131c});
+ const red=new T.MeshBasicMaterial({color:0xff252c,fog:false}),redGlow=new T.MeshBasicMaterial({color:0xff172a,transparent:true,opacity:.16,depthWrite:false,blending:T.AdditiveBlending,fog:false});
  const body=new T.Group();root.add(body);
  function shape(geo,mat,parent,x,y,z,sx=1,sy=1,sz=1){const m=mesh(geo,mat,parent,x,y,z);m.scale.set(sx,sy,sz);m.castShadow=false;m.receiveShadow=false;return m;}
- const rock=new T.IcosahedronGeometry(1,1),head=new T.Group();body.add(head);head.position.y=136;
- shape(rock,black,body,0,91,0,27,40,17);shape(rock,edge,body,0,56,0,18,21,14);
- shape(rock,black,head,0,0,0,15,20,13);shape(rock,black,head,0,-11,-3,11,9,12);
+ const rock=new T.IcosahedronGeometry(1,1),head=new T.Group();body.add(head);head.position.y=204;
+ shape(rock,black,body,0,111,0,54,70,30);shape(rock,black,body,0,55,0,39,48,27);
+ shape(rock,black,head,0,0,0,25,31,23);shape(rock,black,head,0,-19,-3,19,14,19);
  for(const side of [-1,1]){
-  shape(rock,black,head,side*10,12,1,7,15,6).rotation.z=side*-.32;
-  const eye=shape(new T.BoxGeometry(8,2.2,1),red,head,side*5.3,1,11.6);eye.rotation.z=side*.25;
-  shape(new T.BoxGeometry(12,5,.6),redGlow,head,side*5.3,1,11.9).rotation.z=side*.25;
-  shape(rock,black,head,side*5.5,5,11,7,3,2).rotation.z=side*.28;
+  shape(rock,black,head,side*17,24,0,10,26,10).rotation.z=side*-.32;
+  shape(new T.BoxGeometry(13,3.5,1),red,head,side*9,2,21).rotation.z=side*.30;
+  shape(new T.BoxGeometry(18,8,.6),redGlow,head,side*9,2,21.4).rotation.z=side*.30;
+  shape(rock,black,head,side*9,9,20,12,5,3).rotation.z=side*.28;
  }
- shape(new T.BoxGeometry(10,.9,.8),red,head,0,-10,11.8);
- const arms=[],legs=[];
+ const arms=[];
  for(const side of [-1,1]){
-  const shoulder=new T.Group();body.add(shoulder);shoulder.position.set(side*24,115,0);
-  shape(rock,black,shoulder,0,-17,0,14,24,13);
-  const elbow=new T.Group();shoulder.add(elbow);elbow.position.set(0,-33,0);
-  shape(rock,black,elbow,0,-15,0,10,21,10);shape(rock,edge,elbow,0,-32,1,12,11,10);
-  for(let j=0;j<3;j++)shape(rock,black,elbow,(j-1)*5,-39,2,2.5,9,3);
-  shoulder.rotation.z=side*.18;arms.push({shoulder,elbow,side});
-  const hip=new T.Group();body.add(hip);hip.position.set(side*11,50,0);shape(rock,black,hip,0,-16,0,12,22,12);
-  const knee=new T.Group();hip.add(knee);knee.position.y=-28;shape(rock,edge,knee,0,-9,0,10,17,10);shape(rock,black,knee,0,-22,5,12,7,15);legs.push({hip,knee,side});
+  const arm=new T.Group();root.add(arm);
+  const upper=shape(new T.CylinderGeometry(.72,1,1,7),black,arm,0,0,0);
+  const lower=shape(new T.CylinderGeometry(.7,1,1,7),edge,arm,0,0,0);
+  const joint=shape(rock,black,arm,0,0,0,22,22,22);
+  const hand=new T.Group();arm.add(hand);
+  shape(rock,black,hand,0,0,-5,7,8,3.6);
+  const fingers=[];
+  for(let i=0;i<5;i++){const parts=Array.from({length:3},()=>shape(new T.CylinderGeometry(.85,1,1,7),black,hand,0,0,0));const knuckles=Array.from({length:2},()=>shape(rock,edge,hand,0,0,0));fingers.push({parts,knuckles,i});}
+  arms.push({arm,upper,lower,joint,hand,fingers,side});
  }
- return {body,head,arms,legs};
+ return {body,head,arms};
+}
+function poseOpeningHand(a,center,rotation,grip,size=1){
+ a.hand.position.copy(center);a.hand.rotation.copy(rotation);a.hand.scale.setScalar(size);
+ for(const f of a.fingers){
+  const i=f.i,thumb=i===4,x=thumb?-7:(i-1.5)*3.05,spread=1-grip;
+  const pts=thumb?[new T.Vector3(-5,-3,-5),new T.Vector3(-9,-1,-2),new T.Vector3(-8+grip*4,1,3),new T.Vector3(-7+grip*5,2,5)]:[
+   new T.Vector3(x,5,-5),new T.Vector3(x*(1+.30*spread),9+3*spread,-1),new T.Vector3(x*(1+.44*spread),7+6*spread,4+spread*3),new T.Vector3(x*(1+.48*spread),2+12*spread,6+spread*5)];
+  for(let j=0;j<3;j++)openingBone(f.parts[j],pts[j],pts[j+1],thumb?1.65:1.38);
+  for(let j=0;j<2;j++){f.knuckles[j].position.copy(pts[j+1]);f.knuckles[j].scale.setScalar(thumb?1.65:1.38);}
+ }
+}
+function poseOpeningArm(v,a,center,rotation,grip,size=1){
+ // All moving limbs use world-space positions under the untransformed cutscene root.
+ const shoulder=new T.Vector3(a.side*45,151,0);v.monster.body.localToWorld(shoulder);
+ const elbow=shoulder.clone().lerp(center,.48).add(new T.Vector3(a.side*35,30,0));
+ openingBone(a.upper,shoulder,elbow,23);openingBone(a.lower,elbow,center,17);a.joint.position.copy(elbow);
+ poseOpeningHand(a,center,rotation,grip,size);
 }
 function beginOpeningCinematic(){
  if(introCinematic||state.journey.completed)return false;
@@ -9281,81 +9298,122 @@ function beginOpeningCinematic(){
  v.blast2=torus(1,.10,energy(0xffba78,0),root,0,spawnHub.topY+.7,ORIGIN_Z-6);v.blast2.castShadow=false;
  v.debris=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),new T.MeshStandardMaterial({color:0x6b526b,roughness:1,flatShading:true}),48);v.debris.frustumCulled=false;v.debris.visible=false;root.add(v.debris);
  v.dummy=new T.Object3D();
- v.spark=mesh(crystalGeo,new T.MeshBasicMaterial({color:0xe9e0ff}),root,0,spawnHub.topY+6,ORIGIN_Z-6);v.spark.scale.setScalar(.65);v.spark.visible=false;v.spark.castShadow=false;
+ v.spark=mesh(crystalGeo,new T.MeshStandardMaterial({color:0xd9c7ff,emissive:0x9c7aff,emissiveIntensity:1.3,roughness:.24}),root,0,spawnHub.topY+.65,ORIGIN_Z-6);v.spark.scale.setScalar(.55);v.spark.visible=false;v.spark.castShadow=false;
  v.beam=mesh(new T.CylinderGeometry(.8,.65,1,24,1,true),energy(0xd4d4ff,.85),root);v.beam.visible=false;v.beam.castShadow=false;
  v.heart=mesh(crystalGeo,new T.MeshStandardMaterial({color:0x8cffac,emissive:0x42ef7a,emissiveIntensity:2.5}),root);v.heart.visible=false;v.heart.castShadow=false;
  v.curse=new T.Group();root.add(v.curse);v.curse.visible=false;
  for(let i=0;i<3;i++){const m=torus(1,.06,energy(0xff253c,0),v.curse,0,i*.9,0);m.castShadow=false;}
  v.playerHalo=torus(2.4,.06,energy(0xc8c6ff,.85),root);v.playerHalo.visible=false;v.playerHalo.castShadow=false;
  v.ambient=new T.PointLight(0xff202e,0,160,1.5);root.add(v.ambient);
+ // The crystal's trapped light escapes between the fingers as narrow radiant rays.
+ v.gripRays=new T.Group();root.add(v.gripRays);v.gripRays.visible=false;
+ for(let i=0;i<24;i++){const ray=mesh(new T.ConeGeometry(.4,1,5,1,true),energy(i%3===0?0xffffff:0xc9a3ff,0),v.gripRays);ray.castShadow=false;ray.userData.dir=new T.Vector3(Math.sin(i*2.39996),Math.cos(i*1.53)*.55,Math.cos(i*2.39996)).normalize();}
+ v.gripLight=new T.PointLight(0xe7c5ff,0,70,1.6);root.add(v.gripLight);
+ v.forceLines=v.fragments.map(f=>{const m=mesh(new T.CylinderGeometry(.10,.22,1,6,1,true),energy(f.color,0),root);m.visible=false;m.castShadow=false;return m;});
+ v.groundWaves=v.fragments.map(f=>{const m=torus(1,.09,energy(f.color,0),root,f.t.site.x,ground(f.t.site.x,f.t.site.z)+.7,f.t.site.z);m.castShadow=false;return m;});
+ v.sparkLight=new T.PointLight(0xb8baff,0,22,1.5);root.add(v.sparkLight);
+ v.wingsVisible=glideWings.visible;v.wingsRotation=glideWings.rotation.clone();v.yaw=yaw;v.pitch=pitch;v.distance=distance;
  return true;
 }
 function openingCamera(v,x,y,z,tx,ty,tz,fov=62){
  camera.position.set(x,y,z);camera.lookAt(tx,ty,tz);camera.fov=fov;camera.updateProjectionMatrix();skySphere.position.copy(camera.position);
 }
 function updateOpeningCinematic(dt,t){
- const v=introCinematic;if(!v)return;v.elapsed+=dt;const s=v.elapsed,e=natureEase,clamp=x=>Math.max(0,Math.min(1,x));
+ const v=introCinematic;if(!v)return;v.elapsed+=dt;const s=v.elapsed,e=natureEase,clamp=x=>Math.max(0,Math.min(1,x)),vec=(x,y,z)=>new T.Vector3(x,y,z);
  updateDayNight(dt);setWorldUniformTime(skyDomeMaterial,t,"sky");animateSpawnHub(t);frontierWindTime.value=t;
- const shadow=e((s-5)/3)*(1-e((s-24)/4));skyDomeMaterial.uniforms.uNight.value=Math.max(skyDomeMaterial.uniforms.uNight.value,shadow*.66);
+ const shadow=e((s-5)/3)*(1-e((s-34)/5));skyDomeMaterial.uniforms.uNight.value=Math.max(skyDomeMaterial.uniforms.uNight.value,shadow*.66);
  sun.intensity*=1-shadow*.63;hemisphere.intensity*=1-shadow*.45;renderer.toneMappingExposure*=1-shadow*.22;
  if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor).lerp(new T.Color(0x332332),shadow*.42);
- $("openingProgress").style.width=Math.min(100,s/34*100)+"%";
- $("openingFade").style.opacity=String(s<.6?1-e(s/.6):s>33.4?e((s-33.4)/.6):0);
- const core=v.corePoint,monster=v.monster,giant=v.nullRoot;
+ $("openingFade").style.opacity=String(s<.6?1-e(s/.6):0);
+ const core=v.corePoint,monster=v.monster,giant=v.nullRoot,base=spawnHub.topY;
+ const left=monster.arms[0],right=monster.arms[1];
+ // The silhouette is always beyond the west mountain belt. No legs or lower body are modeled.
+ giant.position.set(0,0,0);giant.visible=s>=5&&s<34;const rise=e((s-5)/4);
+ monster.body.position.set(-640,-110+rise*124,-590);monster.body.rotation.y=Math.atan2(640,ORIGIN_Z+590);monster.head.rotation.x=.08;
+ const farL=vec(-500,107,-625),farR=vec(-490,107,-555);
+ if(giant.visible){poseOpeningArm(v,left,farL,new T.Euler(0,1.05,-.2),.1,3);poseOpeningArm(v,right,farR,new T.Euler(0,.8,.2),.1,3);}
  if(s<5){
-  openingCaption(v,"I","A WORLD WITHOUT END","Six realms shared one Infinity. The Origin held their light, and the world flourished.");
-  const q=e(s/5),a=.52+q*.65,r=170-q*52;openingCamera(v,Math.sin(a)*r,spawnHub.topY+65-q*25,ORIGIN_Z+Math.cos(a)*r,0,spawnHub.topY+12,ORIGIN_Z,62);
- }else if(s<10.5){
-  openingCaption(v,"II","THE NULL","From beyond the mountains rose a shadow hungry for the power of Infinity.");
-  const q=e((s-5)/5.5);giant.visible=true;giant.position.set(-235+q*100,ground(-235,-500)-85+q*89,-475-q*111);giant.rotation.y=Math.atan2(-giant.position.x,ORIGIN_Z-giant.position.z);
-  const stride=(s-5)*2.5;monster.head.rotation.x=-.1;for(const a of monster.arms){a.shoulder.rotation.x=Math.sin(stride)*.24*a.side-.35*q;a.shoulder.rotation.z=a.side*(.25+.18*q);a.elbow.rotation.x=-.35*q;}for(const l of monster.legs){l.hip.rotation.x=Math.sin(stride)*.23*l.side;l.knee.rotation.x=Math.max(0,-l.hip.rotation.x*.7);}
-  openingCamera(v,-80+q*32,spawnHub.topY+18+q*12,ORIGIN_Z+94,-135,giant.position.y+83,giant.position.z,72);
+  const q=e(s/5),a=.52+q*.65,r=170-q*52;openingCamera(v,Math.sin(a)*r,base+65-q*25,ORIGIN_Z+Math.cos(a)*r,0,base+12,ORIGIN_Z,62);
+ }else if(s<9.5){
+  const q=e((s-5)/4.5);openingCamera(v,-90+q*25,base+28+q*12,ORIGIN_Z+65,-640,monster.body.position.y+173,-590,47);
   if(!v.rumbled){v.rumbled=true;gameSound("originBoom");}
- }else if(s<15){
-  openingCaption(v,"III","THE ORIGIN SHATTERS","The Null struck the heart of the world. Its six fragments were ripped from the crystal.");
-  giant.visible=true;const q=e((s-10.5)/1.4);giant.position.set(-135,ground(-135,-586)+4,-586);giant.rotation.y=Math.atan2(135,ORIGIN_Z+586);monster.head.rotation.x=.20;
-  for(const a of monster.arms){a.shoulder.rotation.x=-1.15*q;a.shoulder.rotation.z=a.side*(.22+.54*q);a.elbow.rotation.x=-.55*q;}for(const l of monster.legs){l.hip.rotation.x=0;l.knee.rotation.x=0;}
-  const age=s-12;const from=new T.Vector3(-81,giant.position.y+104,-615),dir=core.clone().sub(from);
-  v.attack.visible=s>=11.4&&s<12.5;v.attack.position.copy(from).addScaledVector(dir,.5);v.attack.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.clone().normalize());v.attack.scale.set(1,dir.length(),1);
+ }else if(s<15.8){
+  // Reach, grip, squeeze. The intact core remains visible through the finger gaps.
+  const reach=e((s-9.5)/1.7),grip=e((s-11.15)/2.5),age=s-13.9;
+  const handCenter=farL.clone().lerp(core,reach);if(age>0)handCenter.add(vec(-age*14,age*8,0));
+  poseOpeningArm(v,left,handCenter,new T.Euler(0,-.35,-.22),grip,1.22);
+  monster.head.rotation.x=.18;
+  v.gripRays.visible=s>=11.2&&s<15.5;v.gripRays.position.copy(core);
+  const charge=age<0?e((s-11.2)/2.7):1-e(age/1.6);
+  for(let i=0;i<v.gripRays.children.length;i++){const ray=v.gripRays.children[i],d=ray.userData.dir,l=(5+charge*(20+i%5*4))*(.75+.25*Math.sin(s*12+i));openingBone(ray,vec(0,0,0),d.clone().multiplyScalar(l),.48+charge*.25);ray.material.opacity=charge*.74;}
+  v.gripLight.position.copy(core);v.gripLight.intensity=charge*15;
   if(age>=0&&v.pristine){v.pristine=false;syncOriginPower();originNature.visible=false;gameSound("originBoom");}
-  if(age>=0){for(const [i,m] of [v.blast,v.blast2].entries()){const a=Math.max(0,age-i*.2);m.scale.setScalar(1+a*43);m.material.opacity=.8*(1-e(a/2));}v.debris.visible=age<2.8;for(let i=0;i<v.debris.count;i++){const a=i*2.399963,r=age*(6+i%9*2);v.dummy.position.set(Math.cos(a)*r,spawnHub.topY+Math.max(.4,4+age*(5+i%7*2)-age*age*7),ORIGIN_Z-6+Math.sin(a)*r);v.dummy.rotation.set(age*2+i,age*2.8,i*.9);v.dummy.scale.setScalar(.6+i%4*.32);v.dummy.updateMatrix();v.debris.setMatrixAt(i,v.dummy.matrix);}v.debris.instanceMatrix.needsUpdate=true;}
-  for(const f of v.fragments){const p=e((s-12.1)/2.9),a=f.i*Math.PI/3;f.m.visible=s>12.1;f.m.position.set(core.x+Math.sin(a)*p*44,core.y+12+p*110,core.z+Math.cos(a)*p*44);f.m.scale.setScalar(3.4);f.m.rotation.set(s,s*.7+a,a);}
-  const shake=age>=0&&age<.9?Math.sin(s*28)*.65*(1-age/.9):0;openingCamera(v,85,spawnHub.topY+34+shake,ORIGIN_Z+73,0,spawnHub.topY+18,ORIGIN_Z-8,67);
- }else if(s<24){
-  giant.visible=false;v.attack.visible=false;v.debris.visible=false;v.blast.material.opacity=0;v.blast2.material.opacity=0;
-  const index=Math.min(v.towers.length-1,Math.floor((s-15)/1.5)),local=(s-15)-index*1.5,focus=v.towers[index],site=focus.site;
-  const realmNames={frost:"Frozen Expanse",forest:"Whispering Forest",crystal:"Amethyst Canyon",ember:"Ember Wastes",astral:"Astral Highlands",desert:"Sunstone Desert"};
-  openingCaption(v,"IV · "+(index+1)+"/6",realmNames[site.id]||site.name,"He stole this realm’s Infinity and raised a tower to imprison its fragment.");
-  for(const f of v.fragments){const delay=f.i*1.5,p=e((s-15-delay)/1.2),base=ground(f.t.site.x,f.t.site.z),top=f.t.site.top||base+f.t.site.towerHeight;f.t.site.towerRoot.visible=p>0;f.t.site.towerRoot.position.y=f.t.pos.y-(1-p)*(f.t.site.towerHeight+34);f.m.visible=p>0&&p<1;f.m.position.set(f.t.site.x+Math.sin(p*3)*28*(1-p),base+130*(1-p)+Math.max(12,top-base)*p,f.t.site.z+Math.cos(p*3)*28*(1-p));f.m.rotation.y=s*1.9;}
-  if(v.lastTower!==index){v.lastTower=index;gameSound("originBoom");}
-  const gy=ground(site.x,site.z),a=.60+local*.30,r=100+site.towerHeight*.35;openingCamera(v,site.x+Math.sin(a)*r,gy+56+site.towerHeight*.3,site.z+Math.cos(a)*r,site.x,gy+site.towerHeight*.43,site.z,69);
- }else if(s<28){
-  openingCaption(v,"V","THE HEART IN CHAINS","The Null buried the Heart of Nature in the Hollow, cursing the lands and sealing away their life.");
-  for(const f of v.fragments){f.m.visible=false;f.t.site.towerRoot.position.copy(f.t.pos);f.t.site.towerRoot.visible=f.t.visible;}
-  if(hollowEntrance){const h=hollowEntrance,p=e((s-24)/2.4);h.root.visible=true;h.root.position.y=h.y-38*(1-p);h.vines.visible=true;h.vines.scale.setScalar(Math.max(.01,p));v.heart.visible=s<26.5;v.heart.position.set(h.x,h.y+45*(1-p)+3,h.z-3);v.heart.scale.setScalar(4.2*(1-.7*p));v.heart.rotation.y=s;v.curse.visible=true;v.curse.position.set(h.x,h.y+.5,h.z);for(let i=0;i<v.curse.children.length;i++){const m=v.curse.children[i];m.scale.setScalar(1+p*(15+i*6));m.material.opacity=.72*(1-e((s-26.5)/1.5));}openingCamera(v,h.x+48,h.y+31,h.z-85,h.x,h.y+17,h.z,66);}
+  if(age>=0){
+   for(const [i,m] of [v.blast,v.blast2].entries()){const a=Math.max(0,age-i*.13);m.scale.setScalar(1+a*43);m.material.opacity=.82*(1-e(a/1.8));}
+   v.debris.visible=age<1.9;for(let i=0;i<v.debris.count;i++){const a=i*2.399963,r=age*(6+i%9*2);v.dummy.position.set(Math.cos(a)*r,base+Math.max(.4,7+age*(7+i%7*2)-age*age*7),ORIGIN_Z-6+Math.sin(a)*r);v.dummy.rotation.set(age*2+i,age*2.8,i*.9);v.dummy.scale.setScalar(.6+i%4*.32);v.dummy.updateMatrix();v.debris.setMatrixAt(i,v.dummy.matrix);}v.debris.instanceMatrix.needsUpdate=true;
+  }
+  const q=e((s-9.5)/2),shake=age>=0&&age<.65?Math.sin(s*29)*.45*(1-age/.65):0;
+  openingCamera(v,49-q*22,base+28-q*9+shake,ORIGIN_Z+47-q*22,0,base+13,ORIGIN_Z-6,57);
+ }else if(s<28.8){
+  // Six simultaneous extractions: raise crystals, flick them into the earth, then raise the prisons.
+  v.attack.visible=false;v.gripRays.visible=false;v.gripLight.intensity=0;v.debris.visible=false;v.blast.material.opacity=0;v.blast2.material.opacity=0;
+  monster.body.rotation.y=Math.atan2(640,590);const lift=e((s-15.8)/4.5),flick=e((s-20.3)/.7),shoot=e((s-21)/2.0),build=e((s-24)/4.3);
+  const palmY=85+lift*105-flick*70+build*130;
+  const lc=vec(-290,palmY,-130),rc=vec(-190,palmY+12,145);
+  poseOpeningArm(v,left,lc,new T.Euler(-.45+flick*1.65-build*1.4,.5,-.4+flick*.8),.08+shoot*.5-build*.5,3.2);
+  poseOpeningArm(v,right,rc,new T.Euler(-.55+flick*1.8-build*1.5,-.5,.4-flick*.8),.08+shoot*.5-build*.5,3.2);
+  for(const f of v.fragments){
+   const site=f.t.site,gy=ground(site.x,site.z),delay=f.i*.10,p=e((s-15.8-delay)/4),d=e((s-21-delay)/1.65),b=e((s-24-delay)/3.8);
+   const levitate=gy-9+p*(120+f.i%3*19)+Math.sin(s*2+f.i)*2*p;
+   f.m.visible=s<23.25;f.m.position.set(site.x,levitate*(1-d)+(gy-18)*d,site.z);f.m.scale.setScalar(5+1.3*Math.sin(p*Math.PI));f.m.rotation.set(s*.7,s*1.4+f.i,s*.3);
+   const line=v.forceLines[f.i],palm=f.i%2?rc:lc;line.visible=p>0&&d<.99;openingBone(line,palm,f.m.position,.85);line.material.opacity=.22*Math.sin(p*Math.PI*.65)*(1-d);
+   site.towerRoot.visible=b>0;site.towerRoot.position.y=f.t.pos.y-(1-b)*(site.towerHeight+45);
+   const wave=v.groundWaves[f.i],age=s-22.25-delay,age2=s-24-delay;wave.scale.setScalar(1+Math.max(0,age2>0?age2:age)*22);wave.material.opacity=age2>0?.7*(1-e(age2/3.8)):age>0?.85*(1-e(age/.9)):0;
+  }
+  if(s>=20.3&&!v.flickSound){v.flickSound=true;gameSound("originBoom");}
+  if(s>=22.5&&!v.landCrystals){v.landCrystals=true;gameSound("originBoom");}
+  if(s>=24&&!v.raiseSound){v.raiseSound=true;gameSound("originBoom");}
+  // Wide shot keeps the hands and all six crystal paths readable.
+  if(s<23.7){const a=-.14+e((s-15.8)/7.9)*.20;openingCamera(v,Math.sin(a)*210,580,620, -70,55,-25,76);}
+  else {const q=e((s-23.7)/5.1);openingCamera(v,475-q*55,410+q*145,575-q*80,-35,54,-30,76);}
+ }else if(s<33.5){
+  for(const f of v.fragments){f.m.visible=false;f.t.site.towerRoot.position.copy(f.t.pos);f.t.site.towerRoot.visible=f.t.visible;}for(const line of v.forceLines)line.visible=false;for(const wave of v.groundWaves)wave.material.opacity=0;
+  if(hollowEntrance){const h=hollowEntrance,p=e((s-28.8)/3.2);const hand=vec(h.x-12,h.y+70-29*p,h.z-15);poseOpeningArm(v,left,hand,new T.Euler(1.1*p,0,.28),.3+p*.65,2.8);
+   h.root.visible=true;h.root.position.y=h.y-38*(1-p);h.vines.visible=true;h.vines.scale.setScalar(Math.max(.01,p));
+   v.heart.visible=s<31.7;v.heart.position.set(h.x,h.y+65*(1-p)+3,h.z-3);v.heart.scale.setScalar(4.2*(1-.7*p));v.heart.rotation.y=s;v.curse.visible=true;v.curse.position.set(h.x,h.y+.5,h.z);for(let i=0;i<v.curse.children.length;i++){const m=v.curse.children[i];m.scale.setScalar(1+p*(15+i*6));m.material.opacity=.72*(1-e((s-31.6)/1.7));}
+   openingCamera(v,h.x+65,h.y+35,h.z-102,h.x,h.y+23,h.z,65);
+  }
   if(!v.hollowSound){v.hollowSound=true;gameSound("originBoom");}
- }else if(s<31){
-  openingCaption(v,"VI","ONE SPARK REMAINS","Yet a tiny fragment survived. Its light reached beyond the sky and called for a Wanderer.");
-  v.curse.visible=false;v.heart.visible=false;syncHollowEntrance();v.spark.visible=true;v.spark.rotation.y=s*2;const q=e((s-28.15)/1.2),h=220*q;v.beam.visible=q>0;v.beam.position.set(0,spawnHub.topY+6+h/2,ORIGIN_Z-6);v.beam.scale.set(1,Math.max(.001,h),1);
-  openingCamera(v,28+q*12,spawnHub.topY+12+q*34,ORIGIN_Z+34+q*15,0,spawnHub.topY+7+q*24,ORIGIN_Z-6,65);
-  if(!v.sparkSound&&s>28.4){v.sparkSound=true;gameSound("fragment");}
+ }else if(s<38.5){
+  // Quiet ground-level close-up: a tiny fragment vibrates, then a pencil-thin beam climbs out of frame.
+  giant.visible=false;v.curse.visible=false;v.heart.visible=false;syncHollowEntrance();
+  const age=s-33.5,charge=e((age-.3)/2.5),q=e((age-2.7)/1.6),h=195*q;
+  v.spark.visible=true;v.spark.position.set(Math.sin(age*41)*.09*charge,base+.65+Math.abs(Math.sin(age*35))*.08*charge,ORIGIN_Z-6+Math.cos(age*39)*.09*charge);
+  v.spark.rotation.set(.32+Math.sin(age*29)*.13*charge,age*.6,.4+Math.cos(age*33)*.10*charge);
+  v.spark.material.emissiveIntensity=1+charge*5;v.sparkLight.position.copy(v.spark.position);v.sparkLight.intensity=charge*5;
+  v.beam.visible=q>0;v.beam.position.set(0,base+.65+h/2,ORIGIN_Z-6);v.beam.scale.set(.24,Math.max(.001,h),.24);
+  openingCamera(v,3.2+charge*.75,base+1.5+q*3,ORIGIN_Z-2.0+q*2,0,base+.65+q*3,ORIGIN_Z-6,45+q*12);
+  if(!v.sparkSound&&age>2.7){v.sparkSound=true;gameSound("fragment");}
  }else{
-  openingCaption(v,"VII","THE WANDERER","Restore the six Infinities. Rebuild the Origin. Free the Heart. Your journey begins.");
-  v.beam.visible=false;v.spark.visible=false;player.visible=true;
-  const q=e((s-31)/3),target=v.playerPos;player.position.set(target.x,target.y+85*(1-q),target.z+8*(1-q));player.rotation.set(0,Math.PI,0);
-  v.playerHalo.visible=q<.98;v.playerHalo.position.copy(player.position);v.playerHalo.position.y+=1.1;v.playerHalo.scale.setScalar(1+2*(1-q));v.playerHalo.rotation.x=Math.PI/2;v.playerHalo.material.opacity=.7*(1-q);
-  const r=18+10*(1-q);openingCamera(v,target.x+10*(1-q),player.position.y+5+11*(1-q),player.position.z+r,target.x,player.position.y+2,target.z-12*q,60+5*(1-q));
-  if(s>=33.6&&!v.landingSound){v.landingSound=true;gameSound("discovery");}
+  // Long glider descent behind the selected player, with the ruined world in front.
+  v.beam.visible=false;v.spark.visible=false;v.sparkLight.intensity=0;player.visible=true;
+  const a=clamp((s-38.5)/10.5),q=1-Math.pow(1-a,1.28),target=v.playerPos,alt=145*(1-q),z=target.z-95*(1-q);
+  player.position.set(target.x+Math.sin(a*Math.PI)*6,target.y+alt,z);player.rotation.set(-.13*(1-a),Math.PI,Math.sin(a*5)*.07*(1-a));
+  glideWings.visible=a<.94;glideWings.rotation.x=-.15+Math.sin(s*2.2)*.04;for(const w of glideWingHinges){w.hinge.rotation.z=w.side*(-.1+Math.sin(s*2.1+w.side)*.05);w.hinge.rotation.x=.10;}
+  animatePlayerAura(t,dt,false,a>=.98,a<.94);
+  const blend=e((a-.78)/.22),r=15+14*(1-a);
+  openingCamera(v,player.position.x+3*(1-blend),player.position.y+8-3*blend,player.position.z-r*(1-blend)-v.distance*blend,player.position.x,player.position.y+3-blend,player.position.z+40*(1-blend),67-9*blend);
+  if(a>=.94&&!v.landingSound){v.landingSound=true;gameSound("discovery");}
  }
  renderer.render(scene,camera);
- if(s>=34)finishOpeningCinematic();
+ if(s>=49)finishOpeningCinematic();
 }
 function finishOpeningCinematic(){
  const v=introCinematic;if(!v)return;introCinematic=null;openingOverlay.hidden=true;document.body.classList.remove("opening-cinematic");
  for(const t of v.towers){t.site.towerRoot.position.copy(t.pos);t.site.towerRoot.visible=t.visible;}
  syncHollowEntrance();syncOriginPower();syncOriginNature();
  scene.remove(v.root);const geos=new Set(),materials=new Set();v.root.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();if(o.geometry)geos.add(o.geometry);if(o.material)materials.add(o.material);});for(const g of geos)g.dispose();for(const m of materials)m.dispose();
- player.visible=v.wasVisible;player.position.copy(v.playerPos);player.rotation.copy(v.playerRot);onGround=false;velocityY=0;camera.position.copy(v.cam);camera.quaternion.copy(v.camQ);camera.fov=v.fov;camera.updateProjectionMatrix();skySphere.position.copy(camera.position);renderer.toneMappingExposure=v.exposure;if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor);
+ player.visible=v.wasVisible;player.position.copy(v.playerPos);player.rotation.copy(v.playerRot);glideWings.visible=v.wingsVisible;glideWings.rotation.copy(v.wingsRotation);onGround=false;velocityY=0;yaw=v.yaw;pitch=v.pitch;distance=v.distance;if(v.elapsed<48.9){camera.position.copy(v.cam);camera.quaternion.copy(v.camQ);camera.fov=v.fov;}else{camera.fov=58;}camera.updateProjectionMatrix();skySphere.position.copy(camera.position);renderer.toneMappingExposure=v.exposure;if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor);
  cycleStart=Date.now();updateDayNight(0);clearGameKeys();state.journey.storySeen=true;save();finishWorldLoading();if(!state.tutorialDone)startTutorial();else tutorialStep=-1;
 }
 $("openingSkip").onclick=finishOpeningCinematic;
