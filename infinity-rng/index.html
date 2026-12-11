@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.9.2 — THE FRACTURE</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V1.9.3 — THE FRACTURE</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -7114,7 +7114,7 @@ function finishWorldLoading(){
     if(frameN%8===0||frameN===0){viewAltitude=Math.max(0,player.position.y-ground(player.position.x,player.position.z));highView=highView?viewAltitude>32:viewAltitude>46;const far=farGroundcover?viewAltitude>58:viewAltitude>76;if(far!==farGroundcover){farGroundcover=far;for(const m of altitudeGroundcover)m.visible=!far;}}
     updateGuideLayout();
     updateDayNight(dt);
-    updateFrontierWind(t);
+    updateFrontierWind(t);updateAuraWildlife(t);
     if(!hudPrefs.performance||frameN%2===0){if(!highView)animateWind(t);if(player.position.z<-420)animateSpawnHub(t);}
     if(frameN%8===0)updateBiomeFog();
     setWorldUniformTime(skyDomeMaterial,t,'sky');
@@ -8865,6 +8865,7 @@ function makeHollowStage(v,stage){
  for(let j=0;j<5;j++){const u=j/5;const leaf=mesh(new T.IcosahedronGeometry(.19,0),wrapMat,tendrils,side*(2.4-1.7*u),.18+1.85*u,.15);leaf.scale.set(.75,1.6,.4);leaf.rotation.z=side*.65;leaf.castShadow=false;}}
  const sporeMat=new T.MeshBasicMaterial({color:0xb5d66b,transparent:true,opacity:.65,depthWrite:false});materials.push(sporeMat);
  const sporeRoot=new T.Group();world.add(sporeRoot);sporeRoot.visible=false;for(let i=0;i<14;i++)mesh(new T.IcosahedronGeometry(.12+(i%3)*.06,0),sporeMat,sporeRoot,Math.cos(i*2.4)*(1+i%3*.3),.6+i%5*.46,Math.sin(i*2.4)*(1+i%3*.3)).castShadow=false;
+ const wildlife=stage===2?buildHollowWildlife(world,layout,materials):[];
  const visited=new Set(state.rebuilding.hollowMaps[stage].filter(id=>layout.grid[Math.floor(id/cols)]?.[id%cols]===0));
 
  const seals=layout.seals.map((cell,i)=>{const p=hollowWorldPos(cell),color=[0x65e6b1,0xc4a2ff,0xffcc75,0x63d5ff,0xff91bf,0xc7f286,0x75e7e8,0xffa567,0xf1e6ff][stage*3+i],mat=new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.6,roughness:.22,metalness:.28}),glowMat=new T.MeshBasicMaterial({color,transparent:true,opacity:.56,depthWrite:false,blending:T.AdditiveBlending});materials.push(mat,glowMat);const group=new T.Group();group.position.set(p.x,2.3,p.z);world.add(group);const g=mesh(new T.OctahedronGeometry(.94),mat,group);g.scale.y=1.75;g.castShadow=false;const rings=[];for(let j=0;j<3;j++){const ring=torus(1.42+j*.28,.045,glowMat,group);ring.rotation.set(j*.85+.4,j*.6,.2);ring.castShadow=false;rings.push(ring);}const orbiters=[];for(let j=0;j<5;j++){const o=mesh(new T.OctahedronGeometry(.17),mat,group);o.castShadow=false;orbiters.push(o);}const pedestal=box(2.8,.3,2.8,trimWall,world,p.x,.15,p.z);pedestal.rotation.y=Math.PI/4;const claimed=!!(progress.mask&(1<<i));group.visible=!claimed;return {g,group,rings,orbiters,color,...p,claimed};});
@@ -8876,7 +8877,7 @@ function makeHollowStage(v,stage){
  const sanctumLight=new T.PointLight(0xcde5a4,.85,15,2);sanctumLight.position.set(exit.x,4.5,exit.z-1);world.add(sanctumLight);for(const side of [-1,1])box(.68,5.8,.7,trimWall,door,side*2.4,2.9,0);mesh(new T.TorusGeometry(2.4,.38,8,32,Math.PI),trimWall,door,0,4.6,0);const gate=box(4.3,5.3,.22,rootMat,door,0,2.65,-.28);const doorGlow=new T.MeshBasicMaterial({color:0x6d5d42});materials.push(doorGlow);mesh(new T.TorusGeometry(2.1,.075,6,32,Math.PI),doorGlow,door,0,4.6,-.43).castShadow=false;const altar=mesh(new T.OctahedronGeometry(stage===2?1.1:.6),gemMat,door,0,5.7,-.65);altar.scale.y=1.6;
  const nullShade=new T.Group();door.add(nullShade);nullShade.visible=stage===2;const shadeMat=new T.MeshBasicMaterial({color:0x050508}),eyeMat=new T.MeshBasicMaterial({color:0xff273b,transparent:true,opacity:.9,depthWrite:false});materials.push(shadeMat,eyeMat);const face=mesh(new T.IcosahedronGeometry(1,0),shadeMat,nullShade,0,3.7,-.78);face.scale.set(1.65,1.9,.48);face.castShadow=false;for(const side of [-1,1]){const eye=box(.7,.15,.07,eyeMat,nullShade,side*.56,4.1,-1.21);eye.rotation.z=-side*.3;eye.castShadow=false;}
  const p=hollowWorldPos(hollowCheckpoint(layout,progress.mask,progress.checkpoint)),cam=new T.PerspectiveCamera(68,innerWidth/innerHeight,.1,120);cam.position.set(p.x,5,p.z+2.2);
- Object.assign(v,{stage,layout,world,walls,ceiling,seals,hazards,exit,altar,cam,collapse:null,ownedMaterials:materials,ownedTextures:[wallTex,floorTex,barkTex,ivyTex,mossTex],visited,localLight,lampMat,struggleRoot,wrapMat,sporeRoot,doorGlow,gate,nullShade,eyeMat,encounter:null,slowUntil:0,lastMapDraw:-1,mapDirty:true,lastMapSave:0,elapsed:0,grace:1,warningUntil:0});
+ Object.assign(v,{stage,layout,world,wildlife,walls,ceiling,seals,hazards,exit,altar,cam,collapse:null,ownedMaterials:materials,ownedTextures:[wallTex,floorTex,barkTex,ivyTex,mossTex],visited,localLight,lampMat,struggleRoot,wrapMat,sporeRoot,doorGlow,gate,nullShade,eyeMat,encounter:null,slowUntil:0,lastMapDraw:-1,mapDirty:true,lastMapSave:0,elapsed:0,grace:1,warningUntil:0});
  world.add(player);player.position.set(p.x,0,p.z);yaw=Math.PI;pitch=.1;velocityY=0;onGround=true;clearGameKeys();$("hollowStage").textContent="DEPTH "+(stage+1)+" / 3 · "+HOLLOW_NAMES[stage].toUpperCase();$("hollowCheckpoint").textContent="CHECKPOINT SAVED";
 }
 function disposeHollowStage(v){for(const tex of v.ownedTextures||[])tex.dispose();const geos=new Set();v.world.traverse(o=>{if(o.geometry)geos.add(o.geometry)});for(const g of geos)g.dispose();for(const m of v.ownedMaterials)m.dispose();v.world.clear();}
@@ -8965,7 +8966,7 @@ function updateHollow(dt,t){
  const v=hollowRun;if(!v)return;if(v.collapse){try{updateHollowCollapse(v,dt,t);}catch(e){console.warn("Hollow collapse recovered",e);leaveHollow(true);}return;}v.elapsed+=dt;v.grace=Math.max(0,v.grace-dt);
  const p=player.position,x=Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft)),z=Number(!!(keys.KeyS||keys.ArrowDown))-Number(!!(keys.KeyW||keys.ArrowUp)),moving=!!(x||z)&&!v.encounter;
  if(moving){const dx=x*Math.cos(yaw)+z*Math.sin(yaw),dz=z*Math.cos(yaw)-x*Math.sin(yaw),len=Math.hypot(dx,dz),step=dt*(keys.ShiftLeft||keys.ShiftRight?10:7.8)*(v.elapsed<v.slowUntil?.45:1),nx=p.x+dx/len*step,nz=p.z+dz/len*step;if(hollowWalkable(v.layout,nx,p.z))p.x=nx;if(hollowWalkable(v.layout,p.x,nz))p.z=nz;const heading=Math.atan2(-dx,-dz);player.rotation.y+=Math.atan2(Math.sin(heading-player.rotation.y),Math.cos(heading-player.rotation.y))*Math.min(1,dt*10);}
- updateHollowMap(v);v.localLight.position.set(p.x,5.9,p.z);const flicker=hudPrefs.reduced?1:.82+.18*Math.sin(t*.87)*Math.sin(t*1.71);v.localLight.intensity=1.3*flicker;v.lampMat.color.setHex([0xffe5af,0xb8f1ff,0xd8f8ad][v.stage]).multiplyScalar(.65+.35*flicker);
+ updateHollowWildlife(v,t);updateHollowMap(v);v.localLight.position.set(p.x,5.9,p.z);const flicker=hudPrefs.reduced?1:.82+.18*Math.sin(t*.87)*Math.sin(t*1.71);v.localLight.intensity=1.3*flicker;v.lampMat.color.setHex([0xffe5af,0xb8f1ff,0xd8f8ad][v.stage]).multiplyScalar(.65+.35*flicker);
  if(!v.encounter&&v.grace<=0)for(const h of v.hazards)if(!h.spent&&hollowCellId(v.layout,p.x,p.z)===hollowCellId(v.layout,h.x,h.z)){beginHollowEncounter(v,h);break;}
  if(v.encounter){const q=v.encounter;q.age+=dt;q.kick=Math.max(0,q.kick-dt*4);q.left-=dt;if(q.left<=0)finishHollowEncounter(v,false);else{$("hollowTrapTime").style.width=Math.max(0,100*q.left/q.total)+"%";const spore=q.h.kind===2;v.struggleRoot.visible=!spore;v.sporeRoot.visible=spore;v.struggleRoot.position.copy(p);v.struggleRoot.scale.setScalar(q.h.kind===1?.72:1);v.struggleRoot.rotation.y=player.rotation.y+.15*Math.sin(t*5);v.struggleRoot.scale.multiplyScalar(1-.12*q.step/q.seq.length);v.sporeRoot.position.copy(p);v.sporeRoot.rotation.y=t*.65;}}
  const progress=state.rebuilding.hollowProgress;
@@ -9228,10 +9229,10 @@ document.addEventListener("keydown",e=>{if(skyfallReveal){e.stopImmediatePropaga
 
 
 /* Prologue: The Fracture. Uses live Three.js world, but never changes save progression. */
-const openingOverlay=document.createElement("div");openingOverlay.id="openingCine";openingOverlay.hidden=true;openingOverlay.innerHTML='<div id="openingFade"></div><button id="openingSkip" type="button">SKIP INTRO</button>';document.body.append(openingOverlay);
+const openingOverlay=document.createElement("div");openingOverlay.id="openingCine";openingOverlay.hidden=true;openingOverlay.innerHTML='<div id="openingFade"></div><div class="opening-copy"><span id="openingCaption" style="background:rgba(5,7,12,.66);padding:7px 13px;border-radius:8px;display:inline-block"></span></div><button id="openingSkip" type="button">SKIP INTRO</button>';document.body.append(openingOverlay);
 // Only the upper silhouette exists; the Null stays beyond the mountain range.
 function openingBone(m,a,b,r1,r2=r1){
- const d=b.clone().sub(a);m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());m.scale.set(r1,Math.max(.001,d.length()),r2);
+ const d=b.clone().sub(a);if(d.lengthSq()<.000001){m.position.copy(a);m.scale.set(r1,.001,r2);return;}m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());m.scale.set(r1,Math.max(.001,d.length()),r2);
 }
 function makeOpeningNull(root){
  const black=new T.MeshBasicMaterial({color:0x08090f}),edge=new T.MeshBasicMaterial({color:0x14131c});
@@ -9254,7 +9255,7 @@ function makeOpeningNull(root){
   const lower=shape(new T.CylinderGeometry(.7,1,1,7),edge,arm,0,0,0);
   const joint=shape(rock,black,arm,0,0,0,22,22,22);
   const hand=new T.Group();arm.add(hand);
-  shape(rock,black,hand,0,-1,-6.8,6.8,7.1,3.2);shape(rock,edge,hand,0,-6,-6,5.3,4.1,3);
+  shape(rock,black,hand,0,-1,-7.8,6.4,7.6,2.5);shape(rock,edge,hand,0,-7,-7.2,4.6,3.5,2.6);
   const fingers=[];
   for(let i=0;i<5;i++){const parts=Array.from({length:3},()=>shape(new T.CylinderGeometry(.85,1,1,7),black,hand,0,0,0));const knuckles=Array.from({length:2},()=>shape(rock,edge,hand,0,0,0));fingers.push({parts,knuckles,i});}
   arms.push({arm,upper,lower,joint,hand,fingers,side});
@@ -9266,10 +9267,10 @@ function poseOpeningHand(a,center,rotation,grip,size=1){
  const mirror=-a.side,g=Math.max(0,Math.min(1,grip)),spread=1-g;
  for(const f of a.fingers){
   const i=f.i,thumb=i===4,x=(i-1.5)*2.95*mirror,L=[.86,1,1.06,.92][i]||1;
-  const pts=thumb?[new T.Vector3(-5.7*mirror,-2.7,-6),new T.Vector3((-9+g)*mirror,-1,-2.8),new T.Vector3((-9+g*3.6)*mirror,-.1,2.3+g*1.4),new T.Vector3((-8+g*6)*mirror,1.5,5.6+g)]:[
-   new T.Vector3(x,4.8,-6.2),new T.Vector3(x*(1+.19*spread),4.8+L*(6.4+spread*2),-4),
-   new T.Vector3(x*(1+.30*spread),4.8+L*(5+spread*8),1.5+g*3.9),
-   new T.Vector3(x*(1+.36*spread),4.8+L*(-2.6+spread*15.2),5.5+g*1.9)];
+  const pts=thumb?[new T.Vector3(-5.2*mirror,-3,-7),new T.Vector3((-9.2+g*.6)*mirror,-1,-4),new T.Vector3((-10+g*1.9)*mirror,1,1+g*4),new T.Vector3((-10+g*3.4)*mirror,3,5+g*2.8)]:[
+   new T.Vector3(x,5,-7.1),new T.Vector3(x*(1+.18*spread),5+L*(5.8+spread*2),-6+g*1.8),
+   new T.Vector3(x*(1+.29*spread),5+L*(6.8+spread*7.5),-2+g*8.5),
+   new T.Vector3(x*(1+.34*spread),5+L*(4.6+spread*13),2+g*6.8)];
   const r=thumb?1.65:1.24+L*.09;
   for(let j=0;j<3;j++)openingBone(f.parts[j],pts[j],pts[j+1],r*(1-j*.13));
   for(let j=0;j<2;j++){f.knuckles[j].position.copy(pts[j+1]);f.knuckles[j].scale.setScalar(r*(1-j*.12));}
@@ -9277,8 +9278,8 @@ function poseOpeningHand(a,center,rotation,grip,size=1){
 }
 function poseOpeningArm(v,a,center,rotation,grip,size=1){
  const shoulder=new T.Vector3(a.side*45,151,0);v.monster.body.localToWorld(shoulder);
- const elbow=shoulder.clone().lerp(center,.46).add(new T.Vector3(-12,38,-a.side*76));
- const wrist=new T.Vector3(0,-6,-6).multiplyScalar(size).applyEuler(rotation).add(center);
+ const elbow=shoulder.clone().lerp(center,.43).add(new T.Vector3(-34,48,-a.side*155));
+ const wrist=new T.Vector3(0,-8,-7.2).multiplyScalar(size).applyEuler(rotation).add(center);
  openingBone(a.upper,shoulder,elbow,22);openingBone(a.lower,elbow,wrist,15);a.joint.position.copy(elbow);
  poseOpeningHand(a,center,rotation,grip,size);
 }
@@ -9295,8 +9296,84 @@ function buildFractureScars(){
  }
 }
 buildFractureScars();
+
+/* Aura wildlife: a shared silhouette and animation rig for the prologue and Hollow. */
+function makeAuraAnimal(parent,kind,index=0){
+ const root=new T.Group(),rig=new T.Group();parent.add(root);root.add(rig);
+ const palette=[0x9ae5ff,0xf6b8ff,0x9df8ba,0xffda96],color=palette[index%4];
+ const fur=new T.MeshStandardMaterial({color:[0xf0e5dd,0xd19a6b,0xc8d4e4][kind],roughness:.88,emissive:color,emissiveIntensity:.10});
+ const inner=new T.MeshStandardMaterial({color:0xf3aebc,roughness:.8}),dark=new T.MeshBasicMaterial({color:0x171b2a}),eye=new T.MeshBasicMaterial({color:0x171b2a});
+ const aura=new T.MeshBasicMaterial({color,transparent:true,opacity:.72,depthWrite:false,blending:T.AdditiveBlending});
+ const geos=[],mats=[fur,inner,dark,eye,aura],feet=[],ears=[],mot=[];
+ function part(p,mat,x,y,z,sx,sy,sz){const g=new T.SphereGeometry(1,10,7);geos.push(g);const m=mesh(g,mat,p,x,y,z);m.scale.set(sx,sy,sz);m.castShadow=false;m.receiveShadow=false;return m;}
+ const rabbit=kind===0,fox=kind===1,body=part(rig,fur,0,.57,0,.38,.43,rabbit?.51:.62);
+ const head=new T.Group();rig.add(head);head.position.set(0,.86,-.42);
+ part(head,fur,0,0,0,.32,.32,.34);part(head,fur,0,-.11,-.27,.19,.15,.24);part(head,dark,0,-.09,-.46,.065,.048,.043);
+ for(const side of [-1,1]){
+  const e=new T.Group();head.add(e);e.position.set(side*.19,.24,.02);e.rotation.z=side*-.14;ears.push(e);
+  part(e,fur,0,rabbit?.36:.15,0,rabbit?.11:.17,rabbit?.46:.24,.10);
+  part(e,inner,0,rabbit?.36:.15,-.077,rabbit?.052:.086,rabbit?.34:.14,.032);
+  part(head,eye,side*.245,.035,-.235,.07,.085,.045);
+  for(const z of [-.28,.31]){const f=new T.Group();f.position.set(side*.25,.32,z);rig.add(f);feet.push(f);part(f,fur,0,-.15,-.04,.14,.18,.24);}
+ }
+ const tail=new T.Group();rig.add(tail);tail.position.set(0,.55,.47);part(tail,fur,0,fox?.24:.06,fox?.30:.10,fox?.20:.22,fox?.36:.22,fox?.50:.22);
+ const ring=torus(.86,.025,aura,root,0,.07,0);ring.rotation.x=Math.PI/2;ring.castShadow=false;geos.push(ring.geometry);
+ for(let i=0;i<5;i++){const g=new T.OctahedronGeometry(.065+i%2*.023);geos.push(g);const m=mesh(g,aura,root);m.castShadow=false;mot.push(m);}
+ return {root,rig,head,ears,feet,tail,ring,mot,fur,inner,eye,aura,geos,mats,color,kind,index,baseFur:fur.color.clone(),baseInner:inner.color.clone()};
+}
+function poseAuraAnimal(a,t,curse=0,moving=true){
+ const p=t*(curse>.5?2.2:3.1)+a.index*1.37,hop=moving?Math.max(0,Math.sin(p))*(a.kind===0?.28:.10):0;
+ a.rig.position.y=hop;a.rig.rotation.x=(moving?Math.sin(p)*.07:0)+curse*.10;
+ a.head.rotation.y=Math.sin(t*1.3+a.index)*(.14+curse*.17);a.head.rotation.z=curse*(.20+Math.sin(t*.9+a.index)*.16);
+ a.ears.forEach((ear,i)=>{ear.rotation.x=Math.sin(p+i)*.13+curse*.23;ear.rotation.z=(i?1:-1)*(-.14-curse*.28);});
+ a.feet.forEach((foot,i)=>{foot.rotation.x=moving?Math.sin(p+(i%2)*Math.PI)*.39:0;});
+ a.tail.rotation.y=Math.sin(t*3+a.index)*.27;
+ a.fur.color.copy(a.baseFur).lerp(new T.Color(0x251728),curse);a.inner.color.copy(a.baseInner).lerp(new T.Color(0x522037),curse);
+ a.eye.color.setHex(curse>.35?0xff244d:0x171b2a);a.fur.emissive.setHex(curse>.35?0x6d0838:a.color);a.fur.emissiveIntensity=.12+curse*.25;
+ a.aura.color.setHex(curse>.35?0xff285f:a.color);a.aura.opacity=.59+curse*.18+.10*Math.sin(t*2+a.index);
+ a.ring.scale.setScalar(1+curse*.25+Math.sin(t*2+a.index)*.06);
+ for(let i=0;i<a.mot.length;i++){const theta=i*6.283/a.mot.length+t*(curse>.5?-1.4:1.2);a.mot[i].position.set(Math.cos(theta)*(.75+curse*.20),.28+(i%3)*.35+Math.sin(theta*2)*.12,Math.sin(theta)*(.75+curse*.20));a.mot[i].rotation.set(t,i,t*.5);}
+}
+function buildAuraWildlife(){
+ const out=[],sites=[{x:0,z:ORIGIN_Z+41},...adventureCourses.map(s=>({x:s.x,z:s.z}))];
+ for(let k=0;k<sites.length;k++){const site=sites[k];for(let j=0;j<3;j++){let found=null;for(let n=0;n<36;n++){const angle=(j*2.094+n*.61+k*.4),r=(k===0?12:28)+(n%5)*3,x=site.x+Math.cos(angle)*r,z=site.z+Math.sin(angle)*r;
+ if(!worldWalkable(x,z)||!waterFreeFootprint(x,z,2.5)||nearbyColliders(x,z).some(o=>Math.hypot(x-o.x,z-o.z)<o.r+2.8))continue;const y=ground(x,z);if(!Number.isFinite(y)||Math.abs(ground(x+1,z)-y)>.65||Math.abs(ground(x,z+1)-y)>.65)continue;found={x,y,z};break;}
+ if(!found)continue;const a=makeAuraAnimal(scene,j,(k*3+j));a.home=found;a.root.position.set(found.x,found.y+.04,found.z);a.root.scale.setScalar(k===0?1.45:1.1);a.root.visible=false;out.push(a);}}
+ return out;
+}
+function updateAuraWildlife(t,opening=null,s=0){
+ const restored=!!state.rebuilding.hollowComplete;
+ for(const a of auraWildlife){const h=a.home,curse=opening?natureEase((s-28.8)/1.05):0,flight=opening?natureEase((s-30.0)/2.25):0;
+ a.root.visible=opening?s<32.25:restored&&Math.hypot(player.position.x-h.x,player.position.z-h.z)<110;
+ if(!a.root.visible)continue;
+ const theta=t*.32+a.index*2.1,x=h.x+Math.sin(theta)*.8,z=h.z+Math.cos(theta)*.8,y=ground(x,z)+.04;
+ a.root.position.set(x,y,z);a.root.rotation.y=theta+Math.PI/2;
+ a.root.scale.setScalar((a.index<3?1.45:1.1)*(1-flight*.9));
+ if(opening&&flight>0&&hollowEntrance){const gate=hollowEntrance;a.root.position.set(x+(gate.x-x)*flight,y+(gate.y+4-y)*flight+Math.sin(Math.PI*flight)*80,z+(gate.z-8-z)*flight);a.root.rotation.y=Math.atan2(x-gate.x,z-gate.z);}
+ poseAuraAnimal(a,t,curse,!opening||s<28.8);
+ }
+}
+function buildHollowWildlife(world,layout,materials){
+ const options=[];for(let z=2;z<layout.grid.length-2;z++)for(let x=2;x<layout.grid[z].length-2;x++){
+ if(layout.grid[z][x]!==0||[layout.start,layout.exit,...layout.seals,...layout.hazards].some(c=>Math.abs(c[0]-x)+Math.abs(c[1]-z)<3))continue;
+ const open=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dz])=>layout.grid[z+dz]?.[x+dx]===0);if(open.length<1)continue;options.push({x,z,open});}
+ const out=[];for(let i=0;i<Math.min(14,options.length);i++){const c=options[Math.floor((i+.5)*options.length/Math.min(14,options.length))];const a=makeAuraAnimal(world,i%3,i),dir=c.open[i%c.open.length];a.home=new T.Vector3(c.x*HOLLOW_CELL,0,c.z*HOLLOW_CELL);a.dir=dir;a.root.position.copy(a.home);a.root.scale.setScalar(1.2);a.root.visible=false;materials.push(...a.mats);out.push(a);}
+ return out;
+}
+function updateHollowWildlife(v,t){
+ for(const a of v.wildlife||[]){const p=player.position,d=Math.hypot(p.x-a.home.x,p.z-a.home.z);
+ const q=(Math.sin(t*.65+a.index*1.7)+1)/2,offset=(q-.5)*1.9;
+ a.root.position.set(a.home.x+a.dir[0]*offset,0,a.home.z+a.dir[1]*offset);
+ const visible=d<22&&d>2.4&&hollowCameraClear(v.layout,p.x,p.z,a.root.position.x,a.root.position.z)>.91;
+ a.root.visible=visible;if(!visible)continue;
+ a.root.rotation.y=Math.atan2(a.root.position.x-p.x,a.root.position.z-p.z);poseAuraAnimal(a,t,1,d>9);
+ if(!a.seen&&d<12){a.seen=true;if(v.elapsed>v.warningUntil){v.encounterMessage="The animals remember you. Keep moving.";v.warningUntil=v.elapsed+3;}}
+ }
+}
+const auraWildlife=buildAuraWildlife();
+
 function introStoryTime(t){
- const marks=[[0,0],[11,5],[15.5,9.5],[24,15.8],[42,28.8],[48.5,33.5],[54,38.5],[67,49]];
+ const marks=[[0,0],[5,2],[10,3.4],[15,5],[20,9.5],[30,15.8],[48,28.8],[60,33.5],[66,38.5],[80,49]];
  for(let i=1;i<marks.length;i++)if(t<=marks[i][0]){const [a,x]=marks[i-1],[b,y]=marks[i];return x+(y-x)*Math.max(0,(t-a)/(b-a));}return 49;
 }
 function openingInfinity(v,energy){
@@ -9356,6 +9433,7 @@ function beginOpeningCinematic(){
  openingInfinity(v,energy);fractureScars.visible=false;
  const rubbleGeo=new T.DodecahedronGeometry(1,0),rubbleMat=new T.MeshStandardMaterial({color:0x74606b,roughness:1,flatShading:true});v.towerDebris=v.fragments.map(()=>{const m=new T.InstancedMesh(rubbleGeo,rubbleMat,30);m.frustumCulled=false;m.visible=false;root.add(m);return m;});
  v.hollowShade=new T.Group();root.add(v.hollowShade);v.hollowShade.visible=false;const shadeMat=new T.MeshBasicMaterial({color:0x07070d});const shadowHead=mesh(new T.IcosahedronGeometry(1,0),shadeMat,v.hollowShade,0,0,0);shadowHead.scale.set(13,18,9);shadowHead.castShadow=false;const eyes=new T.MeshBasicMaterial({color:0xff2636,fog:false});for(const side of [-1,1]){const eye=box(5.4,1.2,.4,eyes,v.hollowShade,side*4.1,2.5,-8.5);eye.rotation.z=-side*.28;eye.castShadow=false;}
+ v.curseAnimals=new T.Group();root.add(v.curseAnimals);v.curseAnimals.visible=false;v.curseCreatures=Array.from({length:3},(_,i)=>{const a=makeAuraAnimal(v.curseAnimals,i,i);a.root.position.set((i-1)*3,0,-.6+(i%2)*1.4);a.root.scale.setScalar(1.8);return a;});
  v.wingsVisible=glideWings.visible;v.wingsRotation=glideWings.rotation.clone();v.yaw=yaw;v.pitch=pitch;v.distance=distance;
  return true;
 }
@@ -9369,6 +9447,9 @@ function updateOpeningCinematic(dt,t){
  sun.intensity*=1-shadow*.63;hemisphere.intensity*=1-shadow*.45;renderer.toneMappingExposure*=1-shadow*.22;
  if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor).lerp(new T.Color(0x332332),shadow*.42);
  $("openingFade").style.opacity=String(s<.6?1-e(s/.6):0);
+ const story=s<3.4?"The Origin Crystal gave life and aura to every creature.":s<5?"Its light flowed through the Infinity in the sky.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"He reached for the Origin Crystal.":s<15.8?"The Infinity shattered with it.":s<21?"The Null seized the six scattered fragments.":s<24?"He hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<30.5?"The curse spread to the creatures of the world.":s<33.5?"Their auras twisted. He dragged them into the Hollow.":s<38.5?"But one tiny fragment survived.":s<45?"The last light called a traveler to the ruined world.":"The Infinity lives in you. Restore its light.";
+ if(v.caption!==story){v.caption=story;$("openingCaption").textContent=story;}
+ updateAuraWildlife(t,v,s);v.curseAnimals.visible=false;
  const core=v.corePoint,monster=v.monster,giant=v.nullRoot,base=spawnHub.topY;
  const left=monster.arms[0],right=monster.arms[1];
  // The silhouette is always beyond the west mountain belt. No legs or lower body are modeled.
@@ -9378,16 +9459,16 @@ function updateOpeningCinematic(dt,t){
  if(giant.visible){poseOpeningArm(v,left,farL,new T.Euler(0,1.05,-.2),.1,3);poseOpeningArm(v,right,farR,new T.Euler(0,.8,.2),.1,3);}
  if(s<5){
   if(s<2){const q=e(s/2),a=-.55+q*.95;openingCamera(v,Math.sin(a)*420,315-q*80,440-q*65,0,90,-100,76);}
- else if(s<3.4){const q=e((s-2)/1.4);openingCamera(v,320-q*220,190+q*55,190-q*140,0,215,-155,72);}
- else{const q=e((s-3.4)/1.6),a=.58+q*.4,r=165-q*38;openingCamera(v,Math.sin(a)*r,base+64-q*22,ORIGIN_Z+Math.cos(a)*r,0,base+17,ORIGIN_Z-6,64);}
+ else if(s<3.4){const q=e((s-2)/1.4),a=auraWildlife[0];if(a){const p=a.root.position;openingCamera(v,p.x+4.6-q*1.4,p.y+2.5+q*.7,p.z-5.8,p.x,p.y+.9,p.z,55);}else openingCamera(v,100,180,50,0,215,-155,72);}
+ else{const q=e((s-3.4)/1.6),a=.58+q*.4,r=165-q*38;openingCamera(v,Math.sin(a)*r,base+74-q*22,ORIGIN_Z+Math.cos(a)*r+120,0,base+110-q*60,ORIGIN_Z+100,76);}
  }else if(s<9.5){
   const q=e((s-5)/4.5);openingCamera(v,-90+q*25,base+28+q*12,ORIGIN_Z+65,-640,monster.body.position.y+173,-590,47);
   if(!v.rumbled){v.rumbled=true;gameSound("originBoom");}
  }else if(s<15.8){
   // Reach, grip, squeeze. The intact core remains visible through the finger gaps.
   const reach=e((s-9.5)/1.7),grip=e((s-11.15)/2.5),age=s-13.9;
-  const handCenter=farR.clone().lerp(core,reach);if(age>0)handCenter.add(vec(-age*18,age*12,-age*4));
-  poseOpeningArm(v,right,handCenter,new T.Euler(.06,-.18,-.13),grip,1.65);
+  const handCenter=farR.clone().lerp(core.clone().add(vec(0,-4,0)),reach);if(age>0)handCenter.add(vec(-age*18,age*12,-age*4));
+  poseOpeningArm(v,right,handCenter,new T.Euler(.06,-.18,-.13),grip,1.25);
   monster.head.rotation.x=.18;
   v.gripRays.visible=s>=11.2&&s<15.5;v.gripRays.position.copy(core);
   const charge=age<0?e((s-11.2)/2.7):1-e(age/1.6);
@@ -9410,18 +9491,18 @@ function updateOpeningCinematic(dt,t){
   poseOpeningArm(v,right,rc,new T.Euler(-.55+flick*1.8-build*1.5,-.5,.4-flick*.8),.08+shoot*.5-build*.5,3.2);
   for(const f of v.fragments){
    const site=f.t.site,gy=ground(site.x,site.z),delay=f.i*.10,p=e((s-15.8-delay)/4),d=e((s-21-delay)/1.65),b=e((s-24-delay)/3.8);
-   const levitate=gy-9+p*(145+f.i%3*19)+Math.sin(s*2+f.i)*2*p;
+   const levitate=gy+9+p*(145+f.i%3*19)+Math.sin(s*2+f.i)*2*p;
    const draw=e((s-19.1-delay)/1.5),fall=Math.pow(d,1.6),fromX=site.x-55*draw,fromZ=site.z+(site.z>0?1:-1)*18*draw;
-   f.m.visible=fall<.97&&s<23.25;f.m.position.set(fromX+(site.x-fromX)*fall,levitate*(1-fall)+(gy-18)*fall,fromZ+(site.z-fromZ)*fall);f.m.scale.setScalar(6.8+1.3*Math.sin(p*Math.PI));f.m.rotation.set(s*.7,s*1.4+f.i,s*.3);
-   const crash=s-(22.18+delay),burst=v.towerDebris[f.i],blastAge=Math.max(0,crash);burst.visible=crash>=0&&crash<5.2;
+   f.m.visible=p>.06&&fall<.97&&s<23.25;f.m.position.set(fromX+(site.x-fromX)*fall,levitate*(1-fall)+(gy-18)*fall,fromZ+(site.z-fromZ)*fall);f.m.scale.setScalar(6.8+1.3*Math.sin(p*Math.PI));f.m.rotation.set(s*.7,s*1.4+f.i,s*.3);
+   const crash=s-(22.53+delay),burst=v.towerDebris[f.i],blastAge=Math.max(0,crash);burst.visible=crash>=0&&crash<5.2;
    if(burst.visible){for(let k=0;k<burst.count;k++){const a=k*2.399963,vel=7+(k%7)*2.4,r=7+Math.min(blastAge,2.8)*vel,xx=site.x+Math.cos(a)*r,zz=site.z+Math.sin(a)*r;v.dummy.position.set(xx,Math.max(ground(xx,zz)+.5,gy+3+blastAge*(12+k%5*3)-blastAge*blastAge*9),zz);v.dummy.rotation.set(blastAge*1.7+k,k*.8,blastAge*2.4);v.dummy.scale.setScalar(1.1+k%4*.45);v.dummy.updateMatrix();burst.setMatrixAt(k,v.dummy.matrix);}burst.instanceMatrix.needsUpdate=true;}
    const scar=fractureScars.children.find(g=>g.userData.site===site.id);if(scar)scar.visible=crash>=0;
    const line=v.forceLines[f.i],palm=site.z<0?rc:lc;line.visible=p>0&&d<.99;openingBone(line,palm,f.m.position,1.3);line.material.opacity=.32*Math.sin(p*Math.PI*.65)*(1-d);
    site.towerRoot.visible=b>0;site.towerRoot.position.y=f.t.pos.y-(1-b)*(site.towerHeight+45);
-   const wave=v.groundWaves[f.i],age=s-22.25-delay,age2=s-24-delay;wave.scale.setScalar(1+Math.max(0,age2>0?age2:age)*22);wave.material.opacity=age2>0?.7*(1-e(age2/3.8)):age>0?.85*(1-e(age/.9)):0;
+   const wave=v.groundWaves[f.i],age=s-22.53-delay,age2=s-24-delay;wave.scale.setScalar(1+Math.max(0,age2>0?age2:age)*22);wave.material.opacity=age2>0?.7*(1-e(age2/3.8)):age>0?.85*(1-e(age/.9)):0;
   }
   if(s>=20.3&&!v.flickSound){v.flickSound=true;gameSound("originBoom");}
-  if(s>=22.18&&!v.landCrystals){v.landCrystals=true;fractureScars.visible=true;gameSound("originBoom");}
+  if(s>=22.53&&!v.landCrystals){v.landCrystals=true;fractureScars.visible=true;gameSound("originBoom");}
   if(s>=24&&!v.raiseSound){v.raiseSound=true;gameSound("originBoom");}
   // Wide shot keeps the hands and all six crystal paths readable.
   if(s<20.9){const a=-.14+e((s-15.8)/5.1)*.20;openingCamera(v,Math.sin(a)*210,580,620,-70,75,-25,76);}
@@ -9433,14 +9514,15 @@ function updateOpeningCinematic(dt,t){
    v.hollowShade.visible=p>.30;v.hollowShade.position.set(h.x,h.y+38,h.z+4);v.hollowShade.scale.setScalar(.85+.15*p);renderer.toneMappingExposure*=.65;
    h.root.visible=true;h.root.position.y=h.y-38*(1-p);h.vines.visible=true;h.vines.scale.setScalar(Math.max(.01,p));
    v.heart.visible=s<31.7;v.heart.position.set(h.x,h.y+65*(1-p)+3,h.z-3);v.heart.scale.setScalar(4.2*(1-.7*p));v.heart.rotation.y=s;v.curse.visible=true;v.curse.position.set(h.x,h.y+.5,h.z);for(let i=0;i<v.curse.children.length;i++){const m=v.curse.children[i];m.scale.setScalar(1+p*(15+i*6));m.material.opacity=.72*(1-e((s-31.6)/1.7));}
-   openingCamera(v,h.x+34*(1-p),h.y+15+8*(1-p),h.z-93+35*p,h.x,h.y+21,h.z,59);
+   if(s<31.05){openingCamera(v,h.x+34*(1-p),h.y+15+8*(1-p),h.z-93+35*p,h.x,h.y+21,h.z,59);}
+   else{const q=e((s-31.05)/2.45);v.curseAnimals.visible=true;v.curseAnimals.position.set(h.x,h.y+.15,h.z-24);for(const a of v.curseCreatures){poseAuraAnimal(a,t,1,false);a.root.rotation.y=Math.PI;a.root.position.z=-.6+(a.index%2)*1.4+q*4;a.root.scale.setScalar(1.8*(1-q*.4));}openingCamera(v,h.x+5-q*2,h.y+3.2,h.z-32-q*2,h.x,h.y+1.8,h.z-21,55);}
   }
   if(!v.hollowSound){v.hollowSound=true;gameSound("originBoom");}
  }else if(s<38.5){
   // Quiet ground-level close-up: a tiny fragment vibrates, then a pencil-thin beam climbs out of frame.
   giant.visible=false;v.curse.visible=false;v.heart.visible=false;v.hollowShade.visible=false;syncHollowEntrance();for(const m of v.towerDebris)m.visible=false;
   const age=s-33.5,charge=e((age-.3)/2.5),q=e((age-2.7)/1.6),h=195*q;
-  const pedestal=spawnHub.root.localToWorld(new T.Vector3(0,5.55,-4)),floor=pedestal.y;
+  const pedestal=spawnHub.root.localToWorld(new T.Vector3(0,5.55,-4)),floor=Math.max(pedestal.y,base+.45);
   v.spark.visible=true;v.spark.position.set(pedestal.x+Math.sin(age*41)*.075*charge,floor+.7+Math.abs(Math.sin(age*35))*.08*charge,pedestal.z+Math.cos(age*39)*.075*charge);
   v.spark.rotation.set(.32+Math.sin(age*29)*.13*charge,age*.6,.4+Math.cos(age*33)*.10*charge);
   v.spark.material.emissiveIntensity=1+charge*5;v.sparkLight.position.copy(v.spark.position);v.sparkLight.intensity=charge*5;
@@ -9463,14 +9545,14 @@ function updateOpeningCinematic(dt,t){
   if(a>=.94&&!v.landingSound){v.landingSound=true;gameSound("discovery");}
  }
  renderer.render(scene,camera);
- if(v.elapsed>=67)finishOpeningCinematic();
+ if(v.elapsed>=80)finishOpeningCinematic();
 }
 function finishOpeningCinematic(){
  const v=introCinematic;if(!v)return;introCinematic=null;openingOverlay.hidden=true;document.body.classList.remove("opening-cinematic");
  for(const t of v.towers){t.site.towerRoot.position.copy(t.pos);t.site.towerRoot.visible=t.visible;}
  syncHollowEntrance();syncOriginPower();syncOriginNature();fractureScars.visible=true;for(const g of fractureScars.children)g.visible=true;
- scene.remove(v.root);const geos=new Set(),materials=new Set();v.root.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();if(o.geometry)geos.add(o.geometry);if(o.material)materials.add(o.material);});for(const g of geos)g.dispose();for(const m of materials)m.dispose();
- player.visible=v.wasVisible;player.position.copy(v.playerPos);player.rotation.copy(v.playerRot);glideWings.visible=v.wingsVisible;glideWings.rotation.copy(v.wingsRotation);onGround=false;velocityY=0;yaw=v.yaw;pitch=v.pitch;distance=v.distance;if(v.elapsed<66.9){camera.position.copy(v.cam);camera.quaternion.copy(v.camQ);camera.fov=v.fov;}else{camera.fov=58;}camera.updateProjectionMatrix();skySphere.position.copy(camera.position);renderer.toneMappingExposure=v.exposure;if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor);
+ for(const a of auraWildlife)a.root.visible=false;updateAuraWildlife(clock.elapsedTime);scene.remove(v.root);const geos=new Set(),materials=new Set();v.root.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();if(o.geometry)geos.add(o.geometry);if(o.material)materials.add(o.material);});for(const g of geos)g.dispose();for(const m of materials)m.dispose();
+ player.visible=v.wasVisible;player.position.copy(v.playerPos);player.rotation.copy(v.playerRot);glideWings.visible=v.wingsVisible;glideWings.rotation.copy(v.wingsRotation);onGround=false;velocityY=0;yaw=v.yaw;pitch=v.pitch;distance=v.distance;if(v.elapsed<79.9){camera.position.copy(v.cam);camera.quaternion.copy(v.camQ);camera.fov=v.fov;}else{camera.fov=58;}camera.updateProjectionMatrix();skySphere.position.copy(camera.position);renderer.toneMappingExposure=v.exposure;if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor);
  cycleStart=Date.now();updateDayNight(0);clearGameKeys();state.journey.storySeen=true;save();finishWorldLoading();if(!state.tutorialDone)startTutorial();else tutorialStep=-1;
 }
 $("openingSkip").onclick=finishOpeningCinematic;
