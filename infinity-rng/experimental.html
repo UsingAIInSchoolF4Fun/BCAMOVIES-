@@ -7535,6 +7535,7 @@ function finishWorldLoading(){
 }
 // V20 campaign: preserve old tower wins and save key.
 const journeyRelics=[],questPanel=$("questPanel");
+const campaignJournal=document.createElement("section");campaignJournal.id="campaignJournal";campaignJournal.style.cssText="margin:12px 0;border-top:1px solid #c8a66855;padding:10px 0;line-height:1.5;color:#eee2c7";const journalHeading=document.createElement("h3");journalHeading.textContent="Story journal";questPanel.append(journalHeading,campaignJournal);
 const REBUILD_CHAPTERS=[
  {id:"rebuild",title:"Chapter II · Rebuild the Origin",story:"The core is alive, but the Origin needs its first new structures. Build a home worth protecting.",reward:250,goals:[["Discover 40 auras","owned",40],["Unlock 6 Origin designs","designs",6],["Roll 250 times","rolls",250],["Use 3 different redeploy towers","redeploys",3]]},
  {id:"guardian",title:"Chapter III · The Hollow",story:"The Null imprisoned the world's living energy beneath an ancient doorway at the far edge of the Whispering Forest. Survive all three depths, recover nine seals and free the Heart to restore nature to your Origin.",reward:600,goals:[["Reach the Heart of the Hollow","hollow",1]]},
@@ -7544,7 +7545,7 @@ function rebuildingStats(){return {hollow:Number(state.rebuilding.hollowComplete
 function rebuildingChapter(){return REBUILD_CHAPTERS.find(ch=>!state.rebuilding.claimed.includes(ch.id))||null;}
 function chapterProgress(ch,stats){return ch?Math.round(100*ch.goals.reduce((n,g)=>n+Math.min(1,(stats[g[1]]||0)/g[2]),0)/ch.goals.length):100;}
 function chapterReady(ch,stats){return !!ch&&ch.goals.every(g=>(stats[g[1]]||0)>=g[2]);}
-function claimRebuildingChapter(){const ch=rebuildingChapter();if(!state.journey.completed||!chapterReady(ch,rebuildingStats())||busy||originCinematic)return;state.rebuilding.claimed.push(ch.id);syncHollowEntrance();state.credits=Math.min(1000000000,state.credits+ch.reward);save();updateHUD();refreshJourney();gameSound("milestone");showReward("CHAPTER COMPLETE",ch.title+" · +"+ch.reward.toLocaleString()+" credits","#ffe3a3");}
+function claimRebuildingChapter(){const ch=rebuildingChapter();if(!state.journey.completed||!chapterReady(ch,rebuildingStats())||busy||originCinematic)return;state.rebuilding.claimed.push(ch.id);syncHollowEntrance();state.credits=Math.min(1000000000,state.credits+ch.reward);save();updateHUD();refreshJourney();gameSound("milestone");showReward("CHAPTER COMPLETE",ch.title+" · +"+ch.reward.toLocaleString()+" credits","#ffe3a3");const entry=CAMPAIGN_JOURNAL.find(v=>v.title.startsWith(ch.id==="rebuild"?"II ·":ch.id==="guardian"?"III ·":"IV ·"));if(entry)trialNotification(entry.title+"\n"+entry.text+"\nRecorded in Journey → Story journal.");}
 
 function journeyCounts(){
  const visited=ASCENSION_REGIONS.filter(r=>state.journey.visited[r.id]).length;
@@ -7554,6 +7555,19 @@ function journeyCounts(){
  return {visited,fragments,towers,owned,rolls,ready:fragments===ASCENSION_REGIONS.length};
 }
 function atJourneyHub(){return inOrigin(player.position.x,player.position.z)&&!gliding&&!activeAdventure&&!activeBiomeTrial&&!rewardVault&&!originCinematic&&!redeployRide;}
+const CAMPAIGN_JOURNAL=[
+ {title:"I · The Fracture",ready:p=>p.journey.storySeen||p.journey.completed,text:"The Origin Crystal generates aura. The Infinity is the great conduit that once carried that power across the realms. The Null shattered the crystal into six shards and stole the Infinity. A trace of its aura escaped into you, allowing you to roll and eventually wield auras."},
+ {title:"I · The Origin reborn",ready:p=>p.journey.completed,text:"Reassembling the six crystal shards restores the source of aura, not the stolen Infinity. The Origin strengthens your residual spark, unlocks rebuilding and can eventually power the world's resistance."},
+ {title:"II · Rebuild the Origin",ready:p=>p.rebuilding.claimed.includes("rebuild"),text:"A restored civilization can support a traveler with equipment, supplies and ancient knowledge. The forest sanctuary has awakened. Its Heart is still imprisoned."},
+ {title:"III · Life returns",ready:p=>p.rebuilding.hollowComplete,text:"Freeing the Heart ended the curse on nature. The creatures are allies, not prizes. Their different auras may help you when the time comes."},
+ {title:"IV · A world worth defending",ready:p=>p.rebuilding.claimed.includes("legacy"),text:"The Origin is growing stronger. Old mechanisms stir beneath the ground. The six stone sanctuaries remain sealed; their purpose has not yet been uncovered."}
+];
+function renderCampaignJournal(){
+ const host=$("campaignJournal");if(!host)return;
+ const entries=CAMPAIGN_JOURNAL.filter(v=>v.ready(state)),signature=entries.map(v=>v.title).join("|");if(host.dataset.signature===signature)return;host.dataset.signature=signature;
+ host.replaceChildren();for(const entry of entries){const d=document.createElement("details"),summary=document.createElement("summary"),p=document.createElement("p");summary.textContent=entry.title;p.textContent=entry.text;d.append(summary,p);host.append(d);}
+}
+
 function refreshJourney(){
  const c=journeyCounts(),completed=state.journey.completed;
  const ch=completed?rebuildingChapter():null,stats=completed?rebuildingStats():null;
@@ -7562,6 +7576,7 @@ function refreshJourney(){
  $("customNav").title=completed?"Customize your restored Origin":"Locked until the Origin is restored";$("customNav").setAttribute("aria-label",completed?"Customization":"Customization locked until Origin restoration");$("customNav").classList.toggle("origin-locked",!completed);
  $("originStory").hidden=completed;
  if(!questPanel.classList.contains("open"))return;
+ renderCampaignJournal();
  $("questPercent").textContent=completed?(ch?ch.title.toUpperCase()+" · "+progress+"%":"ALL CHAPTERS COMPLETE"):progress+"% · CHAPTER I: THE FRACTURE";
  $("questBar").style.width=progress+"%";
  const row=(name,n,max)=>'<div class="quest-line '+(n>=max?'done':'')+'"><span>'+name+'</span><span>'+Math.min(n,max)+' / '+max+'</span></div>';
@@ -7571,7 +7586,7 @@ function refreshJourney(){
  $("questNote").textContent=completed?"The Origin lives again. Infinity Ascendant and Customization are unlocked. Discover more auras and earn credits to rebuild your home.":c.ready?(atJourneyHub()?"The six shards are united. Awaken the core and unlock Customization.":"Return to the Origin plaza. The core is ready to awaken."):"The Null shattered the core and scattered its six shards. Clear the towers, recover their vault fragments, and bring them home to restore the Origin.";
  $("hollowWaypoint").hidden=!completed||!hollowEntrance||state.rebuilding.hollowComplete;
  const chapterClaim=$("rebuildClaim");chapterClaim.hidden=!completed||!ch;chapterClaim.disabled=!completed||!chapterReady(ch,stats||{})||busy;chapterClaim.textContent=ch?(chapterReady(ch,stats||{})?"CLAIM "+ch.reward.toLocaleString()+" CREDITS":"CHAPTER REWARD · "+ch.reward.toLocaleString()+" CREDITS"):"";
- if(completed)$("questNote").textContent=ch?ch.story:"You restored the Origin and finished every rebuilding chapter. Keep rolling and collecting rare auras.";
+ if(completed)$("questNote").textContent=ch?ch.story:"The Origin is restored, but the Infinity is still stolen. Read the Story journal. The next chapter awaits.";
  $("questClaim").disabled=originRestorePending||!atJourneyHub()||(!completed&&!c.ready);
  $("questClaim").textContent=originRestorePending?"Finishing current roll…":completed?(atJourneyHub()?"Replay restoration cinematic":"Origin restored"):!c.ready?"Recover "+c.fragments+" / 6 shards":!atJourneyHub()?"Return to Origin island":"Restore the Origin";
 }
@@ -7604,14 +7619,14 @@ function igniteOrigin(){
  originCinematic.ignited=true;syncOriginPower();syncOriginRestoration();applyOriginProjects();refreshLuck();
  if(!hudPrefs.reduced)gameSound("originBoom");
  originCineOverlay.querySelector("strong").textContent="ORIGIN REBORN";
- originCineOverlay.querySelector("span").textContent="The Null's silence is broken.";
+ originCineOverlay.querySelector("span").textContent="Aura flows again. The stolen Infinity still waits beyond the realms.";
 }
 function completeOriginCinematic(){
  const cine=originCinematic;if(!cine)return;
  originCinematic=null;originRestorePending=false;originCineOverlay.hidden=true;originCineOverlay.classList.remove("origin-unlock");hollowCutFade.style.opacity=0;disposeHollowRise(cine);syncHollowEntrance();$("originCineSkip").hidden=false;document.body.classList.remove("origin-cinematic");
  if(cine.fx?.root){scene.remove(cine.fx.root);cine.fx.root.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose()});}
  camera.position.copy(cine.camera);camera.fov=cine.fov;camera.updateProjectionMatrix();renderer.toneMappingExposure=cine.exposure;clearGameKeys();syncOriginNature();syncOriginPower();syncOriginRestoration();applyOriginProjects();refreshLuck();renderAura();refreshJourney();save();
- if(!cine.replay)trialNotification("CHAPTER II · ORIGIN REBORN\nCUSTOMIZATION UNLOCKED · Infinity Ascendant unlocked.\nRoll new auras and earn credits to rebuild your Origin.");
+ if(!cine.replay)trialNotification("CHAPTER II · ORIGIN REBORN\nThe crystal is restored: aura flows again and strengthens your spark.\nThe true Infinity remains stolen. Rebuild the Origin to prepare for what lies ahead.");
  pumpRareReveal();
 }
 
@@ -7678,7 +7693,7 @@ function startOriginRestoration(replay=false){
  save();
  try{
   if(tutorialStep>=0)finishTutorial();
-  originCineOverlay.classList.remove("origin-unlock");$("originCineSkip").hidden=false;originCineOverlay.querySelector("small").textContent="CHAPTER I · THE FRACTURE";originCineOverlay.querySelector("strong").textContent="THE ORIGIN AWAKENS";originCineOverlay.querySelector("span").textContent="The six shards are returning to the core.";
+  originCineOverlay.classList.remove("origin-unlock");$("originCineSkip").hidden=false;originCineOverlay.querySelector("small").textContent="CHAPTER I · THE FRACTURE";originCineOverlay.querySelector("strong").textContent="THE ORIGIN AWAKENS";originCineOverlay.querySelector("span").textContent="The six shards rebuild the source of aura. The Infinity is still missing.";
   if(hollowEntrance){hollowEntrance.root.visible=true;hollowEntrance.root.position.y=hollowEntrance.y-6;hollowEntrance.vines.visible=true;hollowEntrance.vines.scale.setScalar(1);}
   syncOriginPower();syncOriginRestoration();applyOriginProjects();updateHUD();refreshJourney();
   originCinematic.fx=makeOriginCineFX();
@@ -9033,7 +9048,7 @@ function updateHollowGate(dt,t){
  if(s>=duration&&!restore)finishHollowGate();
 }
 function disposeExteriorDust(v){if(!v.exteriorDust)return;const {root,mesh}=v.exteriorDust;scene.remove(root);mesh.geometry.dispose();mesh.material.dispose();v.exteriorDust=null;}
-function finishHollowGate(){const v=hollowGateScene;if(!v)return;hollowGateScene=null;hollowGateOverlay.hidden=true;document.body.classList.remove("hollow-gate-cinematic");camera.position.copy(v.camera);camera.quaternion.copy(v.quaternion);camera.fov=v.fov;camera.updateProjectionMatrix();clearGameKeys();setHollowDoor(0);natureCut.style.opacity="0";if(v.mode==="restore"){disposeExteriorDust(v);syncHollowEntrance();if(v.natureFX){scene.remove(v.natureFX.root);v.natureFX.root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}renderer.toneMappingExposure=v.natureExposure??renderer.toneMappingExposure;skySphere.position.copy(camera.position);syncOriginNature();gameSound("transcendent");showReward("NATURE RESTORED","The Heart is free. Your Origin is alive again! Open Journey to claim Chapter III.","#b4f5a6");}else if(v.mode==="enter")enterHollow();}
+function finishHollowGate(){const v=hollowGateScene;if(!v)return;hollowGateScene=null;hollowGateOverlay.hidden=true;document.body.classList.remove("hollow-gate-cinematic");camera.position.copy(v.camera);camera.quaternion.copy(v.quaternion);camera.fov=v.fov;camera.updateProjectionMatrix();clearGameKeys();setHollowDoor(0);natureCut.style.opacity="0";if(v.mode==="restore"){disposeExteriorDust(v);syncHollowEntrance();if(v.natureFX){scene.remove(v.natureFX.root);v.natureFX.root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}renderer.toneMappingExposure=v.natureExposure??renderer.toneMappingExposure;skySphere.position.copy(camera.position);syncOriginNature();gameSound("transcendent");showReward("NATURE RESTORED","The Heart is free. Aura creatures return to the world; their power may one day fight beside you. Open Journey to claim Chapter III.","#b4f5a6");}else if(v.mode==="enter")enterHollow();}
 $("hollowGateSkip").onclick=()=>{if(hollowRun?.collapse)leaveHollow(true);else finishHollowGate();};
 document.addEventListener("keydown",e=>{if(hollowRun?.collapse){e.preventDefault();e.stopImmediatePropagation();if(e.key==="Escape")leaveHollow(true);return;}if(hollowGateScene){e.preventDefault();e.stopImmediatePropagation();if(e.key==="Escape")finishHollowGate();return;}if(hollowRun&&e.code==="KeyM"&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();toggleHollowMap();}},true);
 
@@ -10034,7 +10049,7 @@ function updateOpeningCinematic(dt,t){
  sun.intensity*=1-shadow*.63;hemisphere.intensity*=1-shadow*.45;renderer.toneMappingExposure*=1-shadow*.22;
  if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor).lerp(new T.Color(0x332332),shadow*.42);
  $("openingFade").style.opacity=String(s<.6?1-e(s/.6):0);
- const story=s<3.4?"The Origin Crystal powered the Infinity and gave life to every creature.":s<5?"From the Infinity, aura flowed into every corner of the world.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"With the rulers sealed in stone, he reached for the Origin Crystal.":s<15.8?"The Origin Crystal broke. Its light was torn from the sky.":s<18.5?"":s<20.08?"The Null drew the shattered pieces out of the Origin.":s<24?"With a flick of his hands, he hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<30.5?"The curse spread to the creatures of the world.":s<33.5?"Their auras twisted. He dragged them into the Hollow.":s<38.5?"But one tiny fragment survived.":s<45?"The last light called a traveler to the ruined world.":"The Infinity lives in you. Restore its light.";
+ const story=s<3.4?"The Origin Crystal powered the Infinity and gave life to every creature.":s<5?"From the Infinity, aura flowed into every corner of the world.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"With the rulers sealed in stone, he reached for the Origin Crystal.":s<15.8?"The Origin Crystal broke. Its light was torn from the sky.":s<18.5?"The Null stole the Infinity itself.":s<20.08?"The six pieces of the Origin Crystal remained.":s<24?"With a flick of his hands, he hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<30.5?"The curse spread to the creatures of the world.":s<33.5?"Their auras twisted. He dragged them into the Hollow.":s<38.5?"A small spark of the Origin survived.":s<45?"A trace of the Infinity escaped its captor and found a traveler.":"You carry its residual aura, not the Infinity itself. Restore the Origin to strengthen it.";
  if(v.caption!==story){v.caption=story;$("openingCaption").textContent=story;}
  updateAuraWildlife(t,v,s);v.curseAnimals.visible=false;
  const core=v.corePoint,monster=v.monster,giant=v.nullRoot,base=spawnHub.topY;
