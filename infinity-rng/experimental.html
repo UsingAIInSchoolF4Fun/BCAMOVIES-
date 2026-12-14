@@ -9970,11 +9970,11 @@ function updateOpeningGuardians(v,s,t){
  }
  b.counter.visible=counterAge>=0&&counterAge<1.05;b.counter.position.set(-530,54,-462);b.counter.scale.setScalar(1+Math.max(0,counterAge)*105);b.counter.material.opacity=b.counter.visible?.52*(1-e(counterAge/1.05)):0;b.slash.visible=false;
  let caption;
- if(phase<19){caption="The six rulers marched together to defend the Origin.";openingOrbit(v,fieldCenter,1.02,.68,220,170,62,43,e((phase-12)/7),57,2);}
- else if(phase<21.5){caption="They gathered their elemental power.";openingOrbit(v,fieldCenter,.69,.50,165,135,43,32,e((phase-19)/2.5),55,8);}
+ if(phase<19){caption="The six rulers marched together to defend the Origin.";const q=e((phase-12)/7);openingCamera(v,-75-q*28,fieldCenter.y+45-q*12,-410+q*16,fieldCenter.x,fieldCenter.y+7,fieldCenter.z,62);}
+ else if(phase<21.5){caption="They gathered their elemental power.";const q=e((phase-19)/2.5);openingCamera(v,-85-q*24,fieldCenter.y+28,-395+q*12,fieldCenter.x,fieldCenter.y+10,fieldCenter.z,57);}
  else if(phase<25.15){caption="Their combined auras struck the Null.";const q=e((phase-21.5)/3.65);if(q<.46)openingOrbit(v,fieldCenter,.72,.30,165,135,35,50,q/.46,57,12);else openingCamera(v,-612,-0+244,-500,-850,monsterChestY(v)+28,-590,54);}
  else if(phase<GUARDIAN_EXILE_START){caption="Crimson beams overwhelmed their power. Still, the rulers resisted.";const p=e((phase-25.15)/(GUARDIAN_EXILE_START-25.15));openingOrbit(v,fieldCenter,.62,1.03,155,208,38,72,p,59);if(!hudPrefs.reduced){camera.position.x+=Math.sin(t*31)*2.5*(1-p);camera.position.y+=Math.sin(t*27)*1.7*(1-p);}}
- else if(phase<exileEnd){const q=e((phase-GUARDIAN_EXILE_START)/GUARDIAN_EXILE_SHOT);caption=q<.73?"The Null drove the six guardians apart, back to their realms.":"Their living stone became sealed sanctuaries.";const active=gs[Math.min(gs.length-1,Math.floor(q*gs.length))],focus=active.root.position.clone();focus.y+=13;openingOrbit(v,focus,.93,.65,130,170,45,65,q,60);}
+ else if(phase<exileEnd){const q=e((phase-GUARDIAN_EXILE_START)/GUARDIAN_EXILE_SHOT);caption=q<.73?"The Null drove the six guardians apart, back to their realms.":"Their living stone became sealed sanctuaries.";const active=gs[0],focus=active.root.position.clone();focus.y+=13;openingOrbit(v,focus,.93,.65,150,100,45,32,q,57);}
  else{caption="Six silent shrines remained. Their rulers waited for someone to break the seals.";const shrine=gs[0].shrine.site;openingOrbit(v,new T.Vector3(shrine.x,shrine.y+18,shrine.z),.8,1.2,115,95,42,32,e((phase-exileEnd)/16),55);}
  if(v.caption!==caption){v.caption=caption;$("openingCaption").textContent=caption;}
  if(phase>=21.5&&!b.attackSound){b.attackSound=true;gameSound("transcendent");}if(phase>=25.15&&!b.counterSound){b.counterSound=true;gameSound("originBoom");}
@@ -10220,6 +10220,9 @@ function beginOpeningCinematic(){
  v.groundWaves=v.fragments.map(f=>{const m=torus(1,.09,energy(f.color,0),root,f.t.site.x,ground(f.t.site.x,f.t.site.z)+.7,f.t.site.z);m.castShadow=false;return m;});
  v.sparkLight=new T.PointLight(0xb8baff,0,22,1.5);root.add(v.sparkLight);
  openingInfinity(v,energy);v.guardianBattle=buildOpeningGuardians(v,energy);fractureScars.visible=false;
+ const theftRoute=new T.CatmullRomCurve3([new T.Vector3(-400,250,-490),new T.Vector3(380,500,-160),new T.Vector3(citadelSite.x+112.5,750,citadelSite.z)]);
+ const breakout=theftRoute.getPoint(natureEase((17.9-16.1)/3.75));
+ v.escapeRoute=new T.CatmullRomCurve3([breakout.clone(),breakout.clone().add(new T.Vector3(-85,45,75)),new T.Vector3(-80,350,-420),new T.Vector3(v.playerPos.x,225,v.playerPos.z-95)]);
  const rubbleGeo=new T.DodecahedronGeometry(1,0),rubbleMat=new T.MeshStandardMaterial({color:0x74606b,roughness:1,flatShading:true});v.towerDebris=v.fragments.map(()=>{const m=new T.InstancedMesh(rubbleGeo,rubbleMat,30);m.frustumCulled=false;m.visible=false;root.add(m);return m;});
  v.hollowTendrils=[];for(let i=0;i<7;i++){const m=mesh(new T.CylinderGeometry(.35,1,1,7,1,true),energy(0xff1742,0),root);m.visible=false;m.castShadow=false;v.hollowTendrils.push(m);}
  v.hollowShade=new T.Group();root.add(v.hollowShade);v.hollowShade.visible=false;const shadeMat=new T.MeshBasicMaterial({color:0x07070d});const shadowHead=mesh(new T.IcosahedronGeometry(1,0),shadeMat,v.hollowShade,0,0,0);shadowHead.scale.set(13,18,9);shadowHead.castShadow=false;const eyes=new T.MeshBasicMaterial({color:0xff2636,fog:false});for(const side of [-1,1]){const eye=box(5.4,1.2,.4,eyes,v.hollowShade,side*4.1,2.5,-8.5);eye.rotation.z=-side*.28;eye.castShadow=false;}
@@ -10261,7 +10264,7 @@ function updateOpeningCinematic(dt,t){
  for(let i=0;i<v.fracturePulse.length;i++){const m=v.fracturePulse[i],age=s-13.9-i*.18;m.visible=age>=0&&age<2.8;if(m.visible){m.scale.setScalar(2+age*(98+i*18));m.material.opacity=.63*(1-e(age/2.8));}}
  v.fractureEmbers.visible=flashAge>=0&&flashAge<2.6;if(v.fractureEmbers.visible){for(let i=0;i<v.fractureEmbers.count;i++){const a=i*2.39996,vel=15+i%9*7,p=flashAge;v.dummy.position.set(Math.cos(a)*p*vel,v.corePoint.y+Math.sin(a*3)*p*20+p*27-p*p*11,v.corePoint.z+Math.sin(a)*p*vel);v.dummy.scale.setScalar((.4+i%4*.35)*(1-e(p/2.6))+.001);v.dummy.rotation.set(a,t,a*.7);v.dummy.updateMatrix();v.fractureEmbers.setMatrixAt(i,v.dummy.matrix);}v.fractureEmbers.instanceMatrix.needsUpdate=true;}
  v.coreCracks.visible=s>=11.15&&s<13.9;v.coreCracks.position.copy(v.corePoint);v.coreCracks.scale.setScalar(.65+.35*e((s-11.15)/2.75));v.coreCracks.children.forEach((m,i)=>{m.visible=s>11.15+i*.22;m.material.opacity=.35+.65*e((s-11.15-i*.22)/.55);});
- const story=s<2?"The Origin Crystal fed its light into the Infinity above.":s<3.4?"The Infinity carried that light to every living creature.":s<5?"That living energy was called aura.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"With the rulers sealed in stone, he reached for the Origin Crystal.":s<15.8?"The Origin Crystal broke. Its light was torn from the sky.":s<18.5?"The Null stole the Infinity itself.":s<20.08?"The six pieces of the Origin Crystal remained.":s<24?"With a flick of his hands, he hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<29.8?"The curse reached the living creatures.":s<31.5?"The Heart of nature was drawn into a forgotten sanctuary.":s<33.5?"The creatures followed its stolen light. The Hollow sealed them inside.":s<38.5?"A small spark of the Origin survived.":s<45?"A trace of the stolen Infinity escaped its captor and found a traveler.":"You carry its residual aura. Recover the six crystal shards and restore the Origin.";
+ const story=s<2?"The Origin Crystal fed its light into the Infinity above.":s<3.4?"The Infinity carried that light to every living creature.":s<5?"That living energy was called aura.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"With the rulers sealed in stone, he reached for the Origin Crystal.":s<15.8?"The Origin Crystal broke. Its light was torn from the sky.":s<19.9?"The Null stole the Infinity itself.":s<20.08?"The six pieces of the Origin Crystal remained.":s<24?"With a flick of his hands, he hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<29.8?"The curse reached the living creatures.":s<31.5?"The Heart of nature was drawn into a forgotten sanctuary.":s<33.5?"The creatures followed its stolen light. The Hollow sealed them inside.":s<38.5?"A small spark of the Origin survived.":s<45?"A trace of the stolen Infinity escaped its captor and found a traveler.":"You carry its residual aura. Recover the six crystal shards and restore the Origin.";
  if(v.caption!==story){v.caption=story;$("openingCaption").textContent=story;}
  updateAuraWildlife(t,v,s);v.curseAnimals.visible=false;
  const core=v.corePoint,monster=v.monster,giant=v.nullRoot,base=spawnHub.topY;
@@ -10372,11 +10375,12 @@ function updateOpeningCinematic(dt,t){
  const escaping=s>=17.9&&s<19.9,arriving=s>=38.5&&s<46.9;
  v.escapedLight.visible=v.escapedHalo.visible=v.escapeMotes.visible=escaping||arriving;
  if(escaping||arriving){
-  if(escaping){const u=e((s-17.9)/2),source=v.infinity.position;v.escapedLight.position.set(source.x-20-u*105,source.y+7+u*48,source.z+14+u*75);}
+  if(escaping){const u=e((s-17.9)/2);v.escapedLight.position.copy(v.escapeRoute.getPoint(u));}
   else{const a=clamp((s-38.5)/10.5),u=e((a-.06)/.55),p=player.position;v.escapedLight.position.set(p.x+Math.cos(u*Math.PI*.8)*28*(1-u),p.y+1.7+18*(1-u),p.z-36*(1-u));}
   const p=v.escapedLight.position,scale=escaping?2.4:Math.max(.12,1.1*(1-e((s-44.1)/2.8)));v.escapedLight.scale.setScalar(scale);v.escapedHalo.position.copy(p);v.escapedHalo.scale.setScalar(scale*(3+.6*Math.sin(t*5)));
-  for(let i=0;i<v.escapeMotes.count;i++){const a=i*2.39996+t*.8,rad=scale*(1+i%6*.35);v.dummy.position.set(p.x+Math.cos(a)*rad,p.y+Math.sin(a)*rad,p.z+(i%7-3)*scale);v.dummy.scale.setScalar(scale*(.12+i%3*.07));v.dummy.rotation.set(t,a,t*.7);v.dummy.updateMatrix();v.escapeMotes.setMatrixAt(i,v.dummy.matrix);}v.escapeMotes.instanceMatrix.needsUpdate=true;
+  for(let i=0;i<v.escapeMotes.count;i++){const a=i*2.39996+t*.8,rad=scale*(1+i%6*.35);const tail=escaping?v.escapeRoute.getPoint(e(Math.max(0,(s-17.9-i*.013)/2))):p;v.dummy.position.set(tail.x+Math.cos(a)*rad,tail.y+Math.sin(a)*rad,tail.z+(i%7-3)*scale);v.dummy.scale.setScalar(scale*(.12+i%3*.07));v.dummy.rotation.set(t,a,t*.7);v.dummy.updateMatrix();v.escapeMotes.setMatrixAt(i,v.dummy.matrix);}v.escapeMotes.instanceMatrix.needsUpdate=true;
  }
+ if(s>=18.05&&s<18.67){const p=v.escapedLight.position;openingCamera(v,p.x+34,p.y+18,p.z+38,p.x,p.y,p.z,48);}
  if(s>=5&&s<9.5&&v.elapsed<GUARDIAN_BATTLE_START)renderOpeningRidge(v,s,t);else renderer.render(scene,camera);
  if(v.elapsed>=OPENING_DURATION)finishOpeningCinematic();
 }
