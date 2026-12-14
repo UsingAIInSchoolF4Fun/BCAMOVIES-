@@ -2056,7 +2056,7 @@ function ground(x,z){if(inGrandBridge(x,z))return bridgeSurface(z);if(inOrigin(x
 // The shoreline is visual terrain only. The interior boundary is inset from the slope.
 function originSafeInterior(x,z){return Math.abs(x)<=ORIGIN_HALF_X-5&&z>=ORIGIN_BACK+5&&z<=ORIGIN_FRONT-5;}
 function inGateApproach(x,z){return Math.abs(x)<=BRIDGE_HALF-1&&z>=ORIGIN_FRONT-12&&z<=ORIGIN_FRONT;}
-function worldWalkable(x,z){return Math.abs(x)<=MAINLAND_LIMIT&&z>=MAINLAND_MIN_Z&&z<=MAINLAND_LIMIT&&mainlandCoastMargin(x,z)>=12||originSafeInterior(x,z)||inGateApproach(x,z)||inGrandBridge(x,z)&&Math.abs(x)<=BRIDGE_HALF-.8;}
+function worldWalkable(x,z){return Math.abs(x)<=MAINLAND_LIMIT&&z>=MAINLAND_MIN_Z&&z<=MAINLAND_LIMIT&&(mainlandCoastMargin(x,z)>=12||Math.abs(x)<=BRIDGE_HALF-1&&z<=-395)||originSafeInterior(x,z)||inGateApproach(x,z)||inGrandBridge(x,z)&&Math.abs(x)<=BRIDGE_HALF-.8;}
 // V14 CINEMATIC PERIMETER - mountains hide the rectangular terrain edge.
 // Three uninterrupted sculpted rock belts surround all four sides; the
 // nearest belt starts outside the playable map so players cannot climb out.
