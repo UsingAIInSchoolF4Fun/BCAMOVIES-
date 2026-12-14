@@ -9338,8 +9338,8 @@ function makeOpeningNull(root){
  const auraShell=shape(new T.IcosahedronGeometry(1,1),auraDark,body,0,137,0,66,110,43);auraShell.material.wireframe=true;
  return {body,head,arms,auraMotes,auraRibbons,auraMat,auraDark,auraShell};
 }
-function animateOpeningNull(v,s){
- const n=v.monster,active=natureEase((s-5)/2)*(1-natureEase((s-33)/1));
+function animateOpeningNull(v,storyTime){
+ const s=v.elapsed*.72,n=v.monster,active=natureEase((storyTime-5)/2)*(1-natureEase((storyTime-33)/1));
  n.auraMat.opacity=(.63+.14*Math.sin(s*2.2))*active;n.auraDark.opacity=(.17+.06*Math.sin(s*1.7))*active;
  for(let i=0;i<n.auraRibbons.length;i++){const m=n.auraRibbons[i];m.rotation.y=s*(i%2?-.48:.34)+i*1.2;m.scale.setScalar(1+.08*Math.sin(s*2+i));}
  n.auraShell.rotation.y=-s*.12;
@@ -9696,16 +9696,18 @@ function updateOpeningGuardians(v,s,t){
  // The Null moves like a living predator: shoulders lead, neck tracks late,
  // elbows bend outwards, and the wrist snaps only at the end of the gesture.
  const watch=e((phase-11)/4),wind=e((phase-22.2)/2.3),snap=e((phase-24.55)/.62),settle=e((phase-25.7)/2.6);
- monster.body.rotation.y=Math.atan2(fieldCenter.x+640,fieldCenter.z+590)+.08*wind-.14*snap+.06*settle;
- monster.body.rotation.z=.025*Math.sin(phase*.72)+.075*wind-.13*snap+.055*settle;
- monster.body.rotation.x=-.035*watch+.06*wind-.09*snap;
- monster.head.rotation.y=.15*Math.sin(phase*.48)*watch-.22*wind+.22*snap;
- monster.head.rotation.x=.09+.13*watch-.20*wind+.19*snap;
- monster.head.rotation.z=.12+.07*Math.sin(phase*.51)+.18*wind-.25*snap;
+ const battleBlend=e(phase/1.8)*(1-e((phase-31)/4)),baseHeading=Math.atan2(640,ORIGIN_Z+590),battleHeading=Math.atan2(fieldCenter.x+640,fieldCenter.z+590)+.08*wind-.14*snap+.06*settle;
+ monster.body.rotation.y=baseHeading+(battleHeading-baseHeading)*battleBlend;
+ monster.body.rotation.z=(.025*Math.sin(phase*.72)+.075*wind-.13*snap+.055*settle)*battleBlend;
+ monster.body.rotation.x=(-.035*watch+.06*wind-.09*snap)*battleBlend;
+ monster.head.rotation.y=(.15*Math.sin(phase*.48)*watch-.22*wind+.22*snap)*battleBlend;
+ monster.head.rotation.x=.08+(.01+.13*watch-.20*wind+.19*snap)*battleBlend;
+ monster.head.rotation.z+=(.12+.07*Math.sin(phase*.51)+.18*wind-.25*snap-monster.head.rotation.z)*battleBlend;
  const hand=farL.clone().add(new T.Vector3(3*Math.sin(phase*.72),4*Math.sin(phase*.81),3*Math.sin(phase*.54))).lerp(new T.Vector3(-502,179,-429),wind).lerp(new T.Vector3(-370,120,-330),snap).lerp(farL,settle);
  const other=farR.clone().lerp(new T.Vector3(-565,132,-722),watch).lerp(new T.Vector3(-595,122,-742),wind).lerp(new T.Vector3(-555,106,-706),snap).lerp(farR,settle);
- poseOpeningArm(v,monster.arms[0],hand,new T.Euler(-.12-.68*wind+1.75*snap-.95*settle,.45-.34*wind+.12*snap,-.24-.30*wind+.74*snap-.24*settle),.13+.65*wind-.71*snap+.13*settle,3);
- poseOpeningArm(v,monster.arms[1],other,new T.Euler(.06+.24*wind-.18*snap,.78,.24+.30*wind-.19*snap),.12+.28*wind-.20*snap,3);
+ hand.lerp(farL,1-battleBlend);other.lerp(farR,1-battleBlend);
+ poseOpeningArm(v,monster.arms[0],hand,new T.Euler((-.12-.68*wind+1.75*snap-.95*settle)*battleBlend,1.05+(.45-.34*wind+.12*snap-1.05)*battleBlend,-.20+(-.04-.30*wind+.74*snap-.24*settle)*battleBlend),.1+(.03+.65*wind-.71*snap+.13*settle)*battleBlend,3);
+ poseOpeningArm(v,monster.arms[1],other,new T.Euler((.06+.24*wind-.18*snap)*battleBlend,.8-.02*battleBlend,.20+(.04+.30*wind-.19*snap)*battleBlend),.1+(.02+.28*wind-.20*snap)*battleBlend,3);
  b.counter.visible=counterAge>=0&&counterAge<2.15;b.counter.position.set(-530,54,-462);b.counter.scale.setScalar(1+Math.max(0,counterAge)*165);b.counter.material.opacity=b.counter.visible?.92*(1-e(counterAge/2.15)):0;
  b.slash.visible=counterAge>=-.3&&counterAge<.9;if(b.slash.visible){openingBone(b.slash,new T.Vector3(-465,112,-409),fieldCenter,2.5);b.slash.material.opacity=.88*(1-e(Math.max(0,counterAge)/.9));}
  let caption;
@@ -9801,7 +9803,7 @@ function updateOpeningCinematic(dt,t){
  giant.position.set(0,0,0);giant.visible=s>=5&&s<34;const rise=e((s-5)/4);
  monster.body.position.set(-640,-110+rise*124,-590);monster.body.rotation.y=Math.atan2(640,ORIGIN_Z+590);monster.body.rotation.z=0;monster.body.rotation.x=0;monster.head.rotation.y=0;monster.head.rotation.x=.08;
  const farL=vec(-575,99,-455),farR=vec(-575,99,-720);
- if(giant.visible){poseOpeningArm(v,left,farL,new T.Euler(0,1.05,-.2),.1,3);poseOpeningArm(v,right,farR,new T.Euler(0,.8,.2),.1,3);animateOpeningNull(v,s+(v.elapsed>=GUARDIAN_BATTLE_START&&v.elapsed<GUARDIAN_BATTLE_START+GUARDIAN_BATTLE_DURATION?(v.elapsed-GUARDIAN_BATTLE_START)*.18:0));}
+ if(giant.visible){const breath=Math.sin(v.elapsed*.65),watch=e((s-5)/4);monster.body.rotation.z=.018*breath*watch;monster.head.rotation.y=.08*Math.sin(v.elapsed*.43)*watch;const l=farL.clone().add(vec(2*breath,4*breath,2*Math.sin(v.elapsed*.4))),r=farR.clone().add(vec(-2*breath,3*breath,-2*Math.sin(v.elapsed*.4)));poseOpeningArm(v,left,l,new T.Euler(.025*breath,1.05,-.2),.1+.03*breath,3);poseOpeningArm(v,right,r,new T.Euler(-.02*breath,.8,.2),.1-.02*breath,3);animateOpeningNull(v,s);}
  if(s<5){
   if(s<2){const q=e(s/2);openingOrbit(v,vec(0,90,-320),-1.04,-.62,850,710,335,260,q,78,40);}
  else if(s<3.4){const q=e((s-2)/1.4),a=auraWildlife.find(a=>a.index===0)||auraWildlife[0];if(a){a.root.visible=true;const p=a.root.position;const heading=a.root.rotation.y;openingOrbit(v,p,heading+2.45,heading+3.85,7.8,5.4,2.7,1.8,q,52,1.0);}else openingCamera(v,100,180,50,0,215,-155,72);}
