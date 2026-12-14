@@ -748,10 +748,14 @@ const baseRollWeights=(()=>{
  // Calibrate aggregate probability, not merely individual labels. Preserve
  // all aura IDs and relative frequency inside each original rarity band.
  const giftIndex=A.findIndex(a=>a[0]===CODE_AURA),initial=weights.reduce((sum,w)=>sum+w,0);
- const bands=[{max:100,mass:.918},{max:500,mass:.060},{max:1000,mass:.016},{max:2000,mass:.004},{max:10000,mass:.0012},{max:30000,mass:.00055},{max:Infinity,mass:.00015}];
+ const bands=[{max:100,mass:.95},{max:500,mass:.046},{max:1000,mass:.0028},{max:2000,mass:.0008},{max:10000,mass:.00025},{max:30000,mass:.0001},{max:Infinity,mass:.00005}];
  const totals=bands.map(()=>0),groups=weights.map(w=>w>0?bands.findIndex(b=>initial/w<b.max):-1);
  for(let i=0;i<weights.length;i++)if(groups[i]>=0)totals[groups[i]]+=weights[i];
  for(let i=0;i<weights.length;i++){const j=groups[i];if(j>=0)weights[i]*=bands[j].mass/totals[j];}
+ // Populate the middle of the rarity curve with recognizable milestones,
+ // funded by Dust, so these do not inflate the total probability budget.
+ const milestones={Flame:140,Storm:420,Venom:850,Astral:2400,Celestial:12000,Void:48000,Eternity:180000,INFINITY:750000};
+ let delta=0;for(const [name,odds] of Object.entries(milestones)){const i=A.findIndex(a=>a[0]===name),w=1/odds;delta+=w-weights[i];weights[i]=w;}weights[0]-=delta;
  weights[giftIndex]=weights.reduce((sum,w)=>sum+w,0)/9999;
  return weights;
 })();
@@ -4261,7 +4265,8 @@ function platformFootprint(x,z,p,margin=.45){
  // Match the stone platform's real top polygon, including the player's
  // foot radius. Octagonal decks use both axis and diagonal edge planes.
  const dx=Math.abs(x-p.x),dz=Math.abs(z-p.z),r=Math.max(0,margin),half=p.w*.5;
- return p.shape==="octagon"?dx<=half+r&&dz<=half+r&&dx+dz<=half*Math.SQRT2+r*Math.SQRT2:dx<=half+r&&dz<=p.d*.5+r;
+ const major=Math.max(dx,dz),minor=Math.min(dx,dz);
+ return p.shape==="octagon"?major*.923879533+minor*.382683432<=half*.923879533+r:dx<=half+r&&dz<=p.d*.5+r;
 }
 function towerLandingSurface(p,x,z,feet,nextFeet,standing){
  if(!platformFootprint(x,z,p,.38))return false;
@@ -9945,17 +9950,65 @@ function architectMark(parent,mat,x,y,z,scale=1){
  const d=mesh(new T.OctahedronGeometry(.25,0),mat,g);d.scale.y=1.7;d.rotation.z=.08;d.castShadow=false;
  const slash=box(.085,1.92,.07,mat,g);slash.rotation.z=-.58;slash.castShadow=false;return g;
 }
+
+// Reusable Chapter V architecture: the intact sanctuary and machine hall
+// share the same footprint and modular geometry as the future ruined level.
+// "ruined" is intentionally supported separately from the opening scene.
+function buildForgottenDepthsHall(parent,{ruined=false,machine=false}={}){
+ const root=new T.Group();parent.add(root);
+ const stone=new T.MeshStandardMaterial({color:0x77716a,map:mats.stone.map,bumpMap:mats.stone.map,bumpScale:.38,roughness:.94});
+ const carved=new T.MeshStandardMaterial({color:0xb3a28a,map:mats.stone.map,roughness:.78}),black=new T.MeshStandardMaterial({color:0x353641,map:mats.stone.map,bumpMap:mats.stone.map,bumpScale:.65,roughness:1});
+ const brass=new T.MeshStandardMaterial({color:0xba9350,roughness:.52,metalness:.42}),blue=new T.MeshBasicMaterial({color:0x84e1e8}),gold=new T.MeshBasicMaterial({color:0xffdc91});
+ const water=new T.MeshStandardMaterial({color:0x2a6676,metalness:.35,roughness:.23});
+ const dry=m=>{m.castShadow=false;m.receiveShadow=false;return m;};
+ const b=(w,h,d,mat,x,y,z,p=root)=>dry(box(w,h,d,mat,p,x,y,z));
+ const c=(rt,rb,h,mat,x,y,z,n=8,p=root)=>dry(cyl(rt,rb,h,mat,p,x,y,z,n));
+ const rock=new T.DodecahedronGeometry(1,0),oct=new T.OctahedronGeometry(1,0),walls=[];
+ // Giant cavern vault with visible layers, mineral veins and stalactites.
+ for(let i=0;i<24;i++){
+  const a=i*Math.PI*2/24,r=80+9*Math.sin(i*2.7),x=Math.sin(a)*r,z=Math.cos(a)*r;
+  const m=dry(mesh(rock,black,root,x,32,z));m.scale.set(22+7*Math.sin(i*1.7),53+(i%5)*4,21+(i%4)*5);m.rotation.set(.15*Math.sin(i),a,.1*Math.cos(i*2));walls.push(m);
+  if(i%2===0){const tip=c(.25,4.5+(i%3),18+(i%5)*3,stone,x*.78,54-(i%3)*4,z*.78,6);tip.rotation.z=Math.PI;}
+  const cluster=new T.Group();root.add(cluster);cluster.position.set(x*.87,3,z*.87);
+  for(let j=0;j<3;j++){const gem=dry(mesh(oct,j===0?blue:gold,cluster,(j-1)*2,4+j*1.7,(j%2)*1.7));gem.scale.set(1.1+j*.35,4.2+j,1.1+j*.28);gem.rotation.z=(j-1)*.18;}
+ }
+ for(let i=0;i<13;i++){const a=i*2.399963,r=14+i*4.5,m=dry(mesh(rock,black,root,Math.sin(a)*r,63+(i%3)*4,Math.cos(a)*r));m.scale.set(25,13+(i%4)*3,24);m.rotation.y=a;}
+ // Floor mosaic and radial ceremonial corridors. A repeating stone atlas
+ // adds real texture; broad gold inlays remain legible from the wide shots.
+ c(76,78,2.2,stone,0,-2.0,0,48);
+ const floorRing=dry(torus(29,.16,brass,root,0,.035,0));const floorRing2=dry(torus(32,.13,brass,root,0,.045,0));
+ for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.sin(a)*39,z=Math.cos(a)*39;const tile=b(3.8,.13,17.2,i%2?carved:stone,x,.06,z);tile.rotation.y=a;
+  const seal=dry(mesh(oct,brass,root,Math.sin(a)*33,.22,Math.cos(a)*33));seal.scale.set(1.1,.16,1.1);seal.rotation.y=a;}
+ // Ancient bridge approaches and blue canals beneath them.
+ for(const side of [-1,1]){
+  b(13,.25,44,water,side*57,-.7,-3);b(7,.6,25,carved,side*53,.18,18);
+  for(let i=0;i<7;i++){const z=-26+i*8;for(const dx of [-1,1]){c(.26,.42,2.6,brass,side*53+dx*4.1,1.6,z,6);dry(mesh(oct,gold,root,side*53+dx*4.1,3.3,z)).scale.set(.32,.8,.32);}}
+ }
+ // Tall ribbed pillars, broad pointed arches and a gallery of old carvings.
+ for(let i=0;i<8;i++){const a=i*Math.PI/4+.20,x=Math.sin(a)*44,z=Math.cos(a)*44,p=new T.Group();root.add(p);p.position.set(x,0,z);p.rotation.y=a;
+  c(3.1,4.0,2.4,carved,0,1.2,0,8,p);c(2.1,2.6,24,stone,0,14,0,8,p);c(3.4,2.3,2.2,carved,0,27,0,8,p);
+  for(const side of [-1,1]){b(.55,22,.65,brass,side*1.56,14,1.64,p);b(1,2.5,1,carved,side*1.7,26,1.4,p);}
+  const arch=dry(mesh(new T.TorusGeometry(11,.95,6,36,Math.PI),carved,p,0,28,0));arch.rotation.z=0;
+  const glyph=architectMark(p,brass,0,19,2.35,1.15);glyph.rotation.z=i%2*.08;
+ }
+ for(let i=0;i<10;i++){const x=-34+i*7.5,z=-54;b(5.8,12,2.2,black,x,6,z);b(5.2,.75,2.8,brass,x,12.4,z);const gem=dry(mesh(oct,i%2?gold:blue,root,x,9,z+1.5));gem.scale.set(.85,2,.3);}
+ // Three grand machine conduits run to the central floor from the walls.
+ if(machine)for(let i=0;i<3;i++){const a=i*Math.PI*2/3+.4,pipe=b(1.1,1.1,36,brass,Math.sin(a)*36,1.2,Math.cos(a)*36);pipe.rotation.y=a;const glow=b(.20,.12,34,blue,Math.sin(a)*36,1.83,Math.cos(a)*36);glow.rotation.y=a;const cog=dry(torus(4.2,.40,brass,root,Math.sin(a)*45,6.8,Math.cos(a)*45));cog.rotation.set(0,a,0);}
+ if(ruined){for(let i=0;i<35;i++){const a=i*2.39996,r=33+(i%9)*3,m=dry(mesh(rock,stone,root,Math.sin(a)*r,1.2,Math.cos(a)*r));m.scale.set(1.5+i%3,1.1+i%4,2+i%3);m.rotation.set(i*.23,i*.73,i*.12);}}
+ const lamps=[];for(let i=0;i<5;i++){const a=i*Math.PI*2/5,light=new T.PointLight(i%2?0x92e1ff:0xffcb80,1.6,65,1.45);light.position.set(Math.sin(a)*31,15,Math.cos(a)*31);root.add(light);lamps.push(light);}
+ return {root,lamps};
+}
 function buildOpeningMemory(){
  // Independent, non-playable cinematic scene so underground shots never
  // reveal the underside of the actual map or interfere with world collisions.
  const world=new T.Scene();world.background=new T.Color(0x0c111d);world.fog=new T.FogExp2(0x101828,.008);
  const ambient=new T.HemisphereLight(0xc9d5ff,0x443627,1.1);world.add(ambient);
  const key=new T.DirectionalLight(0xffe2bb,1.55);key.position.set(-70,110,85);world.add(key);
- const stone=new T.MeshStandardMaterial({color:0x484b60,roughness:.92,flatShading:true}),dark=new T.MeshStandardMaterial({color:0x242a3d,roughness:.93}),gold=new T.MeshStandardMaterial({color:0x9e8256,roughness:.57,metalness:.32}),white=new T.MeshBasicMaterial({color:0xffe8b5}),light=new T.MeshBasicMaterial({color:0xbca8ff}),red=new T.MeshBasicMaterial({color:0xd43951});
+ const stone=new T.MeshStandardMaterial({color:0x88827d,map:mats.stone.map,bumpMap:mats.stone.map,bumpScale:.40,roughness:.92,flatShading:true}),dark=new T.MeshStandardMaterial({color:0x383948,map:mats.stone.map,roughness:.93}),gold=new T.MeshStandardMaterial({color:0xc7a468,roughness:.57,metalness:.32}),white=new T.MeshBasicMaterial({color:0xffe8b5}),light=new T.MeshBasicMaterial({color:0xbca8ff}),red=new T.MeshBasicMaterial({color:0xd43951});
  const make=(geo,mat,p,x,y,z,sx=1,sy=1,sz=1)=>{const m=mesh(geo,mat,p,x,y,z);m.scale.set(sx,sy,sz);m.castShadow=false;m.receiveShadow=false;return m;};
  const oct=new T.OctahedronGeometry(1,0),rock=new T.DodecahedronGeometry(1,0);
- const court=new T.Group();world.add(court);
- make(new T.CylinderGeometry(64,65,3,48),dark,court,0,-1.5,0);
+ const court=new T.Group();world.add(court);const templeHall=buildForgottenDepthsHall(court);
+ make(new T.CylinderGeometry(26,28,.35,32),stone,court,0,-.26,0);
  for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.sin(a)*50,z=Math.cos(a)*50;make(new T.CylinderGeometry(2.3,3,30,8),stone,court,x,15,z);make(new T.BoxGeometry(7,2.3,7),gold,court,x,30,z);make(new T.CylinderGeometry(3.5,4.1,2,8),stone,court,x,1,z);}
  const circle=make(new T.TorusGeometry(39,.12,5,96),gold,court,0,.12,0);circle.rotation.x=Math.PI/2;
  make(new T.CylinderGeometry(11,14,3,12),stone,court,0,1.5,0);make(new T.CylinderGeometry(6.5,9,1.3,12),gold,court,0,3.65,0);
@@ -9969,8 +10022,8 @@ function buildOpeningMemory(){
  // Six old wardens' seats around the shared light; the seventh seat stands
  // apart. Their significance is learned in the buried Grand Temple.
  const seats=[];for(let i=0;i<6;i++){const a=i*Math.PI/3+.55,x=Math.sin(a)*25,z=Math.cos(a)*25,spec=ANCIENT_GUARDIANS[i];const p=new T.Group();court.add(p);p.position.set(x,0,z);p.rotation.y=Math.atan2(-x,-z);make(new T.BoxGeometry(6,2.5,6),stone,p,0,1.25,0);make(new T.BoxGeometry(4,7,1.8),stone,p,0,5,-1.3);const gem=make(oct,new T.MeshBasicMaterial({color:spec.aura}),p,0,8.6,-1.25,1.05,1.65,1.05);seats.push(gem);}
- const engine=new T.Group();world.add(engine);engine.position.set(170,0,0);engine.visible=false;
- make(new T.BoxGeometry(102,3,86),dark,engine,0,-1.5,0);
+ const engine=new T.Group();world.add(engine);engine.position.set(170,0,0);engine.visible=false;const machineHall=buildForgottenDepthsHall(engine,{machine:true});
+ make(new T.CylinderGeometry(26,28,.5,32),dark,engine,0,-.2,0);
  for(let i=0;i<12;i++){const side=i%2?1:-1,z=-34+Math.floor(i/2)*13.6;make(rock,stone,engine,side*44,20,z,7,23,8);}
  make(new T.CylinderGeometry(15,17,3,12),stone,engine,0,1.5,0);make(new T.CylinderGeometry(11,14,4,12),gold,engine,0,4,0);
  const engineRings=[];for(let i=0;i<3;i++){const m=make(new T.TorusGeometry(8+i*2.5,.42,8,56),i===1?gold:light,engine,0,16,0);engineRings.push(m);}
@@ -9983,11 +10036,11 @@ function buildOpeningMemory(){
  for(const x of [-16,16])make(new T.BoxGeometry(1.2,10,.9),gold,mural,x,-5,1.5);make(new T.ConeGeometry(1.9,12,5),white,mural,0,-5,1.5);
  const muralMark=architectMark(mural,gold,0,7.5,1.7,1.25);
  const motes=new T.InstancedMesh(oct,new T.MeshBasicMaterial({color:0xe2cbff,transparent:true,opacity:.67,depthWrite:false}),70);motes.frustumCulled=false;world.add(motes);
- return {world,court,engine,crystal,crystalGlow,founder,founderSigil,arms,seats,engineRings,engineCore,muralMark,motes,dummy:new T.Object3D()};
+ return {world,court,engine,crystal,crystalGlow,founder,founderSigil,arms,seats,engineRings,engineCore,muralMark,motes,templeHall,machineHall,dummy:new T.Object3D()};
 }
 function updateOpeningMemory(v,t){
  const m=v.memory,age=v.elapsed+OPENING_PRELUDE_SECONDS,e=natureEase,engineShot=age>=8&&age<14;
- m.court.visible=!engineShot;m.engine.visible=engineShot;
+ m.court.visible=!engineShot;m.engine.visible=engineShot;for(const l of m.templeHall.lamps)l.visible=!engineShot;for(const l of m.machineHall.lamps)l.visible=engineShot;
  const lift=e(age/4),withdraw=e((age-14)/4);
  m.crystal.position.y=9+lift*3;m.crystal.rotation.y=age*.25;m.crystalGlow.position.copy(m.crystal.position);m.crystalGlow.rotation.y=-age*.17;
  m.founder.rotation.y=.12*withdraw;m.founderSigil.rotation.z=.06*Math.sin(age*.6);
@@ -9997,8 +10050,8 @@ function updateOpeningMemory(v,t){
  for(let i=0;i<m.motes.count;i++){const u=(i/m.motes.count+age*.06)%1,a=i*2.399963+age*.36,r=engineShot?9+u*13:5+u*32;m.dummy.position.set((engineShot?170:0)+Math.cos(a)*r,3+u*31,Math.sin(a)*r);m.dummy.scale.setScalar(.14+i%4*.075);m.dummy.rotation.set(age*.5,i,0);m.dummy.updateMatrix();m.motes.setMatrixAt(i,m.dummy.matrix);}m.motes.instanceMatrix.needsUpdate=true;
  let caption,focus,pos;
  if(age<4.8){const q=e(age/4.8);caption="Long before the Fracture, a single light united the world.";focus=new T.Vector3(0,9,1);pos=new T.Vector3(22-10*q,15+3*q,39-12*q);}
- else if(age<8){const q=e((age-4.8)/3.2);caption="Its power belonged to every living thing.";focus=new T.Vector3(0,7,0);pos=new T.Vector3(48-6*q,30+10*q,41-12*q);}
- else if(engineShot){const q=e((age-8)/6);caption="The oldest builders learned to turn that light into wonders.";focus=new T.Vector3(170,13,-13*q);pos=new T.Vector3(204-11*q,25+3*q,45-12*q);}
+ else if(age<8){const q=e((age-4.8)/3.2);caption="Its power belonged to every living thing.";focus=new T.Vector3(0,7,0);pos=new T.Vector3(55-9*q,26+8*q,52-7*q);}
+ else if(engineShot){const q=e((age-8)/6);caption="The oldest builders learned to turn that light into wonders.";focus=new T.Vector3(170,13,-13*q);pos=new T.Vector3(212-16*q,25+8*q,53-15*q);}
  else{const q=e((age-14)/5);caption="But not everyone believed its power should be shared.";focus=new T.Vector3(0,7,10);pos=new T.Vector3(9-5*q,12+q*2,26-6*q);}
  camera.position.copy(pos);camera.lookAt(focus);camera.fov=57;camera.updateProjectionMatrix();
  $("openingFade").style.opacity=String(Math.max(1-e(age/.7),e((age-18.25)/.75)));
