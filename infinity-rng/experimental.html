@@ -9681,9 +9681,9 @@ function animateOpeningInfinity(v,s){
  v.infinityPrison.visible=capture>.025&&fade>.001;v.infinityPrison.scale.setScalar(.55+.55*capture);v.infinityChains.forEach((m,i)=>{m.rotation.set(s*.65+i*.71,s*.47+i*.94,i*.53);m.material.opacity=capture*fade*.8;});
  v.theftTethers.forEach((m,i)=>{m.visible=s>=13.85&&s<16.3;const a=i*2.39996,from=new T.Vector3(-550,240+Math.sin(a)*24,-530+Math.cos(a)*35),to=g.position.clone().add(new T.Vector3(Math.cos(a)*65*(1-capture),Math.sin(a)*44*(1-capture),0));if(m.visible)openingBone(m,from,to,.55);m.material.opacity=.72*(1-steal);});
  v.theftTrail.visible=s>16.1&&s<19.9;if(v.theftTrail.visible){for(let i=0;i<v.theftTrail.count;i++){const q=Math.max(0,steal-i*.004),p=path.getPoint(q),a=i*2.39996+s*2,rad=5+(i%7)*2;v.dummy.position.copy(p).add(new T.Vector3(Math.cos(a)*rad,Math.sin(a)*rad,Math.sin(a)*rad));v.dummy.scale.setScalar((2.6-i*.025)*fade+.01);v.dummy.rotation.set(a,s,a);v.dummy.updateMatrix();v.theftTrail.setMatrixAt(i,v.dummy.matrix);}v.theftTrail.instanceMatrix.needsUpdate=true;}
- g.scale.setScalar(1-.69*capture);g.visible=fade>.001;g.rotation.y=Math.sin(s*.24)*.045+steal*1.4;g.rotation.z=Math.sin(s*.4)*.018+steal*.3;
+ const resistance=capture*(1-capture);g.scale.setScalar(1-.69*capture+.10*Math.sin(s*24)*resistance);g.visible=fade>.001;g.rotation.y=Math.sin(s*.24)*.045+steal*1.4+resistance*Math.sin(s*18)*.32;g.rotation.z=Math.sin(s*.4)*.018+steal*.3+resistance*Math.cos(s*20)*.23;
  v.infinityGlow.material.color.setHex(capture>.08?0xff345b:0xac89ff);
- v.infinityCore.material.color.setHex(capture>.08?0xffb9d1:0xf5e5ff);
+ v.infinityCore.material.color.setHex(capture>.08&&Math.sin(s*15)>.1?0xffb9d1:0xf5e5ff);
  v.infinityGlow.material.opacity=(.40+.09*Math.sin(s*2.1))*fade;v.infinityCore.material.opacity=.98*fade;
  for(let i=0;i<v.feedCurrents.length;i++)animateOpeningCurrent(v,v.feedCurrents[i],s,loss,.31,i*.13);
  for(let i=0;i<v.realmCurrents.length;i++)animateOpeningCurrent(v,v.realmCurrents[i],s,loss,.24+(i%3)*.04,i*.083);
@@ -10208,6 +10208,13 @@ function beginOpeningCinematic(){
  v.gripRays=new T.Group();root.add(v.gripRays);v.gripRays.visible=false;
  for(let i=0;i<24;i++){const ray=mesh(new T.ConeGeometry(.4,1,5,1,true),energy(i%3===0?0xffffff:0xc9a3ff,0),v.gripRays);ray.castShadow=false;ray.userData.dir=new T.Vector3(Math.sin(i*2.39996),Math.cos(i*1.53)*.55,Math.cos(i*2.39996)).normalize();}
  v.gripLight=new T.PointLight(0xe7c5ff,0,70,1.6);root.add(v.gripLight);
+ v.coreCracks=new T.Group();root.add(v.coreCracks);v.coreCracks.visible=false;
+ for(let i=0;i<9;i++){const a=i*2.399963,pts=[];for(let j=0;j<8;j++){const u=j/7,r=2.0+4.1*Math.sin(u*Math.PI);pts.push(new T.Vector3(Math.cos(a+Math.sin(j*3+i)*.14)*r,-10+u*20,Math.sin(a+Math.cos(j*3+i)*.14)*r));}const m=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),22,.13,5,false),energy(i%2?0xff93ae:0xfff0c4,.95),v.coreCracks);m.castShadow=false;}
+ v.fracturePulse=[];for(let i=0;i<4;i++){const m=torus(1,.045,energy(i%2?0xb4a7ff:0xffe6cd,0),root,0,spawnHub.topY+1,ORIGIN_Z-6);m.castShadow=false;m.visible=false;v.fracturePulse.push(m);}
+ v.fractureEmbers=new T.InstancedMesh(new T.OctahedronGeometry(1,0),energy(0xeac3ff,.9),120);v.fractureEmbers.frustumCulled=false;v.fractureEmbers.visible=false;root.add(v.fractureEmbers);
+ v.escapedLight=mesh(new T.SphereGeometry(1,16,12),energy(0xe0c9ff,.95),root);v.escapedLight.castShadow=false;v.escapedLight.visible=false;
+ v.escapedHalo=mesh(new T.SphereGeometry(1,16,12),energy(0x9bc4ff,.20),root);v.escapedHalo.castShadow=false;v.escapedHalo.visible=false;
+ v.escapeMotes=new T.InstancedMesh(new T.OctahedronGeometry(1,0),energy(0xf4e9ff,.82),32);v.escapeMotes.frustumCulled=false;v.escapeMotes.visible=false;root.add(v.escapeMotes);
  v.forceLines=v.fragments.map(f=>{const m=mesh(new T.CylinderGeometry(.10,.22,1,6,1,true),energy(0xff284c,0),root);m.visible=false;m.castShadow=false;return m;});
  v.shardTrails=v.fragments.map(f=>{const group=new T.Group();root.add(group);group.visible=false;for(let i=0;i<12;i++){const m=mesh(crystalGeo,energy(i<3?f.color:0xff2149,0),group);m.castShadow=false;}return group;});
  v.groundWaves=v.fragments.map(f=>{const m=torus(1,.09,energy(f.color,0),root,f.t.site.x,ground(f.t.site.x,f.t.site.z)+.7,f.t.site.z);m.castShadow=false;return m;});
@@ -10248,8 +10255,13 @@ function updateOpeningCinematic(dt,t){
  // Clear cinematic air and a brighter fill preserve silhouettes without washing out the action.
  sun.intensity=Math.max(.64,sun.intensity)*(1-shadow*.28);hemisphere.intensity=Math.max(.53,hemisphere.intensity)*(1-shadow*.12);ambient.intensity=Math.max(.19,ambient.intensity);renderer.toneMappingExposure=1.02-shadow*.07;
  if(scene.fog&&v.fogColor){scene.fog.color.copy(v.fogColor).lerp(new T.Color(0x414052),shadow*.22);scene.fog.density=.00019+shadow*.000035;}
- $("openingFade").style.opacity=String(s<.6?1-e(s/.6):0);
- const story=s<3.4?"The Origin Crystal powered the Infinity and gave life to every creature.":s<5?"From the Infinity, aura flowed into every corner of the world.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"With the rulers sealed in stone, he reached for the Origin Crystal.":s<15.8?"The Origin Crystal broke. Its light was torn from the sky.":s<18.5?"The Null stole the Infinity itself.":s<20.08?"The six pieces of the Origin Crystal remained.":s<24?"With a flick of his hands, he hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<29.8?"The curse reached the living creatures.":s<31.5?"The Heart of nature was drawn into a forgotten sanctuary.":s<33.5?"The creatures followed its stolen light. The Hollow sealed them inside.":s<38.5?"A small spark of the Origin survived.":s<45?"A trace of the Infinity escaped its captor and found a traveler.":"You carry its residual aura, not the Infinity itself. Restore the Origin to strengthen it.";
+ const flashAge=s-13.9,flash=flashAge>=0&&flashAge<.42?(1-e(flashAge/.42))*(hudPrefs.reduced?.12:.48):0;
+ $("openingFade").style.background=flash>0?"#fff0dc":"#080911";$("openingFade").style.opacity=String(flash>0?flash:s<.6?1-e(s/.6):0);
+ const drain=e((s-13.9)/2.8);terrainMat.color.copy(v.terrainTint).lerp(new T.Color(0x817a89),drain*.48);
+ for(let i=0;i<v.fracturePulse.length;i++){const m=v.fracturePulse[i],age=s-13.9-i*.18;m.visible=age>=0&&age<2.8;if(m.visible){m.scale.setScalar(2+age*(98+i*18));m.material.opacity=.63*(1-e(age/2.8));}}
+ v.fractureEmbers.visible=flashAge>=0&&flashAge<2.6;if(v.fractureEmbers.visible){for(let i=0;i<v.fractureEmbers.count;i++){const a=i*2.39996,vel=15+i%9*7,p=flashAge;v.dummy.position.set(Math.cos(a)*p*vel,v.corePoint.y+Math.sin(a*3)*p*20+p*27-p*p*11,v.corePoint.z+Math.sin(a)*p*vel);v.dummy.scale.setScalar((.4+i%4*.35)*(1-e(p/2.6))+.001);v.dummy.rotation.set(a,t,a*.7);v.dummy.updateMatrix();v.fractureEmbers.setMatrixAt(i,v.dummy.matrix);}v.fractureEmbers.instanceMatrix.needsUpdate=true;}
+ v.coreCracks.visible=s>=11.15&&s<13.9;v.coreCracks.position.copy(v.corePoint);v.coreCracks.scale.setScalar(.65+.35*e((s-11.15)/2.75));v.coreCracks.children.forEach((m,i)=>{m.visible=s>11.15+i*.22;m.material.opacity=.35+.65*e((s-11.15-i*.22)/.55);});
+ const story=s<2?"The Origin Crystal fed its light into the Infinity above.":s<3.4?"The Infinity carried that light to every living creature.":s<5?"That living energy was called aura.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"With the rulers sealed in stone, he reached for the Origin Crystal.":s<15.8?"The Origin Crystal broke. Its light was torn from the sky.":s<18.5?"The Null stole the Infinity itself.":s<20.08?"The six pieces of the Origin Crystal remained.":s<24?"With a flick of his hands, he hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<29.8?"The curse reached the living creatures.":s<31.5?"The Heart of nature was drawn into a forgotten sanctuary.":s<33.5?"The creatures followed its stolen light. The Hollow sealed them inside.":s<38.5?"A small spark of the Origin survived.":s<45?"A trace of the stolen Infinity escaped its captor and found a traveler.":"You carry its residual aura. Recover the six crystal shards and restore the Origin.";
  if(v.caption!==story){v.caption=story;$("openingCaption").textContent=story;}
  updateAuraWildlife(t,v,s);v.curseAnimals.visible=false;
  const core=v.corePoint,monster=v.monster,giant=v.nullRoot,base=spawnHub.topY;
@@ -10260,9 +10272,9 @@ function updateOpeningCinematic(dt,t){
  const farL=vec(-575,99,-455),farR=vec(-575,99,-720);
  if(giant.visible){const breath=Math.sin(v.elapsed*.65),watch=e((s-5)/4);monster.body.rotation.z=.018*breath*watch;monster.head.rotation.y=.08*Math.sin(v.elapsed*.43)*watch;const l=farL.clone().add(vec(2*breath,4*breath,2*Math.sin(v.elapsed*.4))),r=farR.clone().add(vec(-2*breath,3*breath,-2*Math.sin(v.elapsed*.4)));poseOpeningArm(v,left,l,new T.Euler(.025*breath,1.05,-.2),.1+.03*breath,3);poseOpeningArm(v,right,r,new T.Euler(-.02*breath,.8,.2),.1-.02*breath,3);animateOpeningNull(v,s);}
  if(s<5){
-  if(s<2){const q=e(s/2);openingOrbit(v,vec(0,90,-320),-1.04,-.62,520,440,210,170,q,63,40);}
+  if(s<2){const q=e(s/2);openingOrbit(v,vec(0,122,-412),1.42,1.12,420,360,125,105,q,61,5);}
  else if(s<3.4){const q=e((s-2)/1.4),a=auraWildlife.find(a=>a.index===0)||auraWildlife[0];if(a){a.root.visible=true;const p=a.root.position;const heading=a.root.rotation.y;openingOrbit(v,p,heading+2.45,heading+3.85,7.8,5.4,2.7,1.8,q,52,1.0);}else openingCamera(v,100,180,50,0,215,-155,72);}
- else{const q=e((s-3.4)/1.6);openingOrbit(v,vec(0,125,-340),1.62,1.15,360,310,95,110,q,61,5);}
+ else{const q=e((s-3.4)/1.6);const a=v.fragments.find(f=>f.t.site.id==='forest')||v.fragments[0],site=a.t.site;openingOrbit(v,vec(site.x,ground(site.x,site.z)+20,site.z),.7,1.05,155,115,55,45,q,58,6);}
  }else if(s<9.5){
   // Cut directly to the ridge, not a distant view from the Origin.
    // A high foreground ridge masks the lower torso; the face fills the shot.
@@ -10307,7 +10319,7 @@ function updateOpeningCinematic(dt,t){
   if(s>=20.77&&!v.flickSound2){v.flickSound2=true;gameSound("originBoom");}
   if(s>=24&&!v.raiseSound){v.raiseSound=true;gameSound("originBoom");}
   // Side angle frames the Origin, both hands, and the shards' outbound direction.
-  if(s<18.5){const q=e((s-15.8)/2.7),focus=v.infinity.position.clone();openingOrbit(v,focus,.55,.22,145,118,25,38,q,54);}else if(s<19.9){const q=e((s-18.5)/1.4);openingOrbit(v,v.infinity.position.clone(),-1.05,-.8,250,340,50,85,q,59);}else if(s<20.92){const q=e((s-18.5)/2.42);openingOrbit(v,vec(-105,110,-590),1.46,1.14,235,250,65,87,q,54);}
+  if(s<18.5){const q=e((s-15.8)/2.7),focus=v.infinity.position.clone();openingOrbit(v,focus,.55,.22,155,110,25,38,q,49);}else if(s<19.9){const q=e((s-18.5)/1.4);openingOrbit(v,v.infinity.position.clone(),-1.35,-1.15,190,255,45,65,q,51);}else if(s<20.92){const q=e((s-18.5)/2.42);openingOrbit(v,vec(-105,110,-590),1.46,1.14,235,250,65,87,q,54);}
   else if(s<23.7){const f=v.fragments.find(f=>f.t.site.id==="forest")||v.fragments[0],site=f.t.site,gy=ground(site.x,site.z),q=e((s-20.92)/2.78),focus=f.m.visible?f.m.position.clone():vec(site.x,gy+5,site.z);openingOrbit(v,focus,2.2,1.62,135,85,36,20,q,56);}
   else {const q=e((s-23.7)/5.1);const f=v.fragments[Math.min(v.fragments.length-1,Math.floor(q*v.fragments.length))],site=f.t.site;openingOrbit(v,vec(site.x,ground(site.x,site.z)+site.towerHeight*.35,site.z),.8,.4,155,135,65,90,q,62);}
  }else if(s<33.5){
@@ -10318,7 +10330,7 @@ function updateOpeningCinematic(dt,t){
    v.hollowShade.visible=p>.05&&seal<.99;v.hollowShade.position.set(h.x,h.y+32,h.z+9);v.hollowShade.scale.setScalar((.6+.68*p)*(1-seal*.75));
    h.root.visible=true;h.root.position.y=h.y-18*(1-p);h.vines.visible=true;h.vines.scale.setScalar(Math.max(.01,p));
    v.heart.visible=s>=29.7&&capture<.995;v.heart.position.set(h.x+24*(1-capture),h.y+32*(1-capture)+7,h.z-49*(1-capture)-4);v.heart.scale.setScalar(3.2*(1-.65*capture));v.heart.rotation.y=s*2.2;
-   v.curse.visible=true;v.curse.position.set(h.x,h.y+1,h.z-13);for(let i=0;i<v.curse.children.length;i++){const m=v.curse.children[i];m.scale.setScalar(1+p*(19+i*8));m.material.opacity=.65*(1-seal);}
+   v.curse.visible=true;v.curse.position.set(h.x,h.y+1,h.z-13);v.ambient.position.set(h.x,h.y+19,h.z);v.ambient.intensity=p*7*(1-seal);for(let i=0;i<v.curse.children.length;i++){const m=v.curse.children[i];m.scale.setScalar(1+p*(19+i*8));m.material.opacity=.65*(1-seal);}
    for(let i=0;i<v.hollowTendrils.length;i++){const m=v.hollowTendrils[i],a=i*2.39996,reach=e((s-29.8-i*.055)/.8),source=vec(h.x+Math.cos(a)*5,h.y+9+i*.7,h.z-6),dest=vec(h.x+Math.cos(a)*(55-34*capture),h.y+8+Math.sin(a)*4,h.z-28-Math.abs(Math.sin(a))*42*(1-capture));m.visible=reach>0&&seal<.99;openingBone(m,source,source.clone().lerp(dest,reach),.8+Math.sin(s*11+i)*.25);m.material.opacity=.75*reach*(1-seal);}
    setHollowDoor(p*(1-seal));
    if(s<29.8&&auraWildlife.length){const a=auraWildlife.find(a=>a.index===0)||auraWildlife[0],pos=a.root.position,q=e((s-28.8));openingOrbit(v,pos,2.5,3.15,8,5.1,3,1.8,q,51,1.0);}
@@ -10341,20 +10353,30 @@ function updateOpeningCinematic(dt,t){
  }else{
   // Long glider descent behind the selected player, with the ruined world in front.
   v.beam.visible=false;v.spark.visible=false;v.sparkLight.intensity=0;player.visible=true;
-  const a=clamp((s-38.5)/10.5),q=1-Math.pow(1-a,1.28),target=v.playerPos,alt=145*(1-q),z=target.z-95*(1-q);
+  const a=clamp((s-38.5)/10.5),q=1-Math.pow(1-a,1.28),target=v.playerPos,alt=145*(1-q),z=target.z-95*(1-q);v.ambient.intensity=0;
   player.position.set(target.x+Math.sin(a*Math.PI)*6,target.y+alt,z);player.rotation.set(-.13*(1-a),Math.PI,Math.sin(a*5)*.07*(1-a));
   glideWings.visible=a<.94;glideWings.rotation.x=-.15+Math.sin(s*2.2)*.04;for(const w of glideWingHinges){w.hinge.rotation.z=w.side*(-.1+Math.sin(s*2.1+w.side)*.05);w.hinge.rotation.x=.10;}
   animatePlayerAura(t,dt,false,a>=.98,a<.94);
-  const absorb=e((a-.23)/.63);v.infinityRemnants.visible=a<.94;
-  for(let i=0;i<v.infinityRemnants.count;i++){const delay=(i%12)*.012,p=e((a-.12-delay)/.69),theta=i*2.399963+s*.52,r=(14+i%9*5)*(1-p),offY=(9+i%7*4)*(1-p);v.dummy.position.set(player.position.x+Math.cos(theta)*r,player.position.y+1.7+offY+Math.sin(theta*2)*r*.2,player.position.z+Math.sin(theta)*r);v.dummy.rotation.set(theta,s,theta*.6);v.dummy.scale.setScalar((.38+(i%5)*.12)*(1-p)+.001);v.dummy.updateMatrix();v.infinityRemnants.setMatrixAt(i,v.dummy.matrix);}v.infinityRemnants.instanceMatrix.needsUpdate=true;
+  const absorb=e((a-.38)/.45);v.infinityRemnants.visible=a>.30&&a<.94;
+  for(let i=0;i<v.infinityRemnants.count;i++){const delay=(i%12)*.009,p=e((a-.32-delay)/.48),theta=i*2.399963+s*.52,r=(14+i%9*5)*(1-p),offY=(9+i%7*4)*(1-p);v.dummy.position.set(player.position.x+Math.cos(theta)*r,player.position.y+1.7+offY+Math.sin(theta*2)*r*.2,player.position.z+Math.sin(theta)*r);v.dummy.rotation.set(theta,s,theta*.6);v.dummy.scale.setScalar((.38+(i%5)*.12)*(1-p)+.001);v.dummy.updateMatrix();v.infinityRemnants.setMatrixAt(i,v.dummy.matrix);}v.infinityRemnants.instanceMatrix.needsUpdate=true;
   v.playerHalo.visible=a>.15&&a<.92;v.playerHalo.position.copy(player.position);v.playerHalo.position.y+=1.8;v.playerHalo.rotation.set(Math.PI/2,0,s*.8);v.playerHalo.scale.setScalar(.7+2.8*absorb);v.playerHalo.material.opacity=.76*Math.sin(Math.PI*absorb);
   if(a>.72&&!v.absorbSound){v.absorbSound=true;gameSound("transcendent");}
-  const blend=e((a-.78)/.22),r=15+14*(1-a);
-  const sweep=(1-blend)*Math.sin(a*Math.PI)*.72,camR=r*(1-blend)+v.distance*blend;
-  openingCamera(v,player.position.x+Math.sin(sweep)*camR,player.position.y+8-3*blend+Math.sin(a*Math.PI)*2,player.position.z-Math.cos(sweep)*camR,player.position.x,player.position.y+3-blend,player.position.z+24*(1-blend),67-9*blend);
+  const blend=e((a-.88)/.12),r=7.5+10*(1-a);
+  if(a<.31){const q=e(a/.31);openingCamera(v,player.position.x+18-8*q,player.position.y+7,player.position.z-15,player.position.x,player.position.y+2,player.position.z,52);}
+  else if(a<.87){const q=e((a-.31)/.56),angle=-.9+q*2.6;openingOrbit(v,player.position.clone().add(vec(0,1.7,0)),angle,angle,r,r,3.4,3.4,0,49);}
+  else{const sweep=(1-blend)*.45,camR=r*(1-blend)+v.distance*blend;openingCamera(v,player.position.x+Math.sin(sweep)*camR,player.position.y+5-2*blend,player.position.z-Math.cos(sweep)*camR,player.position.x,player.position.y+2,player.position.z+5*(1-blend),56);}
   if(a>=.94&&!v.landingSound){v.landingSound=true;gameSound("discovery");}
  }
  updateOpeningGuardians(v,s,t);
+ // Same remnant, first escaping the captive Infinity, then entering the traveler.
+ const escaping=s>=17.9&&s<19.9,arriving=s>=38.5&&s<46.9;
+ v.escapedLight.visible=v.escapedHalo.visible=v.escapeMotes.visible=escaping||arriving;
+ if(escaping||arriving){
+  if(escaping){const u=e((s-17.9)/2),source=v.infinity.position;v.escapedLight.position.set(source.x-20-u*105,source.y+7+u*48,source.z+14+u*75);}
+  else{const a=clamp((s-38.5)/10.5),u=e((a-.06)/.55),p=player.position;v.escapedLight.position.set(p.x+Math.cos(u*Math.PI*.8)*28*(1-u),p.y+1.7+18*(1-u),p.z-36*(1-u));}
+  const p=v.escapedLight.position,scale=escaping?2.4:Math.max(.12,1.1*(1-e((s-44.1)/2.8)));v.escapedLight.scale.setScalar(scale);v.escapedHalo.position.copy(p);v.escapedHalo.scale.setScalar(scale*(3+.6*Math.sin(t*5)));
+  for(let i=0;i<v.escapeMotes.count;i++){const a=i*2.39996+t*.8,rad=scale*(1+i%6*.35);v.dummy.position.set(p.x+Math.cos(a)*rad,p.y+Math.sin(a)*rad,p.z+(i%7-3)*scale);v.dummy.scale.setScalar(scale*(.12+i%3*.07));v.dummy.rotation.set(t,a,t*.7);v.dummy.updateMatrix();v.escapeMotes.setMatrixAt(i,v.dummy.matrix);}v.escapeMotes.instanceMatrix.needsUpdate=true;
+ }
  if(s>=5&&s<9.5&&v.elapsed<GUARDIAN_BATTLE_START)renderOpeningRidge(v,s,t);else renderer.render(scene,camera);
  if(v.elapsed>=OPENING_DURATION)finishOpeningCinematic();
 }
