@@ -2098,7 +2098,7 @@ function buildMountainHorizon(){
    const peak=Math.pow(Math.max(0,.5+.5*Math.sin(along*.028+side*2.4+layer*3.1)),2.3);const valley=.35+.65*Math.pow(.5+.5*Math.sin(along*.009+side*2.3+layer*1.8),.68);
    const beachGap=side===1&&along>160&&along<555;
     const nullGap=side===3&&along< -320;
-    const height=((layer===0?72:layer===1?132:205)*Math.max(.21,wave*valley)+peak*(35+layer*28))*(nullGap?.40:1);
+    const height=((layer===0?72:layer===1?132:205)*Math.max(.21,wave*valley)+peak*(35+layer*28))*(nullGap?(layer===0?.85:.40):1);
    const groundBase=mainlandGround(...locate(side,edge-4,Math.max(-edge+1,Math.min(edge-1,along))));
    for(let j=0;j<=rows;j++){
     const t=j/rows,curvature=26*Math.sin(along*.011+side*1.8)+19*Math.cos(along*.024+layer),at=start+t*depth+curvature;
@@ -2150,6 +2150,21 @@ function buildMountainHorizon(){
  mountainMistMaterials.push(mistMaterial);
 }
 buildMountainHorizon();
+// Low natural foothills close unintended water slits between terrain and the
+// mountain belt. The eastern desert beach is deliberately left open.
+(function closeNonBeachEdge(){
+ const p=[],c=[],uv=[],idx=[],n=150,rows=5;
+ const low=new T.Color(0x505f60),high=new T.Color(0x738474);
+ for(let side=1;side<=3;side++){const base=p.length/3;
+ for(let i=0;i<=n;i++){const a=-420+i*1120/n,along=side===2?-700+i*1400/n:a;
+ for(let j=0;j<=rows;j++){const u=j/rows,inner=side===2?650-12*Math.cos(along*.013)-18*Math.sin(along*.007):650-24*Math.sin(along*.009+(side===1?1:-1)*1.4)-15*Math.cos(along*.021+(side===1?650:-650)*.003);
+ const d=inner+u*145,x=side===1?d:side===3?-d:along,z=side===2?d:along;
+ const y=j===0?mainlandGround(x,z)-.4:Math.max(-5,mainlandGround(side===1?inner:side===3?-inner:along,side===2?inner:along)*(.72-.4*u)+Math.sin(Math.PI*u)*(12+8*Math.sin(along*.03)));
+ p.push(x,y,z);uv.push(x/18,z/18);const tint=low.clone().lerp(high,Math.sin(Math.PI*u)*.8);c.push(tint.r,tint.g,tint.b);
+ if(i<n&&j<rows&&!(side===1&&along>150&&along<560)){const k=base+i*(rows+1)+j;idx.push(k,k+1,k+rows+1,k+1,k+rows+2,k+rows+1);}
+ }}}
+ const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("color",new T.Float32BufferAttribute(c,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=mesh(g,terrainMat);m.castShadow=false;m.receiveShadow=false;
+})();
 
 const worldColliders=[];let collisionGrid=null,collisionCount=-1;
 function nearbyColliders(x,z){
@@ -9652,7 +9667,7 @@ function animateOpeningInfinity(v,s){
  const loss=natureEase((s-13.85)/2),g=v.infinity,steal=natureEase((s-16.1)/3.75),capture=natureEase((s-13.85)/2.1),fade=1-natureEase((s-19.35)/.55);
  // The crystal breaks into six shards; the Infinity itself is seized,
  // compressed into a captive shape and carried beyond the mountains.
- const start=new T.Vector3(0,230,-155),destination=new T.Vector3(citadelSite.x,650,citadelSite.z);
+ const start=new T.Vector3(0,230,-155),destination=new T.Vector3(citadelSite.x+112.5,750,citadelSite.z);
  const caught=new T.Vector3(-400,250,-490);
  const path=new T.CatmullRomCurve3([caught,new T.Vector3(380,500,-160),destination]);
  g.position.copy(start).lerp(caught,capture);if(s>=16.1)g.position.copy(path.getPoint(steal));
@@ -10146,7 +10161,7 @@ function openingOrbit(v,focus,start,end,r0,r1,h0,h1,q,fov,aimHeight=0){
 }
 function updateOpeningCinematic(dt,t){
  const v=introCinematic;if(!v)return;v.elapsed+=dt;if(v.elapsed<0){updateOpeningMemory(v,t);return;}if(v.memory)disposeOpeningMemory(v);const s=introStoryTime(v.elapsed),e=natureEase,clamp=x=>Math.max(0,Math.min(1,x)),vec=(x,y,z)=>new T.Vector3(x,y,z);
- v.storyClock=s;updateDayNight(dt);setWorldUniformTime(skyDomeMaterial,t,"sky");animateSpawnHub(t);frontierWindTime.value=t;animateOpeningInfinity(v,s);
+ v.storyClock=s;updateDayNight(dt);setWorldUniformTime(skyDomeMaterial,t,"sky");animateSpawnHub(t);updateFrontierWind(t);animateOpeningInfinity(v,s);
  const shadow=e((s-5)/3)*(1-e((s-34)/5));skyDomeMaterial.uniforms.uNight.value=Math.max(skyDomeMaterial.uniforms.uNight.value,shadow*.66);
  sun.intensity*=1-shadow*.63;hemisphere.intensity*=1-shadow*.45;renderer.toneMappingExposure*=1-shadow*.22;
  if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor).lerp(new T.Color(0x332332),shadow*.42);
