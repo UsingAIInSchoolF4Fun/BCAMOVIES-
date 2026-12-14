@@ -9430,12 +9430,12 @@ function openingBone(m,a,b,r1,r2=r1){
  const d=b.clone().sub(a);if(d.lengthSq()<.000001){m.position.copy(a);m.scale.set(r1,.001,r2);return;}m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());m.scale.set(r1,Math.max(.001,d.length()),r2);
 }
 function makeOpeningNull(root){
- const black=new T.MeshBasicMaterial({color:0x08090f,fog:false}),edge=new T.MeshBasicMaterial({color:0x201823,fog:false});
+ const black=new T.MeshStandardMaterial({color:0x17131e,map:mats.stone.map,bumpMap:mats.stone.map,bumpScale:.7,roughness:.86,metalness:.13,fog:false}),edge=new T.MeshStandardMaterial({color:0x342332,map:mats.stone.map,roughness:.73,metalness:.24,fog:false});
  const red=new T.MeshBasicMaterial({color:0xff252c,fog:false}),redGlow=new T.MeshBasicMaterial({color:0xff172a,transparent:true,opacity:.16,depthWrite:false,blending:T.AdditiveBlending,fog:false});
  const body=new T.Group();root.add(body);
  function shape(geo,mat,parent,x,y,z,sx=1,sy=1,sz=1){const m=mesh(geo,mat,parent,x,y,z);m.scale.set(sx,sy,sz);m.castShadow=false;m.receiveShadow=false;return m;}
  const rock=new T.IcosahedronGeometry(1,1),head=new T.Group();body.add(head);head.position.set(7,204,-4);
- const spikeGeo=new T.ConeGeometry(1,1,5,1),scarMat=new T.MeshBasicMaterial({color:0xa8122c}),spikeMat=new T.MeshBasicMaterial({color:0x100913});
+ const spikeGeo=new T.ConeGeometry(1,1,7,2),scarMat=new T.MeshBasicMaterial({color:0xa8122c}),spikeMat=new T.MeshBasicMaterial({color:0x100913});
  function spike(parent,x,y,z,dx,dy,dz,length,width,mat=spikeMat){
   const d=new T.Vector3(dx,dy,dz).normalize(),m=shape(spikeGeo,mat,parent,x+d.x*length*.5,y+d.y*length*.5,z+d.z*length*.5,width,length,width*.79);
   m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);return m;
@@ -9456,6 +9456,13 @@ function makeOpeningNull(root){
   shape(new T.BoxGeometry(18,8,.6),redGlow,head,side*9,2,21.4).rotation.z=side*.30;
   shape(rock,black,head,side*9,9,20,12,5,3).rotation.z=side*.28;
  }
+ const veins=new T.MeshBasicMaterial({color:0xc41e43,fog:false,transparent:true,opacity:.8});
+ for(const side of [-1,1]){
+  for(let i=0;i<5;i++){const y=84+i*17,x=side*(24+i*3);const rib=shape(rock,edge,body,x,y,24,15-i*.7,6,7);rib.rotation.z=side*(.25+i*.07);}
+  const jaw=shape(rock,edge,head,side*13,-18,15,10,12,8);jaw.rotation.z=-side*.3;
+  for(let i=0;i<4;i++){const m=shape(spikeGeo,edge,head,side*(4+i*4),-19+Math.sin(i)*3,22,1.35,5+i*.7,1.6);m.rotation.z=Math.PI+side*.12;}
+  const pts=[];for(let i=0;i<7;i++)pts.push(new T.Vector3(side*(10+i*2.1),-13+i*5,21+Math.sin(i)*1.5));shape(new T.TubeGeometry(new T.CatmullRomCurve3(pts),20,.38,5,false),veins,head,0,0,0);
+ }
  const arms=[];
  for(const side of [-1,1]){
   const arm=new T.Group();root.add(arm);
@@ -9465,7 +9472,7 @@ function makeOpeningNull(root){
   const hand=new T.Group();arm.add(hand);
   shape(rock,black,hand,0,-1,-7.8,6.4,7.6,2.5);shape(rock,edge,hand,0,-7,-7.2,4.6,3.5,2.6);
   const fingers=[];
-  for(let i=0;i<5;i++){const parts=Array.from({length:3},()=>shape(new T.CylinderGeometry(.85,1,1,7),black,hand,0,0,0));const knuckles=Array.from({length:2},()=>shape(rock,edge,hand,0,0,0));fingers.push({parts,knuckles,i});}
+  for(let i=0;i<5;i++){const parts=Array.from({length:3},()=>shape(new T.CylinderGeometry(.85,1,1,7),black,hand,0,0,0));const knuckles=Array.from({length:2},()=>shape(rock,edge,hand,0,0,0));const nail=shape(spikeGeo,edge,hand,0,0,0);fingers.push({parts,knuckles,i,nail});}
   const spikes=Array.from({length:7},()=>shape(spikeGeo,spikeMat,arm,0,0,0));
   const handGlow=new T.MeshBasicMaterial({color:0xff173d,transparent:true,opacity:.68,depthWrite:false,blending:T.AdditiveBlending,fog:false});
   const wristRing=shape(new T.TorusGeometry(7.8,.35,5,36),handGlow,hand,0,-7,-7);wristRing.rotation.x=Math.PI/2;
@@ -9508,7 +9515,7 @@ function poseOpeningHand(a,center,rotation,grip,size=1){
   }
   const r=thumb?1.48:1.12+L*.13;
   for(let j=0;j<3;j++)openingBone(f.parts[j],pts[j],pts[j+1],r*(1-j*.15));
-  for(let j=0;j<2;j++){f.knuckles[j].position.copy(pts[j+1]);f.knuckles[j].scale.setScalar(r*(1-j*.12));}
+  for(let j=0;j<2;j++){f.knuckles[j].position.copy(pts[j+1]);f.knuckles[j].scale.setScalar(r*(1-j*.12));}const dir=pts[3].clone().sub(pts[2]).normalize();f.nail.position.copy(pts[3]).addScaledVector(dir,1.15);f.nail.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);f.nail.scale.set(r*.73,3.1,r*.67);
  }
 }
 function poseOpeningArm(v,a,center,rotation,grip,size=1){
@@ -9591,12 +9598,12 @@ function updateAuraWildlife(t,opening=null,s=0){
  for(const a of auraWildlife){const h=a.home,curse=opening?natureEase((s-28.8)/1.05):0,flight=opening?natureEase((s-30.0)/2.25):0;
  a.root.visible=opening?s<32.25&&(s>=28.8||Math.hypot(camera.position.x-h.x,camera.position.z-h.z)<240||a.index<3):restored&&Math.hypot(player.position.x-h.x,player.position.z-h.z)<110;
  if(!a.root.visible)continue;
- const theta=t*.32+a.index*2.1;let x=h.x+Math.sin(theta)*.8,z=h.z+Math.cos(theta)*.8,y=Math.max(safeSaveFloor(x,z),originViewFloor(x,z))+.075;
+ const theta=(opening&&s>=4.6&&s<28.8?4.6:t)*.32+a.index*2.1;let x=h.x+Math.sin(theta)*.8,z=h.z+Math.cos(theta)*.8,y=Math.max(safeSaveFloor(x,z),originViewFloor(x,z))+.075;
  if(!Number.isFinite(y)||Math.abs(y-h.y)>.85||!canStand(x,z,y+.1)){x=h.x;z=h.z;y=h.y+.075;}
  a.root.position.set(x,y,z);a.root.rotation.y=theta+Math.PI/2;
  a.root.scale.setScalar((a.index<3?1.45:1.1)*(1-flight*.9));
  if(opening&&flight>0&&hollowEntrance){const gate=hollowEntrance;a.root.position.set(x+(gate.x-x)*flight,y+(gate.y+4-y)*flight+Math.sin(Math.PI*flight)*80,z+(gate.z-8-z)*flight);a.root.rotation.y=Math.atan2(x-gate.x,z-gate.z);}
- poseAuraAnimal(a,t,curse,!opening||s<28.8);
+ poseAuraAnimal(a,opening&&s>=4.6&&s<28.8?4.6:t,curse,!opening||s<4.6);
  }
 }
 function buildHollowWildlife(world,layout,materials){
@@ -10125,6 +10132,50 @@ function disposeOpeningMemory(v){
  if(!v.memory)return;const gs=new Set(),ms=new Set();v.memory.world.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material);});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());v.memory.world.clear();v.memory=null;
 }
 
+// Dedicated cinematic ridge: no playable-world mountains can obstruct this shot.
+function buildOpeningRidgeSet(){
+ const world=new T.Scene();world.background=new T.Color(0x282438);world.fog=new T.FogExp2(0x292337,.00028);
+ const set=new T.Group();world.add(set);
+ world.add(new T.HemisphereLight(0xc9bded,0x4c2737,1.35));
+ const rim=new T.DirectionalLight(0xff6c76,2.4);rim.position.set(-430,390,-800);world.add(rim);
+ const fill=new T.DirectionalLight(0xb7c8ed,1.8);fill.position.set(-350,300,-360);world.add(fill);
+ const stone=new T.MeshStandardMaterial({color:0x454353,map:mats.stone.map,bumpMap:mats.stone.map,bumpScale:.9,roughness:1,flatShading:true});
+ const back=new T.MeshStandardMaterial({color:0x4a394e,roughness:1,flatShading:true}),geo=new T.DodecahedronGeometry(1,1);
+ for(let i=0;i<20;i++){const z=-970+i*40,h=85+25*Math.sin(i*1.4)+i%3*8,m=mesh(geo,stone,set,-752+Math.sin(i*1.8)*15,32,z);m.scale.set(47+i%4*5,h,44+i%4*5);m.rotation.set(i*.22,i*.42,.15*Math.sin(i));m.castShadow=false;}
+ for(let i=0;i<18;i++){const z=-1100+i*55,m=mesh(geo,back,set,-1080+Math.sin(i)*24,40,z);m.scale.set(55+i%3*18,100+i%6*15,67);m.rotation.y=i*.64;m.castShadow=false;}
+ const disc=mesh(new T.SphereGeometry(1,24,16),new T.MeshBasicMaterial({color:0x953e58,fog:false}),set,-1290,390,-690);disc.scale.setScalar(102);disc.castShadow=false;
+ const dust=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),new T.MeshBasicMaterial({color:0xb18a94,transparent:true,opacity:.62,depthWrite:false}),90);dust.frustumCulled=false;set.add(dust);
+ return {world,set,dust,dummy:new T.Object3D()};
+}
+function renderOpeningRidge(v,s,t){
+ const stage=v.ridgeSet,monster=v.monster,climb=natureEase((s-5)/2.6),reveal=natureEase((s-6.3)/1.9);
+ monster.body.position.y=-58+climb*112;monster.head.rotation.y=-.04+.08*Math.sin(t*.9);
+ poseOpeningArm(v,monster.arms[0],new T.Vector3(-711,105+climb*38,-536),new T.Euler(-.4,1.15,-.24),.12+.53*natureEase((s-5.2)/1.3),2.3);
+ poseOpeningArm(v,monster.arms[1],new T.Vector3(-745,105+climb*22,-688),new T.Euler(-.15,.8,.16),.24,2.7);
+ const d=stage.dummy;for(let i=0;i<stage.dust.count;i++){const u=(i/stage.dust.count+t*.09)%1,a=i*2.39996;d.position.set(-736+Math.sin(a)*34+u*39,105+u*67,-590+Math.cos(a)*155);d.scale.setScalar(.5+i%4*.55);d.rotation.set(t*.2,a,t*.3);d.updateMatrix();stage.dust.setMatrixAt(i,d.matrix);}stage.dust.instanceMatrix.needsUpdate=true;
+ if(s<6.35){const q=natureEase((s-5)/1.35);camera.position.set(-636-q*16,147+q*8,-490-q*10);camera.lookAt(-711,130+climb*16,-537);camera.fov=47;}
+ else{const q=reveal;camera.position.set(-630-q*48,207+q*38,-515-q*31);camera.lookAt(-850,Math.max(208,monster.body.position.y+218),-590);camera.fov=49-q*5;}
+ camera.updateProjectionMatrix();
+ stage.world.add(v.nullRoot);try{renderer.render(stage.world,camera);}finally{v.root.add(v.nullRoot);}
+}
+function disposeOpeningRidge(v){
+ const stage=v.ridgeSet;if(!stage)return;const gs=new Set(),ms=new Set();stage.set.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material);});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());stage.world.clear();v.ridgeSet=null;
+}
+function buildOpeningLife(v){
+ const group=new T.Group();v.root.add(group);const data=[],colors=[0x88d9bb,0xffd282,0xcdb4ff,0x92d6f1,0xf2b9bd],g=new T.IcosahedronGeometry(1,0);
+ const mat=new T.MeshStandardMaterial({color:0xffffff,emissive:0x434d65,emissiveIntensity:.27,roughness:.8});
+ const centers=[{x:0,z:ORIGIN_Z+43},...adventureCourses.map(site=>({x:site.x,z:site.z}))];
+ for(let k=0;k<centers.length;k++){const c=centers[k];for(let i=0;i<32;i++){const a=i*2.39996+k,r=16+i%7*5,x=c.x+Math.sin(a)*r,z=c.z+Math.cos(a)*r;if(!worldWalkable(x,z)||pathDistance(x,z)<4||!waterFreeFootprint(x,z,1.1)||!canStand(x,z,ground(x,z)+.3))continue;const y=Math.max(ground(x,z),originViewFloor(x,z));if(Number.isFinite(y))data.push({x,y,z,k,i});}}
+ const blooms=new T.InstancedMesh(g,mat,data.length),d=new T.Object3D(),col=new T.Color();group.add(blooms);
+ data.forEach((p,i)=>{d.position.set(p.x,p.y+.65,p.z);d.scale.set(.85+p.i%3*.28,.7+p.i%3*.2,.85);d.rotation.set(0,p.i*.42,.2);d.updateMatrix();blooms.setMatrixAt(i,d.matrix);blooms.setColorAt(i,col.setHex(colors[(p.k+p.i)%colors.length]));});blooms.instanceMatrix.needsUpdate=true;if(blooms.instanceColor)blooms.instanceColor.needsUpdate=true;
+ const fireflies=new T.InstancedMesh(new T.OctahedronGeometry(1,0),new T.MeshBasicMaterial({color:0xe1ffe8,transparent:true,opacity:.7,depthWrite:false,blending:T.AdditiveBlending}),data.length);fireflies.frustumCulled=false;group.add(fireflies);
+ return {group,blooms,fireflies,data,d};
+}
+function updateOpeningLife(v,s,t){
+ const o=v.life;if(!o)return;const loss=natureEase((s-13.9)/2.5);o.group.visible=loss<.995;if(!o.group.visible)return;
+ o.blooms.material.emissiveIntensity=.25*(1-loss);o.fireflies.material.opacity=.8*(1-loss);
+ for(let i=0;i<o.data.length;i++){const p=o.data[i],a=t*.64+p.i*2.4;o.d.position.set(p.x+Math.sin(a)*1.7,p.y+1.4+Math.sin(a*1.2)*.7,p.z+Math.cos(a)*1.7);o.d.scale.setScalar((.17+p.i%3*.07)*(1-loss)+.001);o.d.rotation.y=a;o.d.updateMatrix();o.fireflies.setMatrixAt(i,o.d.matrix);}o.fireflies.instanceMatrix.needsUpdate=true;
+}
 function beginOpeningCinematic(){
  if(introCinematic||state.journey.completed)return false;
  clearGameKeys();tutorialStep=-1;$("tutorialPanel").hidden=true;$("guideFocus").hidden=true;
@@ -10135,7 +10186,7 @@ function beginOpeningCinematic(){
  syncOriginPower();originNature.visible=true;setNatureGrowth(Infinity);
  for(const t of v.towers)t.site.towerRoot.visible=false;
  if(hollowEntrance)hollowEntrance.root.visible=false;
- const nullRoot=new T.Group();root.add(nullRoot);v.monster=makeOpeningNull(nullRoot);v.nullRoot=nullRoot;nullRoot.visible=false;
+ const nullRoot=new T.Group();root.add(nullRoot);v.monster=makeOpeningNull(nullRoot);v.nullRoot=nullRoot;nullRoot.visible=false;v.ridgeSet=buildOpeningRidgeSet();v.life=buildOpeningLife(v);v.terrainTint=terrainMat.color.clone();
  const energy=(color,opacity=.8)=>new T.MeshBasicMaterial({color,transparent:true,opacity,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending,fog:false});
  const crystalGeo=new T.OctahedronGeometry(1,0),shardMat=new T.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:1.4,roughness:.25});
  v.fragments=v.towers.map((t,i)=>{const mat=shardMat.clone(),color=t.site.color||[0x9ed8ff,0xa0e49e,0xcba5ff,0xff7653,0x8a9aff,0xffd78b][i];mat.color.setHex(color);mat.emissive.setHex(color);const m=mesh(crystalGeo,mat,root);m.castShadow=false;m.visible=false;return {m,t,i,color};});
@@ -10192,7 +10243,7 @@ function openingOrbit(v,focus,start,end,r0,r1,h0,h1,q,fov,aimHeight=0){
 }
 function updateOpeningCinematic(dt,t){
  const v=introCinematic;if(!v)return;v.elapsed+=dt;if(v.elapsed<0){updateOpeningMemory(v,t);return;}if(v.memory)disposeOpeningMemory(v);const s=introStoryTime(v.elapsed),e=natureEase,clamp=x=>Math.max(0,Math.min(1,x)),vec=(x,y,z)=>new T.Vector3(x,y,z);
- v.storyClock=s;updateDayNight(dt);setWorldUniformTime(skyDomeMaterial,t,"sky");animateSpawnHub(t);updateFrontierWind(t);animateOpeningInfinity(v,s);
+ v.storyClock=s;updateDayNight(dt);setWorldUniformTime(skyDomeMaterial,t,"sky");animateSpawnHub(t);updateFrontierWind(t);animateOpeningInfinity(v,s);updateOpeningLife(v,s,t);
  const shadow=e((s-5)/3)*(1-e((s-34)/5));skyDomeMaterial.uniforms.uNight.value=Math.max(skyDomeMaterial.uniforms.uNight.value,shadow*.66);
  // Clear cinematic air and a brighter fill preserve silhouettes without washing out the action.
  sun.intensity=Math.max(.64,sun.intensity)*(1-shadow*.28);hemisphere.intensity=Math.max(.53,hemisphere.intensity)*(1-shadow*.12);ambient.intensity=Math.max(.19,ambient.intensity);renderer.toneMappingExposure=1.02-shadow*.07;
@@ -10304,11 +10355,11 @@ function updateOpeningCinematic(dt,t){
   if(a>=.94&&!v.landingSound){v.landingSound=true;gameSound("discovery");}
  }
  updateOpeningGuardians(v,s,t);
- renderer.render(scene,camera);
+ if(s>=5&&s<9.5&&v.elapsed<GUARDIAN_BATTLE_START)renderOpeningRidge(v,s,t);else renderer.render(scene,camera);
  if(v.elapsed>=OPENING_DURATION)finishOpeningCinematic();
 }
 function finishOpeningCinematic(){
- const v=introCinematic;if(!v)return;disposeOpeningMemory(v);introCinematic=null;openingOverlay.hidden=true;document.body.classList.remove("opening-cinematic");
+ const v=introCinematic;if(!v)return;disposeOpeningMemory(v);disposeOpeningRidge(v);if(v.terrainTint)terrainMat.color.copy(v.terrainTint);$('openingFade').style.background='#080911';introCinematic=null;openingOverlay.hidden=true;document.body.classList.remove("opening-cinematic");
  for(const t of v.towers){t.site.towerRoot.position.copy(t.pos);t.site.towerRoot.visible=t.visible;}
  syncHollowEntrance();syncOriginPower();syncOriginNature();fractureScars.visible=true;for(const g of fractureScars.children)g.visible=true;
  for(const a of auraWildlife)a.root.visible=false;updateAuraWildlife(clock.elapsedTime);scene.remove(v.root);const geos=new Set(),materials=new Set();v.root.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();if(o.geometry)geos.add(o.geometry);if(o.material)materials.add(o.material);});for(const g of geos)g.dispose();for(const m of materials)m.dispose();
