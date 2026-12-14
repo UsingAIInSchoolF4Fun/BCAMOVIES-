@@ -10042,7 +10042,8 @@ function buildGuardianShrines(){
   const rings=[simple(torus(7.5,.12,curse,root,0,7.0,0)),simple(torus(8.3,.11,curse.clone(),root,0,13.15,0)),simple(torus(11.8,.08,dim.clone(),root,0,1.22,0))];
   const shards=[];for(let k=0;k<6;k++){const a=k*Math.PI/3,m=simple(mesh(new T.OctahedronGeometry(.19,0),curse,root,Math.cos(a)*2.8,2.5,Math.sin(a)*2.8));shards.push(m);}
   registerCollider(site.x,site.z,8.8,23);root.userData.sealed=true;
-  return {spec,site,root,core,dim,curse,rings,shards,mouth,doorLeaves};
+  const assembly=root.children.filter(m=>!rings.includes(m)&&!shards.includes(m)).map((m,k)=>({m,position:m.position.clone(),scale:m.scale.clone(),delay:Math.max(0,Math.min(.62,(m.position.y+(m===mouth?7:0))/32)),k}));
+   return {spec,site,root,core,dim,curse,rings,shards,mouth,doorLeaves,assembly};
  });
 }
 const GUARDIAN_EXILE_START=29.0,GUARDIAN_EXILE_SHOT=10;
@@ -10051,8 +10052,11 @@ function guardianExileProgress(phase,index){return Math.max(0,Math.min(1,(phase-
 function animateGuardianShrines(t){
  const phase=introCinematic?guardianBattleClock(introCinematic.elapsed-GUARDIAN_BATTLE_START):Infinity,motion=hudPrefs.reduced?0:1;
  guardianShrines.forEach((g,i)=>{
-  const q=guardianExileProgress(phase,i),formation=natureEase((q-.76)/.24);
-  g.root.visible=formation>.001;g.root.scale.setScalar(Math.max(.001,formation));if(!g.root.visible)return;
+  const q=guardianExileProgress(phase,i),formation=natureEase((q-.82)/.18);
+  g.root.visible=q>.82;g.root.scale.setScalar(1);
+   for(const a of g.assembly){const u=natureEase((formation-a.delay*.70)/(1-a.delay*.70));a.m.visible=u>.003;a.m.position.copy(a.position);a.m.position.y+=Math.sin(Math.PI*u)*(2+a.k%4*1.2);a.m.scale.copy(a.scale).multiplyScalar(Math.max(.001,u));}
+   for(const m of [...g.rings,...g.shards])m.visible=formation>.88;
+   if(!g.root.visible)return;
   g.curse.opacity=.63+Math.sin(t*1.55+i)*.13*motion;g.dim.opacity=.43+.10*Math.sin(t*1.1+i)*motion;
   g.rings[0].rotation.set(Math.PI/2+.18*Math.sin(t*.48+i)*motion,0,t*.28*motion);g.rings[1].rotation.set(Math.PI/2-.38,0,-t*.24*motion);g.rings[2].rotation.x=Math.PI/2;
   g.shards.forEach((m,k)=>{const a=k*Math.PI/3+t*.16*motion;m.position.set(Math.cos(a)*9.4,6.5+Math.sin(t*1.6+k)*.75*motion,Math.sin(a)*9.4);m.rotation.y=t*.4*motion;});
@@ -10074,11 +10078,13 @@ function buildOpeningGuardians(v,energy){
   const redCore=mesh(new T.CylinderGeometry(.3,.7,1,8,1,true),openingColorMaterial(NULL_ENERGY.core,0),group);redCore.castShadow=false;
   const impact=torus(1,.065,openingColorMaterial(NULL_ENERGY.accent,0),group);impact.castShadow=false;
   const bind=new T.Group();group.add(bind);const cageMat=openingColorMaterial(NULL_ENERGY.core,.8),rings=[],sealPanels=[];
-  const shellMat=new T.MeshStandardMaterial({color:spec.stone,map:mats.stone.map,roughness:.96,transparent:true,opacity:.92});
+  const shellMat=new T.MeshStandardMaterial({color:spec.stone,map:mats.stone.map,bumpMap:mats.stone.map,bumpScale:.28,roughness:.96,flatShading:true});
   for(let k=0;k<8;k++){const a=k*Math.PI/4,p=mesh(new T.BoxGeometry(7.6,27,2.3),shellMat,bind,Math.cos(a)*15,14,Math.sin(a)*15);p.rotation.y=Math.PI/2-a;p.castShadow=false;sealPanels.push({p,a});}
   for(let k=0;k<3;k++){const m=torus(10.8+k*.9,.32,cageMat,bind,0,6+k*11,0);m.castShadow=false;rings.push(m);}
   for(let k=0;k<8;k++){const a=k*Math.PI/4,bar=mesh(new T.CylinderGeometry(.28,.28,37,5,1,true),cageMat,bind,Math.cos(a)*12,18.5,Math.sin(a)*12);bar.castShadow=false;}
-  return {...g,home,field,beam,beamCore,redBeam,redCore,impact,shrine:guardianShrines[i],bind,rings,cageMat,sealPanels};
+  const fragments=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),shellMat,36);fragments.frustumCulled=false;fragments.castShadow=false;bind.add(fragments);
+   const sealWave=torus(1,.055,openingColorMaterial(NULL_ENERGY.edge,0),group);sealWave.rotation.x=Math.PI/2;sealWave.castShadow=false;
+   return {...g,home,field,beam,beamCore,redBeam,redCore,impact,shrine:guardianShrines[i],bind,rings,cageMat,sealPanels,fragments,sealWave};
  });
  const counter=torus(1,.035,openingColorMaterial(NULL_ENERGY.core,0),group);counter.castShadow=false;
  const slash=mesh(new T.CylinderGeometry(.9,4,1,10,1,true),openingColorMaterial(NULL_ENERGY.core,0),group);slash.castShadow=false;
@@ -10118,9 +10124,9 @@ function updateOpeningGuardians(v,s,t){
    p.y=Math.max(ground(p.x,p.z)+.85,from.y*(1-flight)+to.y*flight)+Math.sin(Math.PI*flight)*(85+i*47);
   }
   g.root.position.copy(p);g.root.rotation.y=intro||exile?Math.atan2(aim.x-p.x,aim.z-p.z):lane.heading;
-  g.root.scale.setScalar(g.spec.height*(1-.88*crystal));g.root.visible=crystal<.998;
+  const petrify=e((q-.70)/.12);g.root.scale.setScalar(g.spec.height*(1-.17*petrify));g.root.visible=!exile||q<.82;
   const resistance=charge*(1-hit*.18)*(1-crystal),struggle=hit*(.20+.15*Math.sin(phase*4+i))*(1-crystal);
-  poseAncientGuardian(g,intro?localTime:phase+i*.29,walk,resistance,struggle,crystal,v.dummy,travel);
+  poseAncientGuardian(g,intro?localTime:phase+i*.29,walk,resistance,struggle,petrify,v.dummy,travel);if(exile){g.rig.position.y-=petrify*2.6;g.rig.rotation.x+=petrify*.28;g.head.rotation.x+=petrify*.21;for(const a of g.arms){a.upper.rotation.x+=petrify*.45;a.upper.rotation.z*=1-petrify*.65;}}
   if(hit>0&&g.root.visible){g.rig.rotation.x-=hit*(.19+.035*Math.sin(phase*5+i));g.rig.rotation.z+=hit*.048*Math.sin(phase*6+i);g.head.rotation.x-=hit*.12;}
   g.root.updateMatrixWorld(true);
   const origin=g.arms[1].palm.getWorldPosition(new T.Vector3()),endpoint=aim.clone().add(new T.Vector3((i-2.5)*8,i%2*13,0)),dir=endpoint.clone().sub(origin).normalize(),start=origin.clone().addScaledVector(dir,1.1);
@@ -10132,7 +10138,12 @@ function updateOpeningGuardians(v,s,t){
   g.redBeam.visible=g.redCore.visible=redOn;
   if(redOn){openingBone(g.redBeam,source,clash,3.4+hit*1.6+.55*Math.sin(t*13+i));openingBone(g.redCore,source,clash,1.1+hit*.55);g.redBeam.material.opacity=(.83+.10*Math.sin(t*10+i))*hit*(1-crystal);g.redCore.material.opacity=.98*hit*(1-crystal);}
   g.impact.visible=redOn;g.impact.position.copy(chest);g.impact.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),source.clone().sub(chest).normalize());g.impact.scale.setScalar((3.5+((phase*2+i*.2)%1)*8)*g.root.scale.x);g.impact.material.opacity=.64*hit*(1-crystal);
-  g.bind.visible=exile&&q>.67&&crystal<.99;g.bind.position.copy(p);g.bind.scale.setScalar(g.spec.height*(1-.25*crystal));g.cageMat.opacity=.84*e((q-.67)/.16);g.sealPanels.forEach(({p,a})=>{const k=e((q-.71)/.27);p.visible=k>.005;const rad=18-10*k;p.position.set(Math.cos(a)*rad,14-1.5*k,Math.sin(a)*rad);p.scale.y=Math.max(.005,k);});g.rings.forEach((r,k)=>{r.rotation.set(Math.PI/2,.11*Math.sin(t+k),t*.27*(k%2?1:-1));});
+  g.bind.visible=exile&&q>.62&&q<.96;g.bind.position.copy(p);g.bind.scale.setScalar(g.spec.height);
+   const release=e((q-.82)/.14);g.cageMat.opacity=.88*e((q-.62)/.10)*(1-release);
+   g.sealPanels.forEach(({p:panel,a},k)=>{const u=e((q-.66-k*.004)/.13);panel.visible=u>.005&&q<.82;const rad=21-10*u;panel.position.set(Math.cos(a)*rad,15-2*u,Math.sin(a)*rad);panel.rotation.y=Math.PI/2-a+(1-u)*.65;panel.scale.set(Math.max(.005,u),Math.max(.005,u),1);});
+   if(g.bind.visible){for(let k=0;k<g.fragments.count;k++){const a=k*2.39996+t*.45,u=e((q-.64-k%6*.009)/.18),rad=25-14*u+release*24;v.dummy.position.set(Math.cos(a)*rad,3+k%9*3.5+Math.sin(Math.PI*u)*6,Math.sin(a)*rad);v.dummy.scale.setScalar((.7+k%4*.45)*Math.sin(Math.PI*Math.max(.001,Math.min(.999,u*.82+release*.18)))*(1-release)+.001);v.dummy.rotation.set(a,t*.6,k);v.dummy.updateMatrix();g.fragments.setMatrixAt(k,v.dummy.matrix);}g.fragments.instanceMatrix.needsUpdate=true;}
+   g.rings.forEach((ring,k)=>{ring.rotation.set(Math.PI/2,.11*Math.sin(t+k),t*.27*(k%2?1:-1));});
+   const wave=e((q-.82)/.18);g.sealWave.visible=exile&&q>.82&&q<1;g.sealWave.position.set(g.shrine.site.x,g.shrine.site.y+.8,g.shrine.site.z);g.sealWave.scale.setScalar(3+wave*30);g.sealWave.material.opacity=.75*(1-wave);
   if(exile&&q>=.76&&!g.sealSound){g.sealSound=true;gameSound("fragment");}
  }
  b.counter.visible=counterAge>=0&&counterAge<1.05;b.counter.position.set(-530,54,-462);b.counter.scale.setScalar(1+Math.max(0,counterAge)*105);b.counter.material.opacity=b.counter.visible?.52*(1-e(counterAge/1.05)):0;b.slash.visible=false;
@@ -10141,7 +10152,7 @@ function updateOpeningGuardians(v,s,t){
  else if(phase<21.5){caption="They gathered their elemental power.";const q=e((phase-19)/2.5);openingCamera(v,-85-q*24,fieldCenter.y+28,-395+q*12,fieldCenter.x,fieldCenter.y+10,fieldCenter.z,57);}
  else if(phase<25.15){caption="Their combined auras struck the Null.";const q=e((phase-21.5)/3.65);if(q<.46)openingOrbit(v,fieldCenter,.72,.30,165,135,35,50,q/.46,57,12);else{openingCamera(v,-500,272,-475,-810,monsterChestY(v)+8,-590,55);fitNullFrame(v,true);skySphere.position.copy(camera.position);}}
  else if(phase<GUARDIAN_EXILE_START){caption="Crimson beams overwhelmed their power. Still, the rulers resisted.";const p=e((phase-25.15)/(GUARDIAN_EXILE_START-25.15));openingOrbit(v,fieldCenter,.62,1.03,155,208,38,72,p,59);if(!hudPrefs.reduced){camera.position.x+=Math.sin(t*31)*2.5*(1-p);camera.position.y+=Math.sin(t*27)*1.7*(1-p);}}
- else if(phase<exileEnd){const q=e((phase-GUARDIAN_EXILE_START)/GUARDIAN_EXILE_SHOT);caption=q<.73?"The Null drove the six guardians apart, back to their realms.":"Their living stone became sealed sanctuaries.";const active=gs[0],focus=active.root.position.clone();focus.y+=13;openingOrbit(v,focus,.93,.65,150,100,45,32,q,57);}
+ else if(phase<exileEnd){const q=e((phase-GUARDIAN_EXILE_START)/GUARDIAN_EXILE_SHOT);caption=q<.62?"The Null drove the six guardians apart, back to their realms.":q<.82?"Crimson bindings locked their living stone in place.":"The stone closed around them, sealing their sanctuaries.";const active=gs[0],focus=active.root.position.clone(),u=e((q-.56)/.44);focus.y+=9+u*3;openingOrbit(v,focus,.93,.65,120,49,38,16,u,52);}
  else{caption="Six silent shrines remained. Their rulers waited for someone to break the seals.";const shrine=gs[0].shrine.site;openingOrbit(v,new T.Vector3(shrine.x,shrine.y+18,shrine.z),.8,1.2,115,95,42,32,e((phase-exileEnd)/16),55);}
  if(v.caption!==caption){v.caption=caption;$("openingCaption").textContent=caption;}
  if(phase>=21.5&&!b.attackSound){b.attackSound=true;gameSound("transcendent");}if(phase>=25.15&&!b.counterSound){b.counterSound=true;gameSound("originBoom");}
@@ -10565,7 +10576,7 @@ function updateOpeningCinematic(dt,t){
  if(v.elapsed>=OPENING_DURATION)finishOpeningCinematic();
 }
 function finishOpeningCinematic(){
- const v=introCinematic;if(!v)return;disposeOpeningMemory(v);disposeOpeningRidge(v);if(v.terrainTint)terrainMat.color.copy(v.terrainTint);$('openingFade').style.background='#080911';introCinematic=null;openingOverlay.hidden=true;document.body.classList.remove("opening-cinematic");
+ const v=introCinematic;if(!v)return;disposeOpeningMemory(v);disposeOpeningRidge(v);if(v.terrainTint)terrainMat.color.copy(v.terrainTint);$('openingFade').style.background='#080911';introCinematic=null;animateGuardianShrines(clock.elapsedTime);openingOverlay.hidden=true;document.body.classList.remove("opening-cinematic");
  for(const t of v.towers){t.site.towerRoot.position.copy(t.pos);t.site.towerRoot.visible=t.visible;}
  syncHollowEntrance();syncOriginPower();syncOriginNature();fractureScars.visible=true;for(const g of fractureScars.children)g.visible=true;
  for(const a of auraWildlife)a.root.visible=false;updateAuraWildlife(clock.elapsedTime);scene.remove(v.root);const geos=new Set(),materials=new Set();v.root.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();if(o.geometry)geos.add(o.geometry);if(o.material)materials.add(o.material);});for(const g of geos)g.dispose();for(const m of materials)m.dispose();
