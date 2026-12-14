@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V2.8 EXPERIMENTAL — THE WIDER REALMS</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INFINITY RNG — V2.9 EXPERIMENTAL — THE LIVING HORIZON</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -512,7 +512,7 @@ html,body{color:var(--origin-ivory);background:#0a0c0e}
 #mapLegend,#mapFilters,.settings-section p{color:#d3c8b5}#mapFilters input,.settings-line input{accent-color:#d5b06d}
 #auraPreview{background:#22231e!important;border-color:#a98e5b!important;color:#eee1c7!important}
 
-</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">THE ORIGIN · THE SIX REALMS</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V2.8 EXPERIMENTAL — THE WIDER REALMS</div><p>Discover the light. Reclaim the realms. Restore the Infinity.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#f4d08b" stop-opacity=".48"/><stop offset="1" stop-color="#c5a16a" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7de"/><stop offset=".48" stop-color="#cba35b"/><stop offset="1" stop-color="#5a472a"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#fff3d3"/><stop offset="1" stop-color="#d8ad65"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#c6a66c"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#fff1c7"/><circle cx="423" cy="250" r="4" fill="#ffe8af"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#e4c58b" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><path d="M250 250 C210 194 182 174 146 174 C94 174 74 210 74 250 C74 290 94 326 146 326 C182 326 210 306 250 250 C290 194 318 174 354 174 C406 174 426 210 426 250 C426 290 406 326 354 326 C318 326 290 306 250 250 Z" stroke-width="4" opacity=".65" stroke-linecap="round" stroke-linejoin="round"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#fff1d4" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#f7dfac" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#fff7e4" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#94703a"/><polygon points="170,199 250,240 250,405 196,327" fill="#c5a064"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#fff1ce" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div id="titleInfo" hidden></div><aside class="menu-code-banner" id="titleCodeBox"><span>FREE 500 CREDITS</span><b>CREDITS500</b><small>Redeem in Settings → Codes</small></aside><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9e9"/><stop offset=".52" stop-color="#e5bd72"/><stop offset="1" stop-color="#fff0c5"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span>Building the world…</span><div class="power-load-bar" aria-hidden="true"><i></i></div></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-experimental-menu-motion-v2")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V2.8 · WIDER REALMS</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Pause game (Esc)">Pause</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
+</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">THE ORIGIN · THE SIX REALMS</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V2.9 EXPERIMENTAL — THE LIVING HORIZON</div><p>Discover the light. Reclaim the realms. Restore the Infinity.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#f4d08b" stop-opacity=".48"/><stop offset="1" stop-color="#c5a16a" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7de"/><stop offset=".48" stop-color="#cba35b"/><stop offset="1" stop-color="#5a472a"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#fff3d3"/><stop offset="1" stop-color="#d8ad65"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#c6a66c"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#fff1c7"/><circle cx="423" cy="250" r="4" fill="#ffe8af"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#e4c58b" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><path d="M250 250 C210 194 182 174 146 174 C94 174 74 210 74 250 C74 290 94 326 146 326 C182 326 210 306 250 250 C290 194 318 174 354 174 C406 174 426 210 426 250 C426 290 406 326 354 326 C318 326 290 306 250 250 Z" stroke-width="4" opacity=".65" stroke-linecap="round" stroke-linejoin="round"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#fff1d4" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#f7dfac" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#fff7e4" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#94703a"/><polygon points="170,199 250,240 250,405 196,327" fill="#c5a064"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#fff1ce" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div id="titleInfo" hidden></div><aside class="menu-code-banner" id="titleCodeBox"><span>FREE 500 CREDITS</span><b>CREDITS500</b><small>Redeem in Settings → Codes</small></aside><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9e9"/><stop offset=".52" stop-color="#e5bd72"/><stop offset="1" stop-color="#fff0c5"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span>Building the world…</span><div class="power-load-bar" aria-hidden="true"><i></i></div></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-experimental-menu-motion-v2")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V2.9 · LIVING HORIZON</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Pause game (Esc)">Pause</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>SETTINGS</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
  <h3>DISPLAY</h3>
@@ -1625,7 +1625,7 @@ const biomeTextures={
 };
 // Layered, seamless neutral terrain texture; biome colors remain in vertex shading.
 function buildTerrainDetailTexture(){
- const c=document.createElement("canvas");c.width=c.height=512;const g=c.getContext("2d"),w=512;g.fillStyle="#b8b8b8";g.fillRect(0,0,w,w);
+ const c=document.createElement("canvas");c.width=c.height=512;const g=c.getContext("2d"),w=512;g.fillStyle="#e2e0db";g.fillRect(0,0,w,w);
  let seed=451;const r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  for(let i=0;i<12500;i++){const x=r()*w,y=r()*w,size=.6+r()*3.4;g.fillStyle=r()<.5?"rgba(12,12,12,.10)":"rgba(255,255,255,.13)";g.fillRect(x,y,size,size);}
  for(let i=0;i<1900;i++){const x=r()*w,y=r()*w,l=2+r()*8;g.strokeStyle=r()<.5?"rgba(35,35,35,.20)":"rgba(250,250,250,.20)";g.lineWidth=.55+r()*.75;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l*.38,y-l*.1,x+l,y-l*.45);g.stroke();}
@@ -1908,6 +1908,14 @@ function pathDistance(x,z){
 }
 const ORIGIN_Z=-650,ORIGIN_HALF_X=118,ORIGIN_BACK=ORIGIN_Z-110,ORIGIN_FRONT=ORIGIN_Z+112,BRIDGE_END=-418,BRIDGE_HALF=15;
 const MAINLAND_LIMIT=680,MAINLAND_MIN_Z=-420,MAINLAND_EDGE=700,MAINLAND_MESH_MIN_Z=-440;
+// Signed shore margin: rounded headlands, shallow bays and asymmetric capes.
+function mainlandCoastMargin(x,z){
+ const side=680-24*Math.sin(z*.009+Math.sign(x)*1.4)-15*Math.cos(z*.021+x*.003);
+ const south=680-12*Math.cos(x*.013)-18*Math.sin(x*.007);
+ const dx=Math.max(0,Math.abs(x)-(side-120)),dz=Math.max(0,z-(south-120),-z-300);
+ const corner=120-Math.hypot(dx,dz);
+ return Math.min(side-Math.abs(x),south-z,z+420,corner);
+}
 const SIZE = 1400,
     GRID = 290,
     verts = [],
@@ -1917,7 +1925,8 @@ for (let z = 0; z <= GRID; z++)
     for (let x = 0; x <= GRID; x++) {
         let px = (x / GRID - .5) * SIZE,
             pz = (z / GRID - .5) * SIZE;
-        verts.push(px, height(px, pz), pz);
+        const margin=mainlandCoastMargin(px,pz),coast=pz< -390?1:Math.max(0,Math.min(1,(margin+18)/36));
+        verts.push(px, height(px,pz)*coast+(-25)*(1-coast), pz);
         uv.push(px/12,pz/12)
     }
 for (let z = Math.round((MAINLAND_MESH_MIN_Z/SIZE+.5)*GRID); z < GRID; z++)
@@ -1986,13 +1995,13 @@ for (let j = 0; j < verts.length; j += 3) {
     // Soft biome transitions: no harsh color borders between landscapes.
     const blend=(a,b,value)=>{let u=Math.max(0,Math.min(1,(value-a)/(b-a)));return u*u*(3-2*u)};
     // Distinct biome palettes, with blended transitions instead of hard edges.
-    tone.setHex(h>6?0x678775:0x347b5d);
-    if(z>75)tone.lerp(new T.Color(h>5?0x32674c:0x368d61),blend(75,190,z));
-    if(z< -75)tone.lerp(new T.Color(h>6?0x45477e:0x4b5297),blend(75,185,-z));
-    if(x< -90)tone.lerp(new T.Color(h>5?0xbcd5ee:0x779fbc),blend(90,195,-x));
-    if(x>90)tone.lerp(new T.Color(h>6?0x65458f:0x724ba7),blend(90,200,x));
-    if(x>162&&z>118)tone.lerp(new T.Color(h>6?0xb78b56:0xcfad6e),blend(118,215,z));
-    if(x>155&&z< -85)tone.lerp(new T.Color(h>6?0x663c45:0x794b4a),blend(85,190,-z));
+    tone.setHex(h>6?0x749d62:0x4a9a56);
+    if(z>75)tone.lerp(new T.Color(h>5?0x32754a:0x4caa62),blend(75,190,z));
+    if(z< -75)tone.lerp(new T.Color(h>6?0x6364a0:0x7b82bc),blend(75,185,-z));
+    if(x< -90)tone.lerp(new T.Color(h>5?0xe1ecf4:0x91bbd2),blend(90,195,-x));
+    if(x>90)tone.lerp(new T.Color(h>6?0x9061bc:0xa373d0),blend(90,200,x));
+    if(x>162&&z>118)tone.lerp(new T.Color(h>6?0xc99a54:0xe4bf74),blend(118,215,z));
+    if(x>155&&z< -85)tone.lerp(new T.Color(h>6?0x92503d:0xb46c48),blend(85,190,-z));
     if(pathDistance(x,z)<6.7)tone.lerp(new T.Color(0xb7a396),.24);
     // Underwater gravel + exposed rounded stone fade into the surrounding
     // biome. Uses the real sculpted terrain vertex colors, not a blue decal.
@@ -2012,14 +2021,15 @@ for (let j = 0; j < verts.length; j += 3) {
     const nx=normal.getX(vi),ny=normal.getY(vi),nz=normal.getZ(vi);
     const sunSide=Math.max(0,nx*(-.57)+ny*.75+nz*.34);
     const valleyShade=Math.min(.07,Math.max(0,(7-h)*.005));
-    const colorShade=Math.max(.50,.57+.29*sunSide-valleyShade);
-    tone.offsetHSL(0,.075,noise*.14-.012+Math.sin(x*.12+Math.sin(z*.08)*2)*Math.cos(z*.13)*.032);
+    const colorShade=Math.max(.65,.77+.23*sunSide-valleyShade);
+    const broadPatch=Math.sin(x*.032+Math.sin(z*.026)*2.1)*Math.cos(z*.035+Math.cos(x*.018));
+    const veins=Math.sin(x*.095+Math.sin(z*.058)*3)*Math.cos(z*.082);tone.offsetHSL(.025*broadPatch,.10,noise*.19+broadPatch*.075+veins*.035);
     groundColors.push(tone.r*colorShade,tone.g*colorShade,tone.b*colorShade)
 }
 geo.setAttribute("color", new T.Float32BufferAttribute(groundColors, 3)); // Use vertex-color-only unlit ground to avoid washed-out lighting and guarantee distinct biomes.
 const terrainMat = new T.MeshStandardMaterial({
     color:0xffffff,vertexColors:true,side:T.DoubleSide,fog:true,
-    map:terrainTexture,bumpMap:terrainTexture,bumpScale:.36,roughness:1,metalness:0
+    map:terrainTexture,bumpMap:terrainTexture,bumpScale:.58,roughness:1,metalness:0
 });
 let terrain = mesh(geo, terrainMat);
 terrain.castShadow = false;
@@ -2046,13 +2056,13 @@ function ground(x,z){if(inGrandBridge(x,z))return bridgeSurface(z);if(inOrigin(x
 // The shoreline is visual terrain only. The interior boundary is inset from the slope.
 function originSafeInterior(x,z){return Math.abs(x)<=ORIGIN_HALF_X-5&&z>=ORIGIN_BACK+5&&z<=ORIGIN_FRONT-5;}
 function inGateApproach(x,z){return Math.abs(x)<=BRIDGE_HALF-1&&z>=ORIGIN_FRONT-12&&z<=ORIGIN_FRONT;}
-function worldWalkable(x,z){return Math.abs(x)<=MAINLAND_LIMIT&&z>=MAINLAND_MIN_Z&&z<=MAINLAND_LIMIT||originSafeInterior(x,z)||inGateApproach(x,z)||inGrandBridge(x,z)&&Math.abs(x)<=BRIDGE_HALF-.8;}
+function worldWalkable(x,z){return Math.abs(x)<=MAINLAND_LIMIT&&z>=MAINLAND_MIN_Z&&z<=MAINLAND_LIMIT&&mainlandCoastMargin(x,z)>=12||originSafeInterior(x,z)||inGateApproach(x,z)||inGrandBridge(x,z)&&Math.abs(x)<=BRIDGE_HALF-.8;}
 // V14 CINEMATIC PERIMETER - mountains hide the rectangular terrain edge.
 // Three uninterrupted sculpted rock belts surround all four sides; the
 // nearest belt starts outside the playable map so players cannot climb out.
 const mountainMistMaterials=[];
 function buildMountainHorizon(){
- const count=98,rows=5;
+ const count=150,rows=8;
  const palettes=[
   [0x51506f,0x8a82b8,0xc6badc], // northern astral crags
   [0x635069,0x92728f,0xd0a3a1], // eastern volcanic ridges
@@ -2062,23 +2072,25 @@ function buildMountainHorizon(){
  const locate=(side,d,s)=>side===0?[s,-d]:side===1?[d,s]:side===2?[s,d]:[-d,s];
  for(let side=0;side<4;side++)for(let layer=2;layer>=0;layer--){
   const positions=[],colors=[],indices=[],uvs=[];
-  const edge=side===0?440:MAINLAND_EDGE,start=edge-3+layer*82,depth=95,levels=[0,.55,1,.82,.06];
+  const edge=side===0?440:MAINLAND_EDGE,start=edge-12+layer*65,depth=118;
   const low=new T.Color(palettes[side][0]),mid=new T.Color(palettes[side][1]),high=new T.Color(palettes[side][2]);
   for(let i=0;i<=count;i++){
    const along=-(MAINLAND_EDGE+125)+i*(MAINLAND_EDGE+125)*2/count;
    const wave=.74+.17*Math.sin(along*.017+side*1.7+layer*.9)
        +.11*Math.sin(along*.041+layer*1.9+side*.8)
        +.08*Math.sin(along*.09+side*2.1+layer*4);
-   const height=(layer===0?64:layer===1?105:151)*Math.max(.47,wave);
+   const peak=Math.pow(Math.max(0,.5+.5*Math.sin(along*.028+side*2.4+layer*3.1)),2.3);const valley=.35+.65*Math.pow(.5+.5*Math.sin(along*.009+side*2.3+layer*1.8),.68);
+   const height=(layer===0?72:layer===1?132:205)*Math.max(.21,wave*valley)+peak*(35+layer*28);
    const groundBase=mainlandGround(...locate(side,edge-4,Math.max(-edge+1,Math.min(edge-1,along))));
    for(let j=0;j<=rows;j++){
-    const t=j/rows,at=start+t*depth;
-    const [px,pz]=locate(side,at,along+Math.sin(t*5+i*.08+side)*2.3);
-    const bump=levels[j===rows?4:j];
-    const y=groundBase-20+height*bump;
-    positions.push(px,y,pz);uvs.push(i/count*8,t*4);
+    const t=j/rows,curvature=26*Math.sin(along*.011+side*1.8)+19*Math.cos(along*.024+layer),at=start+t*depth+curvature;
+    const [px,pz]=locate(side,at,along+Math.sin(t*5+i*.08+side)*9);
+    const crest=.36+.17*Math.sin(along*.016+layer),bump=Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(t,.77+crest*.6))),1.15);
+    const crag=Math.sin(along*.071+t*16+layer*4)*Math.sin(Math.PI*t)*height*.075;
+    const y=-19+Math.max(0,groundBase*.3)+height*bump+crag;
+    positions.push(px,y,pz);uvs.push(px/21,pz/21);
     const c=low.clone().lerp(mid,Math.min(1,t*.9)).lerp(high,bump*(.33+.18*layer));
-    const shade=.82+.1*Math.sin(i*.38+side*.8)+.065*Math.cos(i*.84+j);
+    const shade=.78+.15*Math.sin(i*.38+side*.8)+.095*Math.cos(i*.84+j);if(bump>.72&&side!==1)c.lerp(new T.Color(side===3?0xf0f5f7:0xb7c6c3),(bump-.72)*1.7);
     c.multiplyScalar(shade);
     colors.push(c.r,c.g,c.b);
     if(i<count&&j<rows&&!(side===0&&Math.abs(along)<150)){
@@ -2093,7 +2105,7 @@ function buildMountainHorizon(){
   geometry.setAttribute("uv",new T.Float32BufferAttribute(uvs,2));
   geometry.setIndex(indices);geometry.computeVertexNormals();
   const material=new T.MeshStandardMaterial({
-   color:0xffffff,vertexColors:true,roughness:1,metalness:0,
+   color:0xffffff,vertexColors:true,roughness:1,metalness:0,map:terrainTexture,bumpMap:terrainTexture,bumpScale:1.1,
    flatShading:true,side:T.DoubleSide,depthWrite:true
   });
   const ridge=new T.Mesh(geometry,material);
@@ -2976,7 +2988,7 @@ function buildOriginIsland(){
  const ringCount=perimeter.length,grassColor=new T.Color(0x6d9270),sandColor=new T.Color(0x9d917f),rockColor=new T.Color(0x5e6278);
  for(let j=0;j<=rings;j++){const t=j/rings,u=t*t*(3-2*t);
   for(let i=0;i<=ringCount;i++){const [x,z]=perimeter[i%ringCount],dx=x/118,dz=(z-ORIGIN_Z)/112,n=Math.hypot(dx,dz)||1;
-   const distance=43*t,xx=x+dx/n*distance,zz=z+dz/n*distance;
+   const angle=Math.atan2(dz,dx),distance=(53+17*Math.sin(angle*3+.4)+12*Math.cos(angle*5-1.1)+8*Math.sin(angle*7))*t,xx=x+dx/n*distance,zz=z+dz/n*distance;
    const start=mainlandGround(x,z-ORIGIN_Z),end=-18+.8*Math.sin(i*.9),y=start+(end-start)*u;
    shorelinePositions.push(xx,y,zz);shorelineUV.push((xx+118)/18,(zz-ORIGIN_BACK)/18);
    const c=grassColor.clone().lerp(sandColor,Math.min(1,t*2.1)).lerp(rockColor,Math.max(0,(t-.5)*2));shorelineColors.push(c.r,c.g,c.b);
@@ -6961,8 +6973,8 @@ function updateBiomeFog(){
  const biome=biomeAt(player.position.x,player.position.z);
  fogTarget.setHex(biomeFogColors[biome]||0x66758c);
  fogTarget.lerp(nightFog,nightAmount*.85);scene.fog.color.lerp(fogTarget,.075);
- const targetDensity=biome==="Astral Highlands"?.0017:
-  biome==="Frozen Expanse"?.0016:.00135;
+ const targetDensity=biome==="Astral Highlands"?.00095:
+  biome==="Frozen Expanse"?.00090:.00073;
  scene.fog.density+=(targetDensity-scene.fog.density)*.035;
 }
 
@@ -8865,9 +8877,9 @@ const hollowTrapFX=document.createElement("div");hollowTrapFX.id="hollowTrapFX";
 const hollowPrompt=document.createElement("div");hollowPrompt.id="hollowPrompt";hollowPrompt.hidden=true;document.body.append(hollowPrompt);
 function buildHollowEntrance(){
  // At the southern forest boundary, away from the central tower and arena.
- const candidates=[[-115,667],[-105,665],[-125,665],[-85,665],[110,665],[-100,655]];
+ const candidates=[[-115,655],[-105,650],[-125,650],[-85,650],[110,650],[-100,640]];
  let point=candidates.map(([x,z])=>({x,z,y:safeSavePoint(x,z-19)})).find(p=>p.y!==null);
- if(!point)point={x:-105,z:665,y:ground(-105,646)};
+ if(!point)point={x:-105,z:650,y:ground(-105,631)};
  const {x,z}=point,y=Math.max(point.y,ground(x,z)),root=new T.Group();root.position.set(x,y,z);root.scale.set(1.48,1.7,1.22);scene.add(root);
  const rock=new T.MeshStandardMaterial({color:0x545c57,map:mats.stone.map,roughness:.96}),dark=new T.MeshStandardMaterial({color:0x303b36,roughness:.92}),trim=new T.MeshStandardMaterial({color:0x9aa37e,roughness:.75}),glow=new T.MeshStandardMaterial({color:0x90e9b0,emissive:0x338c64,emissiveIntensity:1.1});
  // Massive cliffside sanctuary, 42 units wide and 31 high.
@@ -9217,7 +9229,7 @@ function buildFrontierScenery(){
   m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.computeBoundingSphere?.();group.add(m);
  }
  const chunk=110;
- for(let cz=-440;cz<540;cz+=chunk)for(let cx=-550;cx<550;cx+=chunk){
+ for(let cz=-440;cz<MAINLAND_LIMIT;cz+=chunk)for(let cx=-MAINLAND_LIMIT;cx<MAINLAND_LIMIT;cx+=chunk){
   const group=new T.Group(),tufts=[],stones=[],trunks=[],crowns=[];scene.add(group);const outer=Math.abs(cx+55)>390||cz+55>390;
   for(let i=0;i<(outer?78:32);i++){
    const x=cx+rand(i+cx*3,cz+41)*chunk,z=cz+rand(i+cz*7,cx+13)*chunk;
@@ -9226,7 +9238,7 @@ function buildFrontierScenery(){
    for(let j=0;j<(outer?3:2);j++){const dx=(rand(j+i,x)-.5)*3,dz=(rand(j+i,z)-.5)*3,xx=x+dx,zz=z+dz;if(worldWalkable(xx,zz)&&pathDistance(xx,zz)>5.6&&waterFreeFootprint(xx,zz,1))tufts.push([xx,ground(xx,zz)+.02,zz,scale,scale,scale,rand(j,x)*6.28,p[j%2]]);}
    if(outer&&i%7===0){stones.push([x,y+.22,z,scale*1.6,scale*.7,scale*1.1,i*.9,p[2]]);}
    if(outer&&i%15===0&&pathDistance(x,z)>11&&waterFreeFootprint(x,z,6)&&!["Sunstone Desert","Ember Wastes"].includes(biomeAt(x,z))&&canStand(x,z,y+.35)){
-    const h=4.8+scale*2.2;trunks.push([x,y+h*.5,z,scale,h,scale,i,null]);crowns.push([x,y+h*.65,z,2.0*scale,1.9*scale,2.0*scale,i,p[0]]);crowns.push([x+scale*.5,y+h*.9,z-.3,1.45*scale,1.5*scale,1.45*scale,i+.6,p[1]]);registerCollider(x,z,.8*scale,h);
+    const h=5.5+scale*3.3;trunks.push([x,y+h*.5,z,scale,h,scale,i,null]);crowns.push([x,y+h*.65,z,2.0*scale,1.9*scale,2.0*scale,i,p[0]]);crowns.push([x+scale*.5,y+h*.9,z-.3,1.45*scale,1.5*scale,1.45*scale,i+.6,p[1]]);registerCollider(x,z,.8*scale,h);
    }
   }
   batch(tuftGeo,grass,tufts,group);batch(rockGeo,stone,stones,group);batch(trunkGeo,bark,trunks,group);batch(crownGeo,foliage,crowns,group);
@@ -9236,7 +9248,7 @@ function buildFrontierScenery(){
 buildFrontierScenery();
 function updateFrontierWind(t){
  frontierWindTime.value=hudPrefs.reduced?0:t;
- const radius=hudPrefs.performance?155:245,r2=radius*radius;
+ const radius=hudPrefs.performance?185:340,r2=radius*radius;
  for(const chunk of frontierScenery){const dx=chunk.x-player.position.x,dz=chunk.z-player.position.z;chunk.group.visible=highView||dx*dx+dz*dz<r2;}
 }
 
@@ -9604,7 +9616,7 @@ function animateOpeningInfinity(v,s){
  const loss=natureEase((s-13.85)/2),g=v.infinity,steal=natureEase((s-14.1)/5.65),capture=natureEase((s-13.85)/1.2),fade=1-natureEase((s-19.35)/.55);
  // The crystal breaks into six shards; the Infinity itself is seized,
  // compressed into a captive shape and carried beyond the mountains.
- const start=new T.Vector3(0,230,-155),destination=new T.Vector3(citadelSite.x,418,citadelSite.z);
+ const start=new T.Vector3(0,230,-155),destination=new T.Vector3(citadelSite.x,650,citadelSite.z);
  g.position.copy(start).lerp(destination,steal);g.position.y+=Math.sin(Math.PI*steal)*150;
  g.scale.setScalar(1-.91*capture);g.visible=fade>.001;g.rotation.y=Math.sin(s*.24)*.045+steal*1.4;g.rotation.z=Math.sin(s*.4)*.018+steal*.3;
  v.infinityGlow.material.color.setHex(capture>.08?0xff345b:0xac89ff);
@@ -9740,7 +9752,7 @@ function guardianLane(index,distance=0){
 
 /* Persistent sealed rulers: these are deliberately silent landmarks until
    Chapter VIII introduces the first real aura combat and rescue trials. */
-const GUARDIAN_CORNER_TARGETS=Object.freeze({frost:[-625,470],forest:[115,615],crystal:[625,125],ember:[625,-350],astral:[90,-365],desert:[620,620]});
+const GUARDIAN_CORNER_TARGETS=Object.freeze({frost:[-625,470],forest:[115,615],crystal:[625,125],ember:[625,-350],astral:[90,-365],desert:[570,575]});
 function guardianShrineSite(spec){
  const target=GUARDIAN_CORNER_TARGETS[spec.id],region=ASCENSION_REGIONS.find(r=>r.id===spec.id);
  const awayFromHollow=(x,z)=>!hollowEntrance||Math.hypot(x-hollowEntrance.x,z-hollowEntrance.z)>135;
@@ -10016,6 +10028,7 @@ function beginOpeningCinematic(){
  v.sparkLight=new T.PointLight(0xb8baff,0,22,1.5);root.add(v.sparkLight);
  openingInfinity(v,energy);v.guardianBattle=buildOpeningGuardians(v,energy);fractureScars.visible=false;
  const rubbleGeo=new T.DodecahedronGeometry(1,0),rubbleMat=new T.MeshStandardMaterial({color:0x74606b,roughness:1,flatShading:true});v.towerDebris=v.fragments.map(()=>{const m=new T.InstancedMesh(rubbleGeo,rubbleMat,30);m.frustumCulled=false;m.visible=false;root.add(m);return m;});
+ v.hollowTendrils=[];for(let i=0;i<7;i++){const m=mesh(new T.CylinderGeometry(.35,1,1,7,1,true),energy(0xff1742,0),root);m.visible=false;m.castShadow=false;v.hollowTendrils.push(m);}
  v.hollowShade=new T.Group();root.add(v.hollowShade);v.hollowShade.visible=false;const shadeMat=new T.MeshBasicMaterial({color:0x07070d});const shadowHead=mesh(new T.IcosahedronGeometry(1,0),shadeMat,v.hollowShade,0,0,0);shadowHead.scale.set(13,18,9);shadowHead.castShadow=false;const eyes=new T.MeshBasicMaterial({color:0xff2636,fog:false});for(const side of [-1,1]){const eye=box(5.4,1.2,.4,eyes,v.hollowShade,side*4.1,2.5,-8.5);eye.rotation.z=-side*.28;eye.castShadow=false;}
  v.curseAnimals=new T.Group();root.add(v.curseAnimals);v.curseAnimals.visible=false;v.curseCreatures=Array.from({length:3},(_,i)=>{const a=makeAuraAnimal(v.curseAnimals,i,i);a.root.position.set((i-1)*3,0,-.6+(i%2)*1.4);a.root.scale.setScalar(1.8);return a;});
  v.wingsVisible=glideWings.visible;v.wingsRotation=glideWings.rotation.clone();v.yaw=yaw;v.pitch=pitch;v.distance=distance;
@@ -10049,7 +10062,7 @@ function updateOpeningCinematic(dt,t){
  sun.intensity*=1-shadow*.63;hemisphere.intensity*=1-shadow*.45;renderer.toneMappingExposure*=1-shadow*.22;
  if(scene.fog&&v.fogColor)scene.fog.color.copy(v.fogColor).lerp(new T.Color(0x332332),shadow*.42);
  $("openingFade").style.opacity=String(s<.6?1-e(s/.6):0);
- const story=s<3.4?"The Origin Crystal powered the Infinity and gave life to every creature.":s<5?"From the Infinity, aura flowed into every corner of the world.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"With the rulers sealed in stone, he reached for the Origin Crystal.":s<15.8?"The Origin Crystal broke. Its light was torn from the sky.":s<18.5?"The Null stole the Infinity itself.":s<20.08?"The six pieces of the Origin Crystal remained.":s<24?"With a flick of his hands, he hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<30.5?"The curse spread to the creatures of the world.":s<33.5?"Their auras twisted. He dragged them into the Hollow.":s<38.5?"A small spark of the Origin survived.":s<45?"A trace of the Infinity escaped its captor and found a traveler.":"You carry its residual aura, not the Infinity itself. Restore the Origin to strengthen it.";
+ const story=s<3.4?"The Origin Crystal powered the Infinity and gave life to every creature.":s<5?"From the Infinity, aura flowed into every corner of the world.":s<9.5?"Then the Null appeared beyond the mountains.":s<13.9?"With the rulers sealed in stone, he reached for the Origin Crystal.":s<15.8?"The Origin Crystal broke. Its light was torn from the sky.":s<18.5?"The Null stole the Infinity itself.":s<20.08?"The six pieces of the Origin Crystal remained.":s<24?"With a flick of his hands, he hurled them into the earth.":s<28.8?"Towers rose to imprison their power.":s<29.8?"The curse reached the living creatures.":s<31.5?"The Heart of nature was drawn into a forgotten sanctuary.":s<33.5?"The creatures followed its stolen light. The Hollow sealed them inside.":s<38.5?"A small spark of the Origin survived.":s<45?"A trace of the Infinity escaped its captor and found a traveler.":"You carry its residual aura, not the Infinity itself. Restore the Origin to strengthen it.";
  if(v.caption!==story){v.caption=story;$("openingCaption").textContent=story;}
  updateAuraWildlife(t,v,s);v.curseAnimals.visible=false;
  const core=v.corePoint,monster=v.monster,giant=v.nullRoot,base=spawnHub.topY;
@@ -10109,18 +10122,24 @@ function updateOpeningCinematic(dt,t){
   else {const q=e((s-23.7)/5.1);openingOrbit(v,vec(-35,54,-30),.76,.30,790,620,345,510,q,76);}
  }else if(s<33.5){
   for(const f of v.fragments){f.m.visible=false;f.t.site.towerRoot.position.copy(f.t.pos);f.t.site.towerRoot.visible=f.t.visible;}for(const line of v.forceLines)line.visible=false;for(const trail of v.shardTrails)trail.visible=false;for(const wave of v.groundWaves)wave.material.opacity=0;
-  if(hollowEntrance){const h=hollowEntrance,p=e((s-28.8)/3.2);const hand=vec(h.x-12,h.y+70-29*p,h.z-15);poseOpeningArm(v,left,hand,new T.Euler(1.1*p,0,.28),.3+p*.65,2.8);
-   v.hollowShade.visible=p>.30;v.hollowShade.position.set(h.x,h.y+38,h.z+4);v.hollowShade.scale.setScalar(.85+.15*p);renderer.toneMappingExposure*=.65;
-   h.root.visible=true;h.root.position.y=h.y-38*(1-p);h.vines.visible=true;h.vines.scale.setScalar(Math.max(.01,p));
-   v.heart.visible=s<31.7;v.heart.position.set(h.x,h.y+65*(1-p)+3,h.z-3);v.heart.scale.setScalar(4.2*(1-.7*p));v.heart.rotation.y=s;v.curse.visible=true;v.curse.position.set(h.x,h.y+.5,h.z);for(let i=0;i<v.curse.children.length;i++){const m=v.curse.children[i];m.scale.setScalar(1+p*(15+i*6));m.material.opacity=.72*(1-e((s-31.6)/1.7));}
-   if(s<30.0&&auraWildlife.length){const a=auraWildlife.find(a=>a.index===0)||auraWildlife[0],pos=a.root.position,q=e((s-28.8)/1.2);a.root.rotation.y=0;openingOrbit(v,pos,2.5,3.38,6.9,4.3,2.8,1.7,q,51,1.02);}
-   else if(s<31.3){const q=e((s-30)/1.3);openingOrbit(v,vec(h.x,h.y+14,h.z),2.72,3.27,96,64,18,9,q,59,6);}
-   else{const q=e((s-31.3)/2.2);v.curseAnimals.visible=true;v.curseAnimals.position.set(h.x,h.y+.15,h.z-24);for(const a of v.curseCreatures){poseAuraAnimal(a,t,1,false);a.root.rotation.y=0;a.root.position.z=-.6+(a.index%2)*1.4+q*4;a.root.scale.setScalar(1.8*(1-q*.4));}openingOrbit(v,vec(h.x,h.y+1.5,h.z-21),2.7,3.52,13,10,2.2,1.0,q,55,.4);}
+  if(hollowEntrance){const h=hollowEntrance,p=e((s-29.5)/1.7),capture=e((s-30.4)/1.75),seal=e((s-32.45)/.75);
+   // A cursed fissure awakens in the cliff. The creature close-up comes first,
+   // then a large establishing shot, then a low shot into the sealed sanctuary.
+   v.hollowShade.visible=p>.05&&seal<.99;v.hollowShade.position.set(h.x,h.y+32,h.z+9);v.hollowShade.scale.setScalar((.6+.68*p)*(1-seal*.75));
+   h.root.visible=true;h.root.position.y=h.y-18*(1-p);h.vines.visible=true;h.vines.scale.setScalar(Math.max(.01,p));
+   v.heart.visible=s>=29.7&&capture<.995;v.heart.position.set(h.x+24*(1-capture),h.y+32*(1-capture)+7,h.z-49*(1-capture)-4);v.heart.scale.setScalar(3.2*(1-.65*capture));v.heart.rotation.y=s*2.2;
+   v.curse.visible=true;v.curse.position.set(h.x,h.y+1,h.z-13);for(let i=0;i<v.curse.children.length;i++){const m=v.curse.children[i];m.scale.setScalar(1+p*(19+i*8));m.material.opacity=.65*(1-seal);}
+   for(let i=0;i<v.hollowTendrils.length;i++){const m=v.hollowTendrils[i],a=i*2.39996,reach=e((s-29.8-i*.055)/.8),source=vec(h.x+Math.cos(a)*5,h.y+9+i*.7,h.z-6),dest=vec(h.x+Math.cos(a)*(55-34*capture),h.y+8+Math.sin(a)*4,h.z-28-Math.abs(Math.sin(a))*42*(1-capture));m.visible=reach>0&&seal<.99;openingBone(m,source,source.clone().lerp(dest,reach),.8+Math.sin(s*11+i)*.25);m.material.opacity=.75*reach*(1-seal);}
+   setHollowDoor(p*(1-seal));
+   if(s<29.8&&auraWildlife.length){const a=auraWildlife.find(a=>a.index===0)||auraWildlife[0],pos=a.root.position,q=e((s-28.8));openingOrbit(v,pos,2.5,3.15,8,5.1,3,1.8,q,51,1.0);}
+   else if(s<31.5){const q=e((s-29.8)/1.7);openingOrbit(v,vec(h.x,h.y+18,h.z),2.40,3.18,170,105,68,33,q,65,4);}
+   else{const q=e((s-31.5)/2);v.curseAnimals.visible=seal<.99;v.curseAnimals.position.set(h.x,h.y+.25,h.z-36);for(const a of v.curseCreatures){poseAuraAnimal(a,t,1,true);a.root.rotation.y=Math.PI;a.root.position.z=-.6+(a.index%2)*2+q*24;a.root.scale.setScalar(1.8*(1-seal*.6));}openingOrbit(v,vec(h.x,h.y+6,h.z-16),3.63,3.18,46,27,8,3,q,61,4);}
+   if(s>32.45&&!v.hollowSealSound){v.hollowSealSound=true;gameSound("originBoom");}
   }
   if(!v.hollowSound){v.hollowSound=true;gameSound("originBoom");}
  }else if(s<38.5){
   // Quiet ground-level close-up: a tiny fragment vibrates, then a pencil-thin beam climbs out of frame.
-  giant.visible=false;v.curse.visible=false;v.heart.visible=false;v.hollowShade.visible=false;syncHollowEntrance();for(const m of v.towerDebris)m.visible=false;
+  giant.visible=false;v.curse.visible=false;v.heart.visible=false;v.hollowShade.visible=false;for(const m of v.hollowTendrils)m.visible=false;syncHollowEntrance();for(const m of v.towerDebris)m.visible=false;
   const age=s-33.5,charge=e((age-.3)/2.5),q=e((age-2.7)/1.6),h=195*q;
   const pedestal=spawnHub.root.localToWorld(new T.Vector3(0,5.55,-4)),floor=Math.max(pedestal.y,base+.45);
   v.spark.visible=true;v.spark.position.set(pedestal.x+Math.sin(age*41)*.075*charge,floor+.7+Math.abs(Math.sin(age*35))*.08*charge,pedestal.z+Math.cos(age*39)*.075*charge);
@@ -10170,10 +10189,10 @@ function chapterTenUnlocked(profile=state){
 }
 const citadelSite=Object.freeze({x:2070,z:-850,base:23,unlockChapter:10});
 function buildDistantCitadel(){
- const root=new T.Group();root.position.set(citadelSite.x,0,citadelSite.z);root.scale.setScalar(1.35);scene.add(root);
+ const root=new T.Group();root.position.set(citadelSite.x,0,citadelSite.z);root.scale.setScalar(2.1);scene.add(root);
  // Fog-independent silhouette, gently blended with the local haze in the animator.
  // No point lights, dynamic shadows, colliders, map entries, or network assets.
- const palette=[0x17101d,0x211520,0x30202c,0x100c15,0x3a2332];
+ const palette=[0x09070d,0x19101a,0x3b202e,0x06050a,0x2e1922];
  const materials=palette.map(c=>new T.MeshBasicMaterial({color:c,fog:false}));
  const basalt=materials[0],stone=materials[1],trim=materials[2],black=materials[3],rock=materials[4];
  const crimson=new T.MeshBasicMaterial({color:0xf71948,fog:false}),ember=new T.MeshBasicMaterial({color:0xff5d69,fog:false});
@@ -10184,7 +10203,7 @@ function buildDistantCitadel(){
  const c=(rt,rb,h,m,x,y,z,n=8)=>dry(cyl(rt,rb,h,m,root,x,y,z,n));
  const sp=(r,h,x,y,z,m=black)=>c(0,r,h,m,x,y+h*.5,z,6);
  // Local ocean lies wholly beyond the mountain belt; the island rises in jagged tiers.
- const sea=dry(mesh(new T.PlaneGeometry(560,650),waterMat,root,115,-13,0));sea.rotation.x=-Math.PI/2;
+ // Global animated ocean already surrounds the island.
  const island=c(138,184,40,basalt,0,1,0,13);island.scale.z=.83;
  const crown=c(107,140,19,stone,0,28,0,13);crown.scale.z=.80;
  for(let i=0;i<27;i++){const a=i*2.399963,r=117+(i%5)*8,x=Math.cos(a)*r,z=Math.sin(a)*r*.79,h=18+(i%7)*8;const m=dry(mesh(new T.DodecahedronGeometry(1,0),i%3===0?rock:basalt,root,x,7+h*.28,z));m.scale.set(12+(i%4)*6,h,11+(i%5)*3);m.rotation.set(i*.24,i*.71,.24*Math.sin(i));}
@@ -10216,6 +10235,9 @@ function buildDistantCitadel(){
  for(const x of [-41,41])for(let j=0;j<4;j++)for(const z of [-34,-8,18])slit(x,67+j*27,z,4,14,Math.PI/2);
  // Central red fissure and suspended, rotating arcane rings. The stolen
  // Infinity is not exposed or named; only a sinister energy signature is visible.
+ // Angular buttresses, broken crown, crimson fissures and an immense central spire.
+ for(const side of [-1,1]){for(let i=0;i<4;i++){const x=side*(46+i*15),z=32+i*9,h=103-i*12;const fin=b(9,h,21,black,x,40+h*.5,z);fin.rotation.z=-side*.20;sp(8,31,x,40+h,z,trim);slit(x,60+i*2,z+10,2.4,35,0);}const horn=sp(21,132,side*27,260,-45,black);horn.rotation.z=side*.25;}
+ c(13,23,77,black,0,325,-45,8);sp(18,114,0,362,-45,black);slit(0,327,-22,5.5,83,0);
  const heart=dry(mesh(new T.OctahedronGeometry(1,0),crimson,root,0,300,-45));heart.scale.set(9,19,9);
  const rings=Array.from({length:3},(_,i)=>{const m=dry(torus(29+i*10,.62,glow.clone(),root,0,300,-45));return m;});
  const haze=dry(mesh(new T.SphereGeometry(61,14,10),glow.clone(),root,0,270,-34));haze.scale.set(1,1.45,1);haze.material.opacity=.07;
@@ -10230,7 +10252,7 @@ function animateDistantCitadel(t){
  const v=distantCitadel;if(!v||v.lastTick===t)return;v.lastTick=t;
  const distance=Math.hypot(camera.position.x-citadelSite.x,camera.position.z-citadelSite.z),motion=hudPrefs.reduced?0:1;
  // Atmospheric depth, but retain a dark silhouette above the ridgeline.
- const haze=Math.min(.55,Math.max(.10,(distance-350)/2600));v.hazeColor.copy(scene.fog.color);
+ const haze=Math.min(.28,Math.max(.05,(distance-350)/4800));v.hazeColor.copy(scene.fog.color);
  v.materials.forEach((m,i)=>m.color.copy(v.baseColors[i]).lerp(v.hazeColor,haze*(.62+(i===4?.30:0))));
  v.waterMat.color.setHex(0x26354a).lerp(v.hazeColor,haze*.75);
  v.crimson.color.setHSL(.962,.89,.38+.10*Math.sin(t*2.0)*motion);v.heart.rotation.set(t*.14*motion,t*.42*motion,t*.11*motion);
