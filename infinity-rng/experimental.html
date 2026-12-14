@@ -1713,7 +1713,7 @@ reservedSites.push({x:-137,z:-81,r:27});
 function towerClear(x,z,r=0){return Object.values(WORLD_LAYOUT).every(v=>Math.hypot(x-v.x,z-v.z)>34+r&&Math.hypot(x-v.fx,z-v.fz)>24+r)&&Math.hypot(x+137,z+81)>27+r;}
 // The river runs visibly from the western mountain waterfall all the way
 // to the eastern rim. Scenery always respects the bank, not only the water.
-const RIVER_START=-522,RIVER_END=549;
+const RIVER_START=-522,RIVER_END=700,RIVER_MOUTH_START=535;
 // River levels now follow a smoothed natural valley profile rather than an
 // arbitrary flat-world -15 to +2 grade that created giant artificial cliffs.
 const riverProfileCache=new Map(),RIVER_PROFILE_SPACING=12;
@@ -1732,7 +1732,7 @@ function riverProfileSample(x){
 function riverBedElevation(x){
  const x0=Math.floor(x/RIVER_PROFILE_SPACING)*RIVER_PROFILE_SPACING;
  const t=(x-x0)/RIVER_PROFILE_SPACING;
- return riverProfileSample(x0)*(1-t)+riverProfileSample(x0+RIVER_PROFILE_SPACING)*t;
+ const inland=riverProfileSample(x0)*(1-t)+riverProfileSample(x0+RIVER_PROFILE_SPACING)*t;const u=Math.max(0,Math.min(1,(x-RIVER_MOUTH_START)/(RIVER_END-RIVER_MOUTH_START))),q=u*u*(3-2*u);return inland*(1-q)+(-14.05)*q;
 }
 function waterFreeFootprint(x,z,radius=0){
  if(x<RIVER_START-12-radius||x>RIVER_END+6+radius)return true;
@@ -2012,6 +2012,9 @@ for (let z = Math.round((MAINLAND_MESH_MIN_Z/SIZE+.5)*GRID); z < GRID; z++)
   }
  }
 })();
+// Carve the estuary after smoothing and beach blending so water cannot
+// disappear under a raised sand shelf. This also defines collision terrain.
+for(let i=0;i<verts.length;i+=3){const x=verts[i],z=verts[i+2];if(x<510)continue;const dist=Math.abs(z-riverPathZ(x)),w=riverHalfWidth(x),u=Math.max(0,Math.min(1,(x-510)/45)),q=u*u*(3-2*u);const b=Math.max(0,Math.min(1,(dist-w-1.8)/30)),edge=b*b*(3-2*b);const floor=riverWaterHeight(x)-1.45;verts[i+1]=Math.min(verts[i+1],verts[i+1]+(floor-verts[i+1])*q*(1-edge));}
 let geo = new T.BufferGeometry();
 geo.setAttribute("position", new T.Float32BufferAttribute(verts, 3));
 geo.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
@@ -3290,7 +3293,7 @@ let roadLampMaterial=null,roadGlowMesh=null;const roadLightPool=[];
 // the visual gaps caused by the old two-vertex-wide ribbons.
 const roadSpatialIndex=new Map(),ROAD_CELL=22;
 const riverCrossings=[];
-function isRiverWater(x,z){return x>RIVER_START&&x<RIVER_END&&Math.abs(z-riverPathZ(x))<8.75;}
+function isRiverWater(x,z){return x>RIVER_START&&x<RIVER_END&&Math.abs(z-riverPathZ(x))<riverHalfWidth(x)+.3;}
 function bridgeAt(x,z,margin=0){for(const b of riverCrossings){const dx=x-b.x,dz=z-b.z,along=dx*b.tx+dz*b.tz,across=-dx*b.tz+dz*b.tx;if(Math.abs(along)<=b.length*.5+margin&&Math.abs(across)<=b.width*.5+margin)return b;}return null;}
 function bridgeDeckTop(x,z,b){if(!b)return Math.max(ground(x,z)+.43,riverWaterHeight(x)+1.45);const along=(x-b.x)*b.tx+(z-b.z)*b.tz,half=b.length*.5,blend=Math.min(1,Math.max(0,(half-Math.abs(along))/b.ramp));const edge=along<0?b.low:b.high;return edge+(b.deck-edge)*blend;}
 function riverCrossingLegal(x,z,y,airborne=false){if(!isRiverWater(x,z))return true;const b=bridgeAt(x,z,-.15);if(b)return y>=bridgeDeckTop(x,z,b)-1.5;return airborne&&y>riverWaterHeight(x)+1.6;}
@@ -4872,11 +4875,13 @@ const worldBridges=[];
 // Rerouted upstream of the plaza and challenge shrines: never through their pads.
 // Keeps a continuous river with crossings automatically rebuilt on the new line.
 function riverPathZ(x){
- return 153+10*Math.sin(x*.008)+4*Math.sin(x*.04)
+ const inland=153+10*Math.sin(x*.008)+4*Math.sin(x*.04)
    -16*Math.exp(-Math.pow((x-110)/80,2))
    +12*Math.exp(-Math.pow((x+36)/47,2))
    -15*Math.exp(-Math.pow((x-255)/42,2));
+ const u=Math.max(0,Math.min(1,(x-500)/170)),q=u*u*(3-2*u);return inland*(1-q)+245*q;
 }
+function riverHalfWidth(x){const t=Math.max(0,Math.min(1,(x-610)/90));return 8.45+6.55*t*t;}
 function riverWaterHeight(x){
  // Constant cross-channel water level, gentle west->east decline.
  // Never sample the river's bank as its surface: that made blue wedges.
@@ -4886,7 +4891,7 @@ const riverFlowMaterial=new T.ShaderMaterial({
  uniforms:{uTime:{value:0}},
  transparent:true,depthWrite:true,depthTest:true,side:T.DoubleSide,
  vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
- fragmentShader:"uniform float uTime;varying vec2 vUv;void main(){float flow=vUv.y*5.2-uTime*.68;float ripple=sin(flow*2.4+sin(vUv.x*11.0)*.45)*.042;float fleck=pow(max(0.0,sin(flow*4.3+vUv.x*21.0)),14.0)*.095;float shore=1.0-smoothstep(.0,.14,min(vUv.x,1.0-vUv.x));vec3 deep=vec3(.035,.18,.25);vec3 light=vec3(.12,.40,.46);vec3 color=mix(deep,light,.42+.17*sin(vUv.x*6.283+flow*.12));color+=vec3(ripple*.45,ripple*.68,ripple*.7)+fleck*vec3(.35,.6,.76)+shore*.055*vec3(.65,.8,.8);gl_FragColor=vec4(color,.90);}"
+ fragmentShader:"uniform float uTime;varying vec2 vUv;void main(){float flow=vUv.y*5.2-uTime*.68;float ripple=sin(flow*2.4+sin(vUv.x*11.0)*.45)*.042;float fleck=pow(max(0.0,sin(flow*4.3+vUv.x*21.0)),14.0)*.095;float mouth=smoothstep(18.5,20.0,vUv.y);float shore=(1.0-smoothstep(.0,.14,min(vUv.x,1.0-vUv.x)))*(1.0-mouth);vec3 deep=vec3(.035,.18,.25);vec3 light=vec3(.12,.40,.46);vec3 color=mix(deep,light,.42+.17*sin(vUv.x*6.283+flow*.12));color+=vec3(ripple*.45,ripple*.68,ripple*.7)+fleck*vec3(.35,.6,.76)+shore*.055*vec3(.65,.8,.8);color=mix(color,vec3(.045,.17,.25),mouth*.76);gl_FragColor=vec4(color,.90*(1.0-smoothstep(19.65,20.0,vUv.y)));}"
 });
 function makeWaterSurface(positions,uvs,indices){
  const geo=new T.BufferGeometry();
@@ -4908,7 +4913,7 @@ function riverStripGeometry(first,last,segments,inner,outer,side,material){
  for(let i=0;i<=segments;i++){
   const x=first+(last-first)*i/segments,center=riverPathZ(x);
   for(let k=0;k<=lanes;k++){
-   const d=inner+(outer-inner)*k/lanes,z=center+side*d;
+   const d=inner+(outer-inner)*k/lanes+(riverHalfWidth(x)-8.45),z=center+side*d;
    vertices.push(x,ground(x,z)+.075,z);
    uvs.push(i/segments*19,k/lanes);
    if(i<segments&&k<lanes){
@@ -4925,7 +4930,7 @@ function riverStripGeometry(first,last,segments,inner,outer,side,material){
  obj.castShadow=false;obj.receiveShadow=false;scene.add(obj);
 }
 function authoredRiver(){
- const first=RIVER_START,last=RIVER_END,segments=304,width=8.45,lanes=8;
+ const first=RIVER_START,last=RIVER_END,segments=350,lanes=8;
  const positions=[],uvs=[],indices=[];
  // Visible banks, sand and stones frame the river instead of flat cyan grass.
  for(const side of [-1,1]){
@@ -4936,7 +4941,7 @@ function authoredRiver(){
   const x=first+(last-first)*i/segments,center=riverPathZ(x);
   // The waterfall touches a broad headwater basin; no random river fade-in.
   const headTaper=.72+.28*Math.min(1,Math.max(0,(x-first)/14));
-  const halfWidth=width*headTaper;
+  const halfWidth=riverHalfWidth(x)*headTaper;
   for(let k=0;k<=lanes;k++){
    const across=k/lanes*2-1,z=center+halfWidth*across;
    positions.push(x,riverWaterHeight(x)+.018*Math.sin(x*.15+across*3),z);
@@ -4960,7 +4965,7 @@ function buildRiverbankStones(){
  for(let i=0;i<220;i++){
   const u=(i+.5)/220,x=RIVER_START+16+u*(RIVER_END-RIVER_START-32);
   const side=i%2?1:-1;
-  const radius=19+(i%7)*.86,z=riverPathZ(x)+side*radius;
+  const radius=19+(i%7)*.86+(riverHalfWidth(x)-8.45),z=riverPathZ(x)+side*radius;
   if(pathDistance(x,z)<11||worldColliders.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+3))continue;
   if(Math.abs(z)>414)continue;
   const size=.52+(i*13%9)*.11;
