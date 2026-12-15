@@ -7903,7 +7903,7 @@ function updateHollowRise(cine,dt,t){
 }
 function disposeHollowRise(cine){const v=cine?.hollowRise;if(!v)return;scene.remove(v.root);v.dustGeo.dispose();v.dustMat.dispose();v.ring.geometry.dispose();v.ring.material.dispose();cine.hollowRise=null;}
 
-function finishOriginCinematic(){const cine=originCinematic;if(!cine||cine.unlockAt!==undefined)return;try{igniteOrigin();}catch(e){console.warn("Origin ignition fallback",e);}disposeHollowRise(cine);syncHollowEntrance();hollowCutFade.style.opacity=0;cine.unlockAt=0;originCineOverlay.hidden=false;document.body.classList.add("origin-cinematic");originCineOverlay.classList.add("origin-unlock");originCineOverlay.querySelector("small").textContent="CHAPTER II · ORIGIN REBORN";originCineOverlay.querySelector("strong").textContent="ORIGIN’S ECHO UNLOCKED";originCineOverlay.querySelector("span").textContent="Permanent +20% base luck · Infinity Ascendant · Origin customization unlocked.";$("originCineSkip").hidden=true;gameSound("milestone");}
+function finishOriginCinematic(){const cine=originCinematic;if(!cine||cine.unlockAt!==undefined)return;try{igniteOrigin();syncOriginHomes(true);}catch(e){console.warn("Origin ignition fallback",e);}disposeHollowRise(cine);syncHollowEntrance();hollowCutFade.style.opacity=0;cine.unlockAt=0;originCineOverlay.hidden=false;document.body.classList.add("origin-cinematic");originCineOverlay.classList.add("origin-unlock");originCineOverlay.querySelector("small").textContent="CHAPTER II · ORIGIN REBORN";originCineOverlay.querySelector("strong").textContent="ORIGIN’S ECHO UNLOCKED";originCineOverlay.querySelector("span").textContent="Permanent +20% base luck · Infinity Ascendant · Origin customization unlocked.";$("originCineSkip").hidden=true;gameSound("milestone");}
 function updateOriginCinematic(dt,t){
  const cine=originCinematic;if(!cine)return;if(cine.unlockAt!==undefined){cine.unlockAt+=dt;if(cine.unlockAt>=2.8)completeOriginCinematic();return;}if(cine.hollowRise){updateHollowRise(cine,dt,t);return;}cine.elapsed+=dt;const s=cine.elapsed,fx=cine.fx;
  if(hudPrefs.reduced){if(s>=.6)igniteOrigin();animateSpawnHub(t);skySphere.position.copy(camera.position);renderer.render(scene,camera);if(s>=2.4)finishOriginCinematic();return;}
@@ -7915,7 +7915,7 @@ function updateOriginCinematic(dt,t){
  const orbit=easing(s/7.8),angle=.35+orbit*1.3,rad=64+32*easing((s-2)/2.7)-17*easing((s-5.3)/2.4);
  const target=new T.Vector3(Math.sin(angle)*rad,base+24+31*easing((s-1.6)/3.4),coreZ+Math.cos(angle)*rad);
  camera.position.lerpVectors(cine.camera,target,easing(s/.95));camera.lookAt(0,base+12+17*easing((s-2.5)/2.2),coreZ);
- camera.fov=60+8*easing((s-2.8)/.65)-8*easing((s-4)/2);camera.updateProjectionMatrix();skySphere.position.copy(camera.position);
+ camera.fov=60+8*easing((s-2.8)/.65)-8*easing((s-4)/2);if(s>4.3){const q=easing((s-4.3)/2.8);camera.position.lerp(new T.Vector3(205,base+145,ORIGIN_Z+145),q);camera.lookAt(0,base+8,ORIGIN_Z);camera.fov=60;}camera.updateProjectionMatrix();skySphere.position.copy(camera.position);
  for(let i=0;i<fx.gems.length;i++){const a=i*Math.PI/3+s*.7,r=18*(1-easing((s-.4)/2.5)),g=fx.gems[i];g.visible=s<2.9;g.position.set(Math.cos(a)*r,2+7*easing(s/2.9)+Math.sin(s*2+i)*.55,Math.sin(a)*r);g.rotation.y=s*2+i;}
  const age=s-2.9;fx.beam.material.opacity=age>=0?Math.min(.65,age*3)*Math.max(0,1-age/3.2):0;fx.light.intensity=age>=0?16*Math.exp(-age*.85):2+Math.max(0,s)*2;
  for(let i=0;i<fx.rings.length;i++){const a=age-i*.22,ring=fx.rings[i];ring.visible=a>=0&&a<3.6;ring.scale.setScalar(3+Math.max(0,a)*52);ring.material.opacity=ring.visible?.85*(1-a/3.6):0;}
@@ -10153,7 +10153,7 @@ function updateOpeningGuardians(v,s,t){
   g.root.position.copy(p);g.root.rotation.y=intro||exile?Math.atan2(aim.x-p.x,aim.z-p.z):lane.heading;
   const petrify=e((q-.70)/.12);g.root.scale.setScalar(g.spec.height*(1-.17*petrify));g.root.visible=!exile||q<(g.spec.id==='forest'?.98:.86);
   const resistance=charge*(1-hit*.18)*(1-crystal),struggle=hit*(.20+.15*Math.sin(phase*4+i))*(1-crystal);
-  poseAncientGuardian(g,intro?localTime:phase+i*.29,walk,resistance,struggle,petrify,v.dummy,travel);if(exile){g.rig.position.y-=petrify*2.6;g.rig.rotation.x+=petrify*.28;g.head.rotation.x+=petrify*.21;for(const a of g.arms){a.upper.rotation.x+=petrify*.45;a.upper.rotation.z*=1-petrify*.65;}}
+  poseAncientGuardian(g,intro?localTime:phase+i*.29,walk,resistance,struggle,petrify,v.dummy,travel);if(exile){g.rig.position.y-=petrify*2.6;g.rig.rotation.x+=petrify*.28;g.head.rotation.x+=petrify*.21;for(const a of g.arms){a.upper.rotation.x+=petrify*.45;a.upper.rotation.z*=1-petrify*.65;}if(g.spec.id==='forest'){const crush=e((q-.62)/.30);g.rig.position.y-=crush*12;g.rig.rotation.x+=crush*.8;g.root.scale.y*=1-crush*.42;g.heart.visible=crush<.75;}}
   if(hit>0&&g.root.visible){g.rig.rotation.x-=hit*(.19+.035*Math.sin(phase*5+i));g.rig.rotation.z+=hit*.048*Math.sin(phase*6+i);g.head.rotation.x-=hit*.12;}
   g.root.updateMatrixWorld(true);
   const origin=g.arms[1].palm.getWorldPosition(new T.Vector3()),endpoint=aim.clone().add(new T.Vector3((i-2.5)*8,i%2*13,0)),dir=endpoint.clone().sub(origin).normalize(),start=origin.clone().addScaledVector(dir,1.1);
@@ -10271,15 +10271,16 @@ function buildHollowDescent(animals){
 }
 function renderHollowDescent(d,q,t,animals){
  const e=natureEase,walk=z=>-Math.min(35,Math.max(0,z/2.4))*.64;
- d.actors.forEach((a,i)=>{const z=Math.max(0,Math.min(99,5+q*94-i*3)),x=(i%2?1:-1)*(animals?1.5+i*.45:0);a.root.position.set(x,walk(z)+.2+Math.abs(Math.sin(t*7+i))*.20,z);a.root.rotation.y=Math.PI;if(animals)poseAuraAnimal(a,t,.65,true);});
+ d.actors.forEach((a,i)=>{const z=Math.max(0,Math.min(99,5+q*94-i*3)),x=(i%2?1:-1)*(animals?1.5+i*.45:0);a.root.position.set(x,walk(z)+.2+Math.abs(Math.sin(t*7+i))*.20,z);a.root.rotation.y=Math.PI;if(animals)poseAuraAnimal(a,t,.65,true);else poseOpeningCitizen(a.root,t,1);});
  if(d.heart){const z=Math.min(105,13+q*92);d.heart.position.set(0,walk(z)+2.6,z);d.heart.rotation.y=t;d.heart.scale.set(.7,1.3,.7);}
  const z=7+q*90;camera.position.set(0,walk(z-7)+5.2,z-7);camera.lookAt(0,walk(z+12)+2.5,z+12);camera.fov=66;camera.updateProjectionMatrix();renderer.render(d.world,camera);
 }
 function disposeHollowDescent(d){if(!d)return;const gs=new Set(),ms=new Set();d.world.traverse(o=>{if(o.isInstancedMesh)o.dispose?.();if(o.geometry)gs.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>ms.add(m));});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());d.world.clear();}
 function cloneOpeningCitizen(i){
  const p=rig.clone(true),coats=[0x496e81,0x764b54,0x596f46,0x69517e,0x9a7950,0x3d5964,0x8c5340,0x47577f,0x7a7750,0x42695a,0x815c75,0x596075],skins=[0xd9a988,0xa87552,0xf0c9a5,0x79503b,0xbd8c6e],hairs=[0x211a26,0x6b402c,0xb59055,0x3a302b,0x88817d];
- p.traverse(o=>{if(!o.isMesh)return;o.geometry=o.geometry.clone();const recolor=m=>{const n=m.clone();if(m===cloth||m===jacket)n.color.setHex(coats[i%12]);else if(m===skin)n.color.setHex(skins[i%5]);else if(m===hair)n.color.setHex(hairs[i%5]);else if(m===trim)n.color.setHex(i%2?0xceb27a:0x849ca7);return n;};o.material=Array.isArray(o.material)?o.material.map(recolor):recolor(o.material);o.castShadow=false;});p.scale.set(.91+(i%4)*.045,.88+(i%5)*.06,.91+(i%4)*.045);return p;
+ p.traverse(o=>{if(!o.isMesh)return;o.geometry=o.geometry.clone();const recolor=m=>{const n=m.clone();if(m===cloth||m===jacket)n.color.setHex(coats[i%12]);else if(m===skin)n.color.setHex(skins[i%5]);else if(m===hair)n.color.setHex(hairs[i%5]);else if(m===trim)n.color.setHex(i%2?0xceb27a:0x849ca7);return n;};o.material=Array.isArray(o.material)?o.material.map(recolor):recolor(o.material);o.castShadow=false;});p.scale.set(.91+(i%4)*.045,.88+(i%5)*.06,.91+(i%4)*.045);p.userData.openingLimbs={arms:arms.map(a=>rig.children.indexOf(a)),legs:legs.map(a=>rig.children.indexOf(a))};return p;
 }
+function poseOpeningCitizen(p,t,walk=0){const refs=p.userData.openingLimbs;if(!refs)return;refs.arms.forEach((i,j)=>{if(p.children[i])p.children[i].rotation.x=Math.sin(t*6+j*Math.PI)*.45*walk;});refs.legs.forEach((i,j)=>{if(p.children[i])p.children[i].rotation.x=-Math.sin(t*6+j*Math.PI)*.48*walk;});}
 function buildOpeningMemory(){
  const world=new T.Scene();world.background=new T.Color(0x080d15);world.fog=new T.FogExp2(0x101724,.002);
  world.add(new T.HemisphereLight(0x9ab5cf,0x49382c,.9));
@@ -10319,7 +10320,7 @@ function updateOpeningMemory(v,t){
  let caption,fade=0;
  if(age<6){m.old.visible=true;caption=age<3?"Our first island fell to a mysterious corruption.":"Forced to abandon their home, our people crossed the sea to a new island.";const q=e(age/6);camera.position.set(450+105-q*30,72+q*12,112-q*15);camera.lookAt(450,5,0);camera.fov=58;camera.updateProjectionMatrix();fade=Math.max(1-e(age/.7),e((age-5.4)/.6));renderer.render(m.world,camera);
  }else if(age<20){m.old.visible=false;const local=age-6;
-  const charge=e((local-5)/5),over=e((local-10)/4);m.crystal.rotation.y=age*.35;m.crystal.position.y=charge*3+over*2;m.glow.intensity=35+charge*75+over*(35+25*Math.sin(age*12));m.rings.forEach((g,i)=>{g.rotation.set(local*(.18+i*.12),i*.8+local*.2,i*.5);g.visible=local>=5;});m.pulse.visible=local>=10;m.pulse.scale.setScalar(1+((Math.max(0,local-10))*1.5%1)*40);m.veins.forEach((g,i)=>g.scale.y=2+i%4+over*.6*Math.sin(age*9+i));
+  m.people.children.forEach((p,i)=>{p.position.z=-48-Math.floor(i/4)*7-Math.min(local,4)*(.30+i%3*.12);p.rotation.y=Math.PI+Math.sin(i)*.28;poseOpeningCitizen(p,t+i*.17,local<4?.65:0);});const charge=e((local-5)/5),over=e((local-10)/4);m.crystal.rotation.y=age*.35;m.crystal.position.y=charge*3+over*2;m.glow.intensity=35+charge*75+over*(35+25*Math.sin(age*12));m.rings.forEach((g,i)=>{g.rotation.set(local*(.18+i*.12),i*.8+local*.2,i*.5);g.visible=local>=5;});m.pulse.visible=local>=10;m.pulse.scale.setScalar(1+((Math.max(0,local-10))*1.5%1)*40);m.veins.forEach((g,i)=>g.scale.y=2+i%4+over*.6*Math.sin(age*9+i));
   if(local<4){const q=e(local/4);caption="Beneath their new island, they built a civilization.";camera.position.set(8-8*q,10+8*q,25-25*q);camera.lookAt(0,9,-70);}
   else if(local<8){const q=e((local-4)/4);caption="Here they discovered the Origin Crystal.";camera.position.set(16-6*q,13+4*q,-54-5*q);camera.lookAt(0,12,-85);}
   else{const q=e((local-8)/6);caption=local<10.5?"Its power could shield their world from destruction.":"But the underground could no longer contain its energy.";camera.position.set(-14-q*8,18+q*10,-55+q*5);camera.lookAt(0,14,-85);}
@@ -10606,6 +10607,7 @@ function updateOpeningCinematic(dt,t){
   const p=v.escapedLight.position,scale=escaping?2.4:Math.max(.12,1.1*(1-e((s-44.1)/2.8)));v.escapedLight.scale.setScalar(scale);v.escapedHalo.position.copy(p);v.escapedHalo.scale.setScalar(scale*(3+.6*Math.sin(t*5)));
   for(let i=0;i<v.escapeMotes.count;i++){const a=i*2.39996+t*.8,rad=scale*(1+i%6*.35);const tail=escaping?v.escapeRoute.getPoint(e(Math.max(0,(s-17.9-i*.013)/2))):p;v.dummy.position.set(tail.x+Math.cos(a)*rad,tail.y+Math.sin(a)*rad,tail.z+(i%7-3)*scale);v.dummy.scale.setScalar(scale*(.12+i%3*.07));v.dummy.rotation.set(t,a,t*.7);v.dummy.updateMatrix();v.escapeMotes.setMatrixAt(i,v.dummy.matrix);}v.escapeMotes.instanceMatrix.needsUpdate=true;
  }
+ if(s>=14.55&&s<15.8){const q=e((s-14.55)/1.25);openingCamera(v,195+q*38,110+q*35,ORIGIN_Z+150,0,base+10,ORIGIN_Z,61);}
  if(s>=18.05&&s<18.67){const p=v.escapedLight.position;openingCamera(v,p.x+34,p.y+18,p.z+38,p.x,p.y,p.z,48);}
  if(s>=31.5&&s<33.3){if(!v.descent)v.descent=buildHollowDescent(true);renderHollowDescent(v.descent,(s-31.5)/1.8,t,true);}else if(s>=5&&s<9.5&&v.elapsed<GUARDIAN_BATTLE_START)renderOpeningRidge(v,s,t);else renderer.render(scene,camera);
  if(v.elapsed>=OPENING_DURATION)finishOpeningCinematic();
