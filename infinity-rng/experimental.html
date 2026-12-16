@@ -7615,15 +7615,15 @@ function finishWorldLoading(){
     if(checkRedeployBoard()){updateRedeployRide(dt,t);return;}
     const lookoutLocked=updateOriginLookout(dt,t);
     if(mpPanelOpen()){clock.getDelta();return;}
-    if(frameN%8===0||frameN===0){viewAltitude=Math.max(0,player.position.y-ground(player.position.x,player.position.z));highView=highView?viewAltitude>32:viewAltitude>46;const far=farGroundcover?viewAltitude>58:viewAltitude>76;if(far!==farGroundcover){farGroundcover=far;for(const m of altitudeGroundcover)m.visible=!far;}}
+    if(frameN%8===0||frameN===0){viewAltitude=Math.max(0,player.position.y-ground(player.position.x,player.position.z));highView=highView?viewAltitude>32:viewAltitude>46;const far=farGroundcover?viewAltitude>58:viewAltitude>76;if(far!==farGroundcover){farGroundcover=far;for(const m of altitudeGroundcover)m.visible=!far;sun.userData.shadowReady=false;}}
     updateGuideLayout();
     updateDayNight(dt);
     updateFrontierWind(t);if(frameN%(adaptiveDetail?5:3)===0)updateAuraWildlife(t);
-    if(!hudPrefs.performance||frameN%2===0){if(!highView)animateWind(t);if(player.position.z<-420)animateSpawnHub(t);}
+    if(!hudPrefs.performance||frameN%2===0){if(!highView)animateWind(t);if(player.position.z<-420&&(!highView||frameN%8===0))animateSpawnHub(t);}
     updateWorldWeather(t);if(frameN%8===0)updateBiomeFog();
     setWorldUniformTime(skyDomeMaterial,t,'sky');
     for(const mist of mountainMistMaterials)setWorldUniformTime(mist,t,'mountain mist');
-    if(frameN%((lowPowerDevice||hudPrefs.performance||adaptiveDetail)?4:2)===0){if(!highView)animateBiomeGeometry(t);animateRealmGateBanners(t);animateWaystations(t);animateWaterwheels(t);animateScenicFlocks(t);animateCliffBeacons(t);}
+    if(frameN%(highView?12:(lowPowerDevice||hudPrefs.performance||adaptiveDetail)?4:2)===0){if(!highView)animateBiomeGeometry(t);animateRealmGateBanners(t);animateWaystations(t);animateWaterwheels(t);animateScenicFlocks(t);animateCliffBeacons(t);}
     if(updateHollowEntrance(t))return;
     handleAdventureInteraction(t);if(frameN%3===0){updateMerchant();updateWaypoint();}
     if(!hudPrefs.reduced&&frameN%2===0)for(const {marker,y} of merchantMarkers){marker.position.y=y+Math.sin(t*1.8)*.45;marker.rotation.y=t*.65;}
@@ -7879,7 +7879,7 @@ function finishWorldLoading(){
 
     if(mapPanel.style.display!=="none"&&frameN%18===0)drawWorldMap();
     // Keep dynamic shadows near the active character, not fixed at spawn.
-    if(renderer.shadowMap.enabled&&(frameN%((lowPowerDevice||hudPrefs.performance||adaptiveDetail)?6:2)===0||!sun.userData.shadowReady)){
+    if(renderer.shadowMap.enabled&&(frameN%(highView?30:(lowPowerDevice||hudPrefs.performance||adaptiveDetail)?6:2)===0||!sun.userData.shadowReady)){
       // Stable shadow coverage; moving limbs and their shadows use the same frame.
       const extent=highView?72:125,shadowCam=sun.shadow.camera,changed=shadowCam.right!==extent;if(changed){shadowCam.left=-extent;shadowCam.right=extent;shadowCam.top=extent;shadowCam.bottom=-extent;shadowCam.far=highView?300:410;shadowCam.updateProjectionMatrix();}
       const step=extent*2/sun.shadow.mapSize.x,px=player.position.x,py=player.position.y,pz=player.position.z;
@@ -9625,7 +9625,7 @@ function buildFrontierScenery(){
  crownGeo.translate(0,1,0);
  const dummy=new T.Object3D(),color=new T.Color();
  function batch(geometry,material,items,group){
-  if(!items.length)return;const m=new T.InstancedMesh(geometry,material,items.length);m.castShadow=false;m.receiveShadow=true;
+  if(!items.length)return;const m=new T.InstancedMesh(geometry,material,items.length);m.castShadow=false;m.receiveShadow=true;m.userData.panoramaSmall=geometry===tuftGeo||geometry===rockGeo;
   for(let i=0;i<items.length;i++){const [x,y,z,sx,sy,sz,ry,c]=items[i];dummy.position.set(x,y,z);dummy.scale.set(sx,sy,sz);dummy.rotation.set(0,ry,0);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);if(c!==null)m.setColorAt(i,color.setHex(c));}
   m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.computeBoundingSphere?.();group.add(m);
  }
@@ -9650,7 +9650,7 @@ buildFrontierScenery();
 function updateFrontierWind(t){
  frontierWindTime.value=hudPrefs.reduced?0:t;
  const radius=introCinematic?2500:hudPrefs.performance?185:340,r2=radius*radius;
- for(const chunk of frontierScenery){const dx=chunk.x-player.position.x,dz=chunk.z-player.position.z;chunk.group.visible=highView||dx*dx+dz*dz<r2;}
+ for(const chunk of frontierScenery){const dx=chunk.x-player.position.x,dz=chunk.z-player.position.z,d2=dx*dx+dz*dz;chunk.group.visible=highView||d2<r2;for(const m of chunk.group.children){m.visible=!!introCinematic||!highView||!m.userData.panoramaSmall||d2<110*110&&viewAltitude<95;}}
 }
 
 $("hollowCodeForm").addEventListener("submit",e=>{
