@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Infinity RNG | Experimental V5.6.4</title><meta name="theme-color" content="#101321"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%22.5%22%20cy%3D%22.38%22%20r%3D%22.78%22%3E%3Cstop%20stop-color%3D%22%23303347%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23080b15%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22gold%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fffce9%22%2F%3E%3Cstop%20offset%3D%22.34%22%20stop-color%3D%22%23ffe19b%22%2F%3E%3Cstop%20offset%3D%22.68%22%20stop-color%3D%22%23dba44d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff1c7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20rx%3D%2214%22%20fill%3D%22url(%23bg)%22%20stroke%3D%22%23997345%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M32%204%2038%2012%2032%2018%2026%2012Z%22%20fill%3D%22%23fff2bc%22%2F%3E%3Cpath%20d%3D%22M32%2046%2037%2052%2032%2060%2027%2052Z%22%20fill%3D%22%23c78d42%22%2F%3E%3Cpath%20d%3D%22M32%2032C25%2023%2021%2019%2015%2019%208%2019%205%2025%205%2032s3%2013%2010%2013c6%200%2010-4%2017-13s11-13%2017-13c7%200%2010%206%2010%2013s-3%2013-10%2013c-6%200-10-4-17-13Z%22%20fill%3D%22none%22%20stroke%3D%22%239a622d%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M32%2032C25%2023%2021%2019%2015%2019%208%2019%205%2025%205%2032s3%2013%2010%2013c6%200%2010-4%2017-13s11-13%2017-13c7%200%2010%206%2010%2013s-3%2013-10%2013c-6%200-10-4-17-13Z%22%20fill%3D%22none%22%20stroke%3D%22url(%23gold)%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2023%2039%2041%22%20stroke%3D%22%23151421%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2023%2039%2041%22%20stroke%3D%22url(%23gold)%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%2025Q13%2017%2020%2023M45%2041Q51%2047%2056%2039%22%20fill%3D%22none%22%20stroke%3D%22%23fff5d5%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Infinity RNG | Experimental V5.6.5</title><meta name="theme-color" content="#101321"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%22.5%22%20cy%3D%22.38%22%20r%3D%22.78%22%3E%3Cstop%20stop-color%3D%22%23303347%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23080b15%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22gold%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fffce9%22%2F%3E%3Cstop%20offset%3D%22.34%22%20stop-color%3D%22%23ffe19b%22%2F%3E%3Cstop%20offset%3D%22.68%22%20stop-color%3D%22%23dba44d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff1c7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20rx%3D%2214%22%20fill%3D%22url(%23bg)%22%20stroke%3D%22%23997345%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M32%204%2038%2012%2032%2018%2026%2012Z%22%20fill%3D%22%23fff2bc%22%2F%3E%3Cpath%20d%3D%22M32%2046%2037%2052%2032%2060%2027%2052Z%22%20fill%3D%22%23c78d42%22%2F%3E%3Cpath%20d%3D%22M32%2032C25%2023%2021%2019%2015%2019%208%2019%205%2025%205%2032s3%2013%2010%2013c6%200%2010-4%2017-13s11-13%2017-13c7%200%2010%206%2010%2013s-3%2013-10%2013c-6%200-10-4-17-13Z%22%20fill%3D%22none%22%20stroke%3D%22%239a622d%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M32%2032C25%2023%2021%2019%2015%2019%208%2019%205%2025%205%2032s3%2013%2010%2013c6%200%2010-4%2017-13s11-13%2017-13c7%200%2010%206%2010%2013s-3%2013-10%2013c-6%200-10-4-17-13Z%22%20fill%3D%22none%22%20stroke%3D%22url(%23gold)%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2023%2039%2041%22%20stroke%3D%22%23151421%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2023%2039%2041%22%20stroke%3D%22url(%23gold)%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%2025Q13%2017%2020%2023M45%2041Q51%2047%2056%2039%22%20fill%3D%22none%22%20stroke%3D%22%23fff5d5%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050816;color:#f7f4ff;font-family:Inter,system-ui,Arial}canvas{display:block}button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #ffffff32;background:linear-gradient(135deg,#5c31b5,#8c4deb);color:white;border-radius:12px;padding:11px 16px;transition:filter .2s,transform .2s}button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}.ghost{background:#17162d}.panel{background:#0a0c21df;border:1px solid #9d82d14d;box-shadow:0 12px 50px #0009, inset 0 1px #ffffff13;backdrop-filter:blur(14px);border-radius:18px}.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud input,.hud a{pointer-events:auto}.top{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 18px}.brand{font-size:22px;font-weight:1000;letter-spacing:.035em;background:linear-gradient(90deg,#e7d4ff,#8deaff);color:transparent;background-clip:text}.version{font-size:10px;color:#c3aaff;margin-left:7px}.stats{margin-left:auto;text-align:right;font-size:12px;color:#c7c6db;line-height:1.6}.stats b{color:white}.actions{display:flex;gap:8px}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100vw - 24px));padding:11px 14px;text-align:center}.bottom .eyebrow{font-size:9px}.bottom .result{font-size:clamp(17px,3vw,25px);min-height:26px;margin:4px 0}.bottom .chance{font-size:11px}.bottom .buttons{margin:7px 0}.bottom .buttons button{padding:8px 13px;font-size:12px}.bottom .roll{min-width:100px}.bottom .equipline{font-size:10px}.bottom .progress{margin-top:7px}.eyebrow{font-size:10px;letter-spacing:.25em;color:#b2a1d9;font-weight:900}.result{font-size:clamp(24px,5vw,39px);font-weight:1000;margin:8px 0 4px;text-shadow:0 0 25px currentColor;min-height:45px}.chance{color:#c8c3e3;font-size:13px}.buttons{display:flex;justify-content:center;gap:9px;margin:13px 0}.roll{min-width:150px;font-size:17px;background:linear-gradient(120deg,#7439ee,#c057ff)}.auto{background:#282342}.equipline{color:#c7c1d9;font-size:12px}.toast{position:absolute;top:105px;left:50%;transform:translateX(-50%);padding:12px 24px;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}.toast.show{opacity:1}.sprint-control{position:absolute;right:18px;bottom:30px;pointer-events:auto}.sprint-control button.active{background:#147d94}.parkour-hud{position:absolute;top:105px;right:18px;padding:12px;max-width:230px;font-size:12px}.hint{position:absolute;left:18px;bottom:20px;font-size:12px;color:#d7d3e9;text-shadow:0 2px 5px black}.location{position:absolute;top:100px;left:18px;padding:11px 16px;font-size:12px}.location b{display:block;font-size:15px}.side{display:none;position:absolute;top:86px;right:14px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow:auto;padding:18px;pointer-events:auto}.side.open{display:block}.side h2{margin:0 0 6px}.side p{font-size:12px;color:#c6bed7}.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.item{min-height:82px;border:1px solid var(--color);background:linear-gradient(125deg,#1b1731,#111526);text-align:left;padding:12px;position:relative}.item strong{display:block;font-size:14px;color:var(--color)}.item small{display:block;font-size:11px;color:#bfb7d2;margin-top:6px}.item.active{box-shadow:inset 0 0 18px #ffffff12,0 0 16px var(--color)}.empty{padding:25px;color:#a7a0c3;text-align:center}.overlay{position:absolute;inset:0;background:radial-gradient(circle at center,#25134dd9,#050613e8);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:4;pointer-events:none}.overlay .revealhint{letter-spacing:.22em;color:#ffe6aa;font-weight:900}.overlay .revealodds{font-weight:900;font-size:24px}.overlay .reveal{max-width:90vw}.overlay.tease .reveal{font-size:clamp(26px,5vw,50px);color:#ffe6a8;text-shadow:0 0 25px #f8c15e}.overlay.tease .burst{animation-duration:.7s}.overlay.tease{background:radial-gradient(circle,#4a2a50ee,#060616f5)}.overlay.show{display:flex}.burst{position:absolute;width:260px;height:260px;border:3px solid var(--burst,#c084fc);border-radius:50%;box-shadow:0 0 60px var(--burst),inset 0 0 65px var(--burst);animation:burst 1.4s ease-out infinite}.burst.two{animation-delay:.5s}.reveal{font-size:clamp(30px,8vw,72px);font-weight:1000;letter-spacing:.12em;text-shadow:0 0 30px var(--burst),0 0 70px var(--burst);z-index:2;text-align:center}.revealodds{font-size:18px;z-index:2;color:#fff;margin-top:12px}.revealhint{font-size:12px;color:#bfb6d7;margin-top:30px;z-index:2}.flash{animation:flash .25s linear}.reveal.show .reveal{animation:reveal .7s both}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(2.7);opacity:0}}@keyframes reveal{from{transform:scale(.3);opacity:0;filter:blur(15px)}to{transform:scale(1);opacity:1;filter:blur(0)}}@keyframes flash{from{filter:brightness(4)}to{filter:brightness(1)}}.loading{position:absolute;inset:0;background:#070916;display:grid;place-items:center;z-index:10;font-weight:900;color:#c4aaff}.loading.hidden{display:none}.crosshair{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#ffffff55}.progress{height:4px;background:#30254a;border-radius:10px;overflow:hidden;margin-top:12px}.progress div{height:100%;width:0;background:#b87cff;transition:width .08s}.muted{color:#b5a7d4;font-size:12px}.notice{font-size:11px;color:#b2a5ca}@media(max-width:720px){.brand{font-size:15px}.top{padding:9px;gap:5px}.stats{font-size:10px}.top button{padding:8px;font-size:11px}.hint{display:none}.location{top:75px;left:9px}.bottom{bottom:7px;padding:11px}.buttons{margin:8px 0}.side{top:68px}.result{min-height:35px}}
 
 /* V14.4: focused gameplay HUD, with optional detail and true keyboard access */
@@ -524,7 +524,7 @@ html,body{color:var(--origin-ivory);background:#0a0c0e}
 body[data-realm-event="Astral Shower"]:after,body[data-realm-event="Golden Eclipse"]:after,body[data-realm-event="Origin Resonance"]:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#b7a6ff24,transparent 48%);animation:realmEventGlow 4s ease-in-out infinite alternate}body[data-realm-event="Golden Eclipse"]:after{background:radial-gradient(ellipse at 50% 0%,#e85b352b,transparent 55%)}body[data-realm-event="Origin Resonance"]:after{background:radial-gradient(ellipse at 50% 0%,#fff1bc26,transparent 50%)}body.title-open:after,body.store-open:after,body.reduce-motion:after{animation:none!important}body.title-open[data-realm-event]:after,body.store-open[data-realm-event]:after{display:none!important}@keyframes realmEventGlow{from{opacity:.35}to{opacity:1}}
 #worldLoadFill{animation:none!important;width:0;transition:width .25s ease;background:linear-gradient(90deg,#a7793d,#ffe3a4,#fff6de);transform:none!important}#worldLoadPercent{display:block;margin-top:9px;font-variant-numeric:tabular-nums}#worldLoadTip{font-size:12px;line-height:1.5;max-width:320px;margin:10px auto;color:#cfbea5}#weatherStatus{display:block;color:#bbd8e6;font-size:10px;letter-spacing:.07em;margin-top:4px}#weatherCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}#weatherCanvas[hidden]{display:none!important}
 #openingNarrator{position:absolute;left:18px;top:calc(9vh + 44px);z-index:4;pointer-events:auto;min-height:36px;padding:8px 12px;font-size:10px;background:#111727d9;border:1px solid #cabce36b;touch-action:manipulation}
-</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">THE ORIGIN · THE SIX REALMS</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V5.6.4 EXPERIMENTAL — A LIVING WORLD</div><p>Discover the light. Reclaim the realms. Restore the Infinity.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button><button id="menuAudio" type="button" aria-pressed="false">ENABLE AUDIO</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#f4d08b" stop-opacity=".48"/><stop offset="1" stop-color="#c5a16a" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7de"/><stop offset=".48" stop-color="#cba35b"/><stop offset="1" stop-color="#5a472a"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#fff3d3"/><stop offset="1" stop-color="#d8ad65"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#c6a66c"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#fff1c7"/><circle cx="423" cy="250" r="4" fill="#ffe8af"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#e4c58b" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><path d="M250 250 C210 194 182 174 146 174 C94 174 74 210 74 250 C74 290 94 326 146 326 C182 326 210 306 250 250 C290 194 318 174 354 174 C406 174 426 210 426 250 C426 290 406 326 354 326 C318 326 290 306 250 250 Z" stroke-width="4" opacity=".65" stroke-linecap="round" stroke-linejoin="round"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#fff1d4" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#f7dfac" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#fff7e4" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#94703a"/><polygon points="170,199 250,240 250,405 196,327" fill="#c5a064"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#fff1ce" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div id="titleInfo" hidden></div><aside class="menu-code-banner" id="titleCodeBox"><span>FREE 500 CREDITS</span><b>CREDITS500</b><small>Redeem in Settings → Codes</small></aside><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9e9"/><stop offset=".52" stop-color="#e5bd72"/><stop offset="1" stop-color="#fff0c5"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span id="worldLoadStage">Preparing the realms…</span><div class="power-load-bar" role="progressbar" aria-label="World loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="worldLoadFill"></i></div><small id="worldLoadPercent">0%</small><p id="worldLoadTip">Every realm holds a piece of Infinity.</p></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-experimental-menu-motion-v2")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V5.6.4 · EXPERIMENTAL</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Pause game (Esc)">Pause</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="weatherStatus">Clear</span><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
+</style></head><body class="title-open"><div id="titleScreen" role="dialog" aria-label="Infinity RNG main menu"><div class="title-stars"></div><canvas id="menuSky" aria-hidden="true"></canvas><div class="title-shell"><div class="title-copy"><div class="title-kicker">THE ORIGIN · THE SIX REALMS</div><h1 class="title-logo">INFINITY<small>RNG</small></h1><div class="title-edition">V5.6.5 EXPERIMENTAL — A LIVING WORLD</div><p>Discover the light. Reclaim the realms. Restore the Infinity.</p><div class="title-buttons"><button id="titlePlay" disabled>LOADING WORLD…</button><button id="titleControls">HOW TO PLAY</button><button id="titleOptions">SETTINGS</button></div><div id="titleStats"></div><button id="menuMotion" type="button" aria-pressed="true">MENU ANIMATION: ON</button><button id="menuAudio" type="button" aria-pressed="false">ENABLE AUDIO</button></div><div class="title-art" aria-hidden="true"><canvas id="menuCrystal"></canvas><svg viewBox="0 0 500 500"><defs><radialGradient id="titleNebula"><stop stop-color="#f4d08b" stop-opacity=".48"/><stop offset="1" stop-color="#c5a16a" stop-opacity="0"/></radialGradient><linearGradient id="titleGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7de"/><stop offset=".48" stop-color="#cba35b"/><stop offset="1" stop-color="#5a472a"/></linearGradient><linearGradient id="titleEdge"><stop stop-color="#fff3d3"/><stop offset="1" stop-color="#d8ad65"/></linearGradient></defs><circle class="title-core-glow" cx="250" cy="250" r="218" fill="url(#titleNebula)"/><g fill="none" stroke="#c6a66c"><circle cx="250" cy="250" r="208" opacity=".22"/><circle cx="250" cy="250" r="184" opacity=".35" stroke-dasharray="2 9"/><circle cx="250" cy="250" r="144" opacity=".5"/></g><g class="title-orbit" fill="none" stroke="url(#titleEdge)"><ellipse cx="250" cy="250" rx="219" ry="89" transform="rotate(-28 250 250)" opacity=".72" stroke-width="1.8"/><ellipse cx="250" cy="250" rx="213" ry="77" transform="rotate(48 250 250)" opacity=".7"/><circle cx="250" cy="250" r="173" stroke-dasharray="25 15 2 15" opacity=".64"/><path d="M250 42L258 62L250 82L242 62Z" fill="#fff1c7"/><circle cx="423" cy="250" r="4" fill="#ffe8af"/><circle cx="77" cy="250" r="4" fill="#fff0c1"/></g><g class="title-orbit reverse" stroke="#e4c58b" fill="none"><polygon points="250,74 402,162 402,338 250,426 98,338 98,162" opacity=".37"/><path d="M250 250 C210 194 182 174 146 174 C94 174 74 210 74 250 C74 290 94 326 146 326 C182 326 210 306 250 250 C290 194 318 174 354 174 C406 174 426 210 426 250 C426 290 406 326 354 326 C318 326 290 306 250 250 Z" stroke-width="4" opacity=".65" stroke-linecap="round" stroke-linejoin="round"/></g><g class="title-crystal"><polygon points="250,95 330,199 304,327 250,405 196,327 170,199" fill="url(#titleGem)" stroke="#fff1d4" stroke-width="1.6"/><polygon points="250,95 250,240 170,199" fill="#f7dfac" opacity=".8"/><polygon points="250,95 330,199 250,240" fill="#fff7e4" opacity=".55"/><polygon points="250,240 330,199 304,327 250,405" fill="#94703a"/><polygon points="170,199 250,240 250,405 196,327" fill="#c5a064"/><path d="M250 95V405M170 199L250 240L330 199" stroke="#fff1ce" fill="none" opacity=".75"/><path d="M224 248C224 222 255 224 250 248C244 274 276 274 276 248C276 222 244 222 250 248C256 274 224 274 224 248Z" stroke="#fff4e7" stroke-width="3.5" fill="none"/></g></svg></div></div><div id="titleInfo" hidden></div><aside class="menu-code-banner" id="titleCodeBox"><span>FREE 500 CREDITS</span><b>CREDITS500</b><small>Redeem in Settings → Codes</small></aside><div class="title-footer">6 AREAS · DISCOVER NEW AURAS</div></div><div id="merchantPanel" hidden role="dialog" aria-label="Merchant and upgrades"></div><div id="merchantPrompt" hidden></div><div id="waypoint" hidden><span id="waypointArrow">↑</span><span id="waypointText"></span></div><div id="creditGain" aria-hidden="true"></div><div id="saveWarning" hidden role="alert">Progress could not be saved to this browser. Check that browser storage is available before closing the game.</div><div id="performanceReadout" hidden aria-hidden="true"></div><div id="guideFocus" hidden aria-hidden="true"></div><div id="tutorialPanel" hidden role="region" aria-label="Interactive game guide"></div><div id="profileScreen" hidden role="dialog" aria-label="Save selection"><div class="profile-content" id="profileContent"></div></div><div class="loading power-loading" id="loading" role="status" aria-live="polite"><div class="power-stage"><div class="power-orbit"></div><div class="power-orbit second"></div><svg class="power-logo" viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="worldLoadGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9e9"/><stop offset=".52" stop-color="#e5bd72"/><stop offset="1" stop-color="#fff0c5"/></linearGradient></defs><path class="power-track" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/><path class="power-flow" stroke="url(#worldLoadGradient)" pathLength="100" d="M120 75C90 25 35 25 35 75S90 125 120 75 205 25 205 75 150 125 120 75Z"/></svg><div class="power-copy"><small id="worldLoadSlot">INFINITY RNG</small><strong id="worldLoadTitle">LOADING WORLD</strong><span id="worldLoadStage">Preparing the realms…</span><div class="power-load-bar" role="progressbar" aria-label="World loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="worldLoadFill"></i></div><small id="worldLoadPercent">0%</small><p id="worldLoadTip">Every realm holds a piece of Infinity.</p></div></div></div><script>(function(){const q=new URLSearchParams(location.search),l=document.getElementById("loading");if(q.get("enter")==="1"){document.getElementById("worldLoadSlot").textContent="SAVE 0"+Math.min(3,Math.max(1,Math.floor(Number(q.get("slot"))||1)))+" / INFINITY RNG";document.getElementById("worldLoadTitle").textContent=q.get("create")==="1"?"CREATING WORLD":"LOADING WORLD";}try{if(localStorage.getItem("infinity-experimental-menu-motion-v2")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches)l.classList.add("power-still");}catch(e){}window.addEventListener("error",e=>{if(l.classList.contains("hidden")||!e.message)return;l.dataset.failed="true";l.classList.remove("power-loading");l.textContent="World loading failed: "+e.message+" — refresh to retry.";document.getElementById("profilePowerTransition")?.remove();});})();</script><div class="hud"><div class="top panel"><div class="brand">∞ INFINITY RNG <span class="version">V5.6.5 · EXPERIMENTAL</span></div><div class="stats" id="stats"></div><div class="actions"><button id="titleMenuButton" title="Pause game (Esc)">Pause</button><button id="inventoryButton" title="Open your aura collection">Auras</button><button id="questButton" title="Journey (J)">Journey</button><button id="mapButton" title="World map (M)">Map</button><button id="customNav" title="Customize your Origin">Customization</button><button id="settingsButton" title="Game settings">Settings</button><button id="helpNav" title="Replay the interactive tutorial">Help</button></div></div><div class="location panel"><span class="eyebrow">NOW EXPLORING</span><b id="biome">The Origin</b><span id="weatherStatus">Clear</span><span id="coords" class="muted"></span><div id="luckStatus" style="margin-top:5px;color:#ffdc8e">Luck ×1</div><div id="questObjective">Journey · discover the realms</div><div id="challengeStatus" style="margin-top:5px;color:#b5e9ff">Explore the giant jumping trials to earn themed auras and luck</div></div><div id="mouseHint" style="position:absolute;left:50%;top:28%;transform:translateX(-50%);background:#13293dcc;color:#e5f4ff;padding:12px 19px;border:1px solid #8bd5ee66;border-radius:12px;pointer-events:none;font-size:13px;z-index:4">Click the world to lock your mouse · Esc to use menus</div><div class="hint">WASD / Arrows — Move · E — Sprint · Space — Jump · G — Deploy wings from height · Flight: W dive, S climb, A/D steer, Shift boost, Space flare · M — Map · Esc — Cursor</div><div class="bottom panel"><div class="eyebrow" id="rollLabel">DISCOVER YOUR ROLL</div><div class="result" id="result">READY TO ROLL</div><div class="chance" id="chance">Discover your first aura</div><div class="progress"><div id="rollProgress"></div></div><div class="buttons"><button id="rollButton" class="roll">✦ ROLL</button><button id="autoButton" class="auto">AUTO: OFF</button></div><div class="equipline" id="equipped"></div></div><div class="side panel" id="inventory"><h2>✦ Aura Collection</h2><p>Choose or search for an aura to equip.</p><input id="inventorySearch" type="text" placeholder="Search your auras..." autocomplete="off" aria-label="Search your auras"><div id="archiveFilters"><select id="archiveStatus" aria-label="Collection filter"><option value="owned">Owned</option><option value="favorites">Favorites</option><option value="recent">Recent rolls</option></select><select id="archiveRarity" aria-label="Rarity"><option value="">All rarities</option></select><select id="archiveTheme" aria-label="Theme"><option value="">All themes</option></select><select id="archiveSort" aria-label="Sort"><option value="rare">Rarest first</option><option value="common">Common first</option><option value="name">Name A–Z</option></select></div><div id="auraPreview" style="margin:10px 0;padding:11px 12px;border-radius:11px;border:1px solid #8068a7;background:#191832;color:#e8e0f8;font-size:11px;line-height:1.45"></div><div id="inventoryCount"></div><div class="inventory-grid" id="items"></div><button id="inventoryMore" class="ghost" style="display:none">Show more auras</button><p class="notice">Progress saves to this browser.</p><button id="closeInventory" class="ghost">Close</button></div><div class="side panel" id="settingsPanel" role="dialog" aria-label="Game settings">
  <h2>SETTINGS</h2>
  <p>Keep your screen clean. Keyboard shortcuts still work.</p>
  <h3>DISPLAY</h3>
@@ -1348,7 +1348,7 @@ function randomAura() {
 }
 let revealTimer=0;const rareRevealQueue=[];
 function qualifiesForReveal(baseOdds,isNew,isBest){const band=REVEAL_BANDS.find(b=>baseOdds>=b.min&&(baseOdds<b.max||b.max===Infinity));return !!band&&hudPrefs.revealBands[band.id]!==false&&(baseOdds>=1000||isNew||isBest);}
-function rareRevealBlocked(){return gamePaused||!!hollowGateScene||!!skyfallReveal||!!hollowRun||menuOpen||document.hidden||!!rewardVault||!!originCinematic||originRestorePending||!!redeployRide||!!activeAdventure||!!activeBiomeTrial||gliding||document.body.classList.contains("mp-open")||document.body.classList.contains("store-open")||document.body.classList.contains("nav-expanded")||["inventory","settingsPanel","questPanel"].some(id=>$(id).classList.contains("open"))||!$("mapWindow")?.hidden;}
+function rareRevealBlocked(){return !!lavaKnockback||gamePaused||!!hollowGateScene||!!skyfallReveal||!!hollowRun||menuOpen||document.hidden||!!rewardVault||!!originCinematic||originRestorePending||!!redeployRide||!!activeAdventure||!!activeBiomeTrial||gliding||document.body.classList.contains("mp-open")||document.body.classList.contains("store-open")||document.body.classList.contains("nav-expanded")||["inventory","settingsPanel","questPanel"].some(id=>$(id).classList.contains("open"))||!$("mapWindow")?.hidden;}
 function pumpRareReveal(){if(rareRevealBlocked()||$("reveal").classList.contains("show"))return false;while(rareRevealQueue.length){const next=rareRevealQueue.shift();if(!qualifiesForReveal(archiveOdds(next.a),next.isNew,next.isBest))continue;$("rollLabel").textContent="YOUR ROLL";reveal(next.a,next.odds,next.isNew,next.isBest);return true;}return false;}
 function queueRareReveal(a,odds,isNew,isBest){
  rareRevealQueue.push({a,odds,isNew,isBest});
@@ -4814,20 +4814,63 @@ function buildEpicObby(site,color,kind){
 // All active challenges use the same untimed checkpoint and retry system.
 // Giant volcano with a broad wooden ramp and a dangerous timed lava eruption.
 const volcano={x:318,z:-295,r:66,height:64,cycle:300000,eruption:25000};
+function volcanoSolidHeight(x,z){
+ const dx=x-volcano.x,dz=z-volcano.z,d=Math.hypot(dx,dz);
+ let h=d<=volcano.r?volcanoBase+volcano.height*Math.max(0,Math.min(1,(volcano.r-d)/(volcano.r-20))):-Infinity;
+ // The rotated square summit extends farther than the circular crater.
+ if(Math.abs(dx)+Math.abs(dz)<=38/Math.sqrt(2)+.2||d<=21)h=Math.max(h,volcanoTop);
+ return h;
+}
+function volcanoRampHeight(x,z,y=Infinity,tolerance=1.25){
+ if(Math.hypot(x-volcano.x,z-volcano.z)>84)return -Infinity;
+ let top=-Infinity;
+ for(let i=1;i<volcanoRamp.length;i++){
+  const a=volcanoRamp[i-1],b=volcanoRamp[i],dx=b.x-a.x,dz=b.z-a.z;
+  const u=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz)));
+  const h=a.top+(b.top-a.top)*u;
+  if(Math.hypot(x-a.x-u*dx,z-a.z-u*dz)<=6.15&&y>=h-tolerance&&h>top)top=h;
+ }
+ return top;
+}
+function volcanoVisualFloor(x,z){return Math.max(ground(x,z),volcanoSolidHeight(x,z),volcanoRampHeight(x,z));}
 function volcanoPassable(x,z,y=0){
  const d=Math.hypot(x-volcano.x,z-volcano.z);
  if(d>volcano.r+2)return true;
- // When jumping/falling, allow the player to move outward through the cone
- // collision test; slope resolution below slides them off its surface.
- if(!onGround&&y<volcanoTop-3)return true;
- if(y>=volcanoTop-3&&d<22)return true;
- // The ramp is a connected corridor, not isolated circular walkable patches.
- for(let i=1;i<volcanoRamp.length;i++){
-   const a=volcanoRamp[i-1],b=volcanoRamp[i],dx=b.x-a.x,dz=b.z-a.z;
-   const u=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz)));
-   if(Math.hypot(x-a.x-u*dx,z-a.z-u*dz)<8.5&&y>=a.top+(b.top-a.top)*u-5)return true;
+ const surface=volcanoSolidHeight(x,z);
+ return y>=surface-.35||volcanoRampHeight(x,z,y)>-Infinity&&y>=surface-.65;
+}
+function volcanoMovementAllowed(x,z,y,fromX,fromZ){
+ const d=Math.hypot(x-volcano.x,z-volcano.z),previous=Math.hypot(fromX-volcano.x,fromZ-volcano.z);
+ if(d>volcano.r+2)return true;
+ if(d>=previous-.001)return volcanoPassable(x,z,y)||y>=volcanoSolidHeight(fromX,fromZ)-1.3;
+ if(volcanoRampHeight(x,z,y)>-Infinity&&y>=volcanoSolidHeight(x,z)-.65)return true;
+ const solid=volcanoSolidHeight(x,z),isSummit=solid===volcanoTop;
+ // Airborne players can fly above the cone, but cannot use its slope as a ramp.
+ return isSummit?y>=volcanoTop-.35:!onGround&&y>solid+1.8;
+}
+let lavaKnockback=null;
+function startLavaKnockback(){
+ const p=player.position,dx=p.x-volcano.x,dz=p.z-volcano.z,r=Math.hypot(dx,dz),angle=r>.01?Math.atan2(dz,dx):yaw;
+ let dest=null;const reach=Math.max(volcano.r+12,r+14);
+ for(const offset of [0,.22,-.22,.5,-.5,.85,-.85,1.25,-1.25,Math.PI/2,-Math.PI/2]){
+  const a=angle+offset,x=volcano.x+Math.cos(a)*reach,z=volcano.z+Math.sin(a)*reach;
+  if(!worldWalkable(x,z)||safeSavePoint(x,z)===null)continue;
+  // Keep the launch on the outward half of the mountain.
+  if(r>1&&Math.cos(a-angle)<.05)continue;
+  dest={x,z};break;
  }
- return false;
+ if(!dest)dest={x:volcano.x+Math.cos(angle)*reach,z:volcano.z+Math.sin(angle)*reach};
+ const length=Math.hypot(dest.x-p.x,dest.z-p.z);
+ if(gliding)finishGlide(true);
+ lavaKnockback={x:dest.x,z:dest.z,time:0,duration:Math.max(.45,length/42)};
+ clearGameKeys();onGround=false;lastGroundAt=-1000;velocityY=10;glideReady=performance.now()+3000;volcanoZoneActive=false;
+}
+function updateLavaKnockback(dt){
+ const k=lavaKnockback;if(!k)return;
+ const p=player.position,dx=k.x-p.x,dz=k.z-p.z,d=Math.hypot(dx,dz),step=Math.min(d,42*dt);
+ if(d>.001){const nx=p.x+dx/d*step,nz=p.z+dz/d*step;if(worldWalkable(nx,nz)){p.x=nx;p.z=nz;}else{k.time=k.duration;}}
+ k.time+=dt;onGround=false;lastGroundAt=-1000;
+ if(d<=step+.03||k.time>=k.duration+.15){lavaKnockback=null;velocityY=Math.min(velocityY,-5);}
 }
 const volcanoBase=ground(volcano.x,volcano.z);
 const volcanicRock=new T.MeshStandardMaterial({
@@ -7330,7 +7373,7 @@ const TRAVEL_COST=125,TRAVEL_AURAS=25,TRAVEL_COOLDOWN=60000;
 function travelStatus(){
  if(!state.travelUnlocked)return "Unlock Wayfarer in the Upgrade Store";
  if(!state.frontierVisited)return "Cross the grand bridge on foot first";
- if(activeAdventure||activeBiomeTrial||rewardVault||hollowRun||redeployRide||originCinematic||originRestorePending||skyfallReveal||gliding||busy)return "Finish your current activity first";
+ if(lavaKnockback||activeAdventure||activeBiomeTrial||rewardVault||hollowRun||redeployRide||originCinematic||originRestorePending||skyfallReveal||gliding||busy)return "Finish your current activity first";
  if(Date.now()<state.travelReadyAt)return "Ready in "+Math.ceil((state.travelReadyAt-Date.now())/1000)+"s";
  return "";
 }
@@ -7481,7 +7524,7 @@ const frontierOverlay=document.createElement("div");frontierOverlay.id="frontier
 // The visible Origin deck is raised above the island's raw terrain. Include the outer
 // rim and fountain tiers for cameras, without making them new player walkable surfaces.
 function originViewFloor(x,z){
- let y=ground(x,z);if(!inOrigin(x,z))return y;
+ let y=volcanoVisualFloor(x,z);if(!inOrigin(x,z))return y;
  y=Math.max(y,lookoutBaseFloor(x,z));
  const hub=spawnHub.root,scale=hub.scale.x,lx=(x-hub.position.x)/scale,lz=(z-hub.position.z)/scale;
  const r=Math.hypot(lx,lz),f=Math.hypot(lx,lz+4),height=local=>hub.position.y+local*hub.scale.y;
@@ -7727,7 +7770,7 @@ function finishWorldLoading(){
     if (turnMode&&keys.KeyQ) yaw += dt * 1.8;
     if (turnMode&&keys.KeyR) yaw -= dt * 1.8;
     let {x,z}=movementInput();
-    let moving = Math.hypot(x,z)>.025; if(lookoutLocked||gliding||activeAdventure?.paused||!$("merchantPanel").hidden||!mapWindow.hidden||["questPanel","inventory","settingsPanel"].some(id=>$(id).classList.contains("open"))){moving=false;}
+    let moving = Math.hypot(x,z)>.025; if(lavaKnockback||lookoutLocked||gliding||activeAdventure?.paused||!$("merchantPanel").hidden||!mapWindow.hidden||["questPanel","inventory","settingsPanel"].some(id=>$(id).classList.contains("open"))){moving=false;}
     if (moving) {
         if(tutorialStep===0)updateTutorial("move");
         let dx = x * Math.cos(yaw) + z * Math.sin(yaw),
@@ -7737,7 +7780,7 @@ function finishWorldLoading(){
         const steps=Math.max(1,Math.ceil(dt/.025),Math.ceil(dt*speed/.38)),stepX=dx/len*dt*speed*Math.min(1,len)/steps,stepZ=dz/len*dt*speed*Math.min(1,len)/steps;
         // Impassable water gaps except within the four bridge corridors.
         function legal(px, pz) {
-            return worldWalkable(px,pz)&&riverCrossingLegal(px,pz,player.position.y,!onGround)
+            return worldWalkable(px,pz)&&riverCrossingLegal(px,pz,player.position.y,!onGround)&&volcanoMovementAllowed(px,pz,player.position.y,player.position.x,player.position.z)
         }
         for(let step=0;step<steps;step++){const nx=player.position.x+stepX,nz=player.position.z+stepZ;if(legal(nx,player.position.z)&&canStand(nx,player.position.z,player.position.y)&&!towerBodyBlocked(nx,player.position.z,player.position.y,player.position.x,player.position.z)&&!lookoutBlocks(nx,player.position.z,player.position.y,player.position.x,player.position.z))player.position.x=nx;if(legal(player.position.x,nz)&&canStand(player.position.x,nz,player.position.y)&&!towerBodyBlocked(player.position.x,nz,player.position.y,player.position.x,player.position.z)&&!lookoutBlocks(player.position.x,nz,player.position.y,player.position.x,player.position.z))player.position.z=nz;}
         player.position.x = Math.max(-MAINLAND_LIMIT, Math.min(MAINLAND_LIMIT, player.position.x));
@@ -7746,7 +7789,7 @@ function finishWorldLoading(){
         player.rotation.y += Math.atan2(Math.sin(angle - player.rotation.y), Math.cos(angle - player.rotation.y)) * Math.min(1, dt * 12)
     }
     // Elevator ascent handles automatic glider launch; G still deploys manually.
-    if(!lookoutLocked&&keys.KeyG&&!activeAdventure&&!glideKeyLatch&&!gliding&&performance.now()>glideReady&&
+    if(!lavaKnockback&&!lookoutLocked&&keys.KeyG&&!activeAdventure&&!glideKeyLatch&&!gliding&&performance.now()>glideReady&&
        player.position.y-ground(player.position.x,player.position.z)>13&&velocityY<4){
       startGlide(player.rotation.y,false);
     }
@@ -7821,6 +7864,7 @@ function finishWorldLoading(){
       player.rotation.z*=Math.max(0,1-7*dt);
       player.rotation.x*=Math.max(0,1-7*dt);
     }
+    updateLavaKnockback(dt);
     let floor = ground(player.position.x, player.position.z);
     // Shallow wading keeps the player from sinking invisibly under the river.
     // Crossing a bridge still takes priority via its higher collision surface.
@@ -7853,16 +7897,12 @@ function finishWorldLoading(){
       if(towerLandingSurface(p,player.position.x,player.position.z,feet,nextFeet,onGround&&!gliding&&velocityY<=0))floor=Math.max(floor,p.top);
      }
     }
-    // Ramp floor is interpolated between neighboring boards so it has no gaps.
-    for(let i=1;i<volcanoRamp.length;i++){
-      const a=volcanoRamp[i-1],b=volcanoRamp[i],dx=b.x-a.x,dz=b.z-a.z;
-      const u=Math.max(0,Math.min(1,((player.position.x-a.x)*dx+(player.position.z-a.z)*dz)/(dx*dx+dz*dz)));
-      if(Math.hypot(player.position.x-a.x-u*dx,player.position.z-a.z-u*dz)<8){
-        const top=a.top+(b.top-a.top)*u;
-        if(player.position.y>=top-5&&player.position.y<=top+4)floor=Math.max(floor,top);
-      }
+    // Only a reachable timber board or the summit may act as a walking floor.
+    if(!lavaKnockback){
+      const p=player.position,ramp=volcanoRampHeight(p.x,p.z,p.y,1.25);
+      if(ramp>-Infinity&&ramp<=p.y+1.25&&p.y<=ramp+Math.max(4,-velocityY*dt+1))floor=Math.max(floor,ramp);
+      if(volcanoSolidHeight(p.x,p.z)===volcanoTop&&p.y>=volcanoTop-1.25)floor=Math.max(floor,volcanoTop);
     }
-    if(Math.hypot(player.position.x-volcano.x,player.position.z-volcano.z)<22&&player.position.y>volcanoTop-5)floor=Math.max(floor,volcanoTop);
     for (const p of parkourPlatforms) {
         if (Math.abs(player.position.x - p.x) < p.w / 2 && Math.abs(player.position.z - p.z) < p.d / 2 && player.position.y >= p.top - .5 && player.position.y <= p.top + 1.3 && velocityY <= 0) floor = Math.max(floor, p.top)
     }
@@ -7872,7 +7912,7 @@ function finishWorldLoading(){
     if(onGround&&player.position.y>floor+.38)onGround=false;
     // Climb low obstacles and ramp boards without being forced inside their geometry.
     if(onGround&&floor>player.position.y&&floor-player.position.y<4.5){player.position.y=floor;velocityY=0;}
-    if (!lookoutLocked&&jumpBufferUntil>performance.now()&&(onGround||performance.now()-lastGroundAt<100)&&!gliding&&!activeAdventure?.paused) {
+    if (!lavaKnockback&&!lookoutLocked&&jumpBufferUntil>performance.now()&&(onGround||performance.now()-lastGroundAt<100)&&!gliding&&!activeAdventure?.paused) {
         velocityY=14.5;onGround=false;lastGroundAt=-1000;jumpBufferUntil=0;gameSound("jump");
     }
     if(!gliding){let next=player.position.y+velocityY*dt-11*dt*dt;if(velocityY>0){for(const p of trialPlatforms){if(towerCleared(p.site)||!platformFootprint(player.position.x,player.position.z,p,.22))continue;const underside=p.top-1.16,head=player.position.y+2.75;if(head<=underside+.04&&next+2.75>=underside){next=Math.min(next,underside-2.75);velocityY=0;}}}player.position.y=next;velocityY-=22*dt;}
@@ -7882,30 +7922,22 @@ function finishWorldLoading(){
         onGround = true; if(gliding)finishGlide();
         if(isRiverWater(player.position.x,player.position.z)&&!bridgeAt(player.position.x,player.position.z))recoverRiverLanding();
     }
-    // Volcano slopes are solid: slide outward and downward instead of teleporting
-    // into the cone or snapping onto the ramp after a jump.
+    // A bare volcanic slope is not walkable. Fall and slide outward, never climb it.
     {
-      const vx=player.position.x-volcano.x,vz=player.position.z-volcano.z;
-      const d=Math.hypot(vx,vz),safeD=Math.max(d,.001);
-      if(d<volcano.r+1&&d>20){
-        const coneSurface=volcanoBase+volcano.height*(volcano.r-d)/(volcano.r-20);
-        let onRamp=false;
-        for(let i=1;i<volcanoRamp.length;i++){
-          const a=volcanoRamp[i-1],b=volcanoRamp[i],dx=b.x-a.x,dz=b.z-a.z;
-          const u=Math.max(0,Math.min(1,((player.position.x-a.x)*dx+(player.position.z-a.z)*dz)/(dx*dx+dz*dz)));
-          if(Math.hypot(player.position.x-a.x-u*dx,player.position.z-a.z-u*dz)<7.5&&Math.abs(player.position.y-(a.top+(b.top-a.top)*u))<3){onRamp=true;break}
+      const p=player.position,vx=p.x-volcano.x,vz=p.z-volcano.z,d=Math.hypot(vx,vz),surface=volcanoSolidHeight(p.x,p.z);
+      const ramp=volcanoRampHeight(p.x,p.z,p.y,1.25),onRamp=!lavaKnockback&&ramp>-Infinity&&Math.abs(p.y-ramp)<1.5;
+      const summit=!lavaKnockback&&surface===volcanoTop&&p.y>=volcanoTop-.4;
+      if(d<volcano.r&&surface>-Infinity&&!onRamp&&!summit&&p.y<surface+1.1){
+        const outward=Math.max(d,.001),step=Math.min(volcano.r+1-d,(lavaKnockback?9:16)*dt);
+        if(d>.001){p.x+=vx/outward*step;p.z+=vz/outward*step;}
+        const nextSurface=volcanoSolidHeight(p.x,p.z);
+        // Resolve penetration by moving outward to a radius compatible with height.
+        if(p.y<nextSurface+.3&&nextSurface!==volcanoTop){
+          const need=Math.min(volcano.r+1,Math.max(d,volcano.r-(p.y-.3-volcanoBase)*(volcano.r-20)/volcano.height));
+          if(d>.001){p.x=volcano.x+vx/outward*need;p.z=volcano.z+vz/outward*need;}
         }
-        if(!onRamp&&player.position.y<coneSurface+1.3){
-          const push=Math.min(9*dt,Math.max(0,(coneSurface+1.3-player.position.y)*.6*dt+2*dt));
-          player.position.x+=vx/safeD*push;
-          player.position.z+=vz/safeD*push;
-          // Maintain downward momentum while sliding; never pull the player inward.
-          velocityY=Math.min(velocityY,-2);
-          onGround=false;
-          const newD=Math.hypot(player.position.x-volcano.x,player.position.z-volcano.z);
-          const newSurface=volcanoBase+volcano.height*(volcano.r-newD)/(volcano.r-20);
-          if(player.position.y<newSurface+.8)player.position.y=newSurface+.8;
-        }
+        if(surface===volcanoTop&&p.y<surface+.3&&d>.001){const edge=28;p.x=volcano.x+vx/outward*Math.max(edge,d);p.z=volcano.z+vz/outward*Math.max(edge,d);}
+        p.y=Math.max(p.y,ground(p.x,p.z));velocityY=Math.min(velocityY,-3);onGround=false;lastGroundAt=-1000;
       }
     }
     updateAdventureProgress(t);
@@ -7926,8 +7958,8 @@ function finishWorldLoading(){
       (radius<13.8&&player.position.y>volcanoTop-2&&Math.abs(player.position.y-lavaPool.position.y)<6)
       ||lavaFlows.some(stream=>stream.mesh.visible&&stream.samples.some(p=>Math.hypot(player.position.x-p.x,player.position.z-p.z)<p.width+1&&Math.abs(player.position.y-p.y)<2.5))
     );
-    if(lavaContact&&Date.now()-lastLavaDamage>2000){
-      lavaSlowUntil=Date.now()+300000;lastLavaDamage=Date.now();save();$("challengeStatus").textContent="LAVA HIT! Roll speed slowed for 5 minutes!";
+    if(lavaContact&&!lavaKnockback&&Date.now()-lastLavaDamage>2000){
+      lavaSlowUntil=Date.now()+300000;lastLavaDamage=Date.now();startLavaKnockback();save();$("challengeStatus").textContent="LAVA HIT! Knocked off the volcano · roll speed slowed for 5 minutes!";showReward("LAVA HIT","Thrown downhill · roll speed slowed for 5 minutes","#ff8050");gameSound("impact");
     }
     volcanoLabel.visible=radius<145;if(volcanoLabel.visible)drawVolcanoClock(erupting,Math.ceil((volcano.cycle-elapsed)/1000));
     // Ground contact triggers a subtle impact on animation only, not physics.
@@ -7996,11 +8028,12 @@ function finishWorldLoading(){
     // carry the camera inside the stone deck even when crossing the raised edge.
     camera.position.y-=visualCameraKick*.11;
     camera.position.y=Math.max(camera.position.y,originViewFloor(camera.position.x,camera.position.z)+1.45);
-    if(inOrigin(eye.x,eye.z)||inOrigin(camera.position.x,camera.position.z)){
+    if(inOrigin(eye.x,eye.z)||inOrigin(camera.position.x,camera.position.z)||Math.hypot(eye.x-volcano.x,eye.z-volcano.z)<110||Math.hypot(camera.position.x-volcano.x,camera.position.z-volcano.z)<110){
       const desired=worldCameraDesired.copy(camera.position);
       for(let i=1;i<=24;i++){const f=i/24,px=eye.x+(desired.x-eye.x)*f,pz=eye.z+(desired.z-eye.z)*f,py=eye.y+(desired.y-eye.y)*f;
         if(py<originViewFloor(px,pz)+.6){camera.position.lerpVectors(eye,desired,Math.max(.08,(i-1)/24));break;}}
       keepOriginCameraAboveDeck(camera.position,1.45);
+      camera.position.y=Math.max(camera.position.y,volcanoVisualFloor(camera.position.x,camera.position.z)+1.45);
     }
     camera.lookAt(eye);
     const desiredFov=(gliding?65+Math.max(0,glideSpeed-32)*.35:58)+frontierBlend*14;
@@ -9800,8 +9833,10 @@ function skyfallSpec(odds){return odds>=1600000?{duration:7.2,width:5.8,height:1
 function beginSkyfall(a,rolledOdds,isNew,isBest){
  if(skyfallReveal||originCinematic||!worldReady||!enteredProfile)return false;
  const spec=skyfallSpec(archiveOdds(a)),p=player.position,forward=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
- let impact=null;findLanding:for(const d of [16,12,21,9])for(const side of [0,.6,-.6,1.25,-1.25]){const angle=yaw+side,x=p.x-Math.sin(angle)*d,z=p.z-Math.cos(angle)*d,y=safeSavePoint(x,z);if(y!==null&&Math.abs(y-p.y)<12){impact=new T.Vector3(x,y+.15,z);break findLanding;}}
- if(!impact)impact=new T.Vector3(p.x+forward.x*10,ground(p.x+forward.x*10,p.z+forward.z*10)+.25,p.z+forward.z*10);
+ const nearVolcano=Math.hypot(p.x-volcano.x,p.z-volcano.z)<105;let impact=null;
+ if(nearVolcano){const baseAngle=Math.atan2(p.z-volcano.z,p.x-volcano.x);searchVolcanoLanding:for(const radius of [volcano.r+35+spec.width*5,volcano.r+50+spec.width*5,volcano.r+24])for(const offset of [0,.45,-.45,.9,-.9,1.5,-1.5,Math.PI]){const x=volcano.x+Math.cos(baseAngle+offset)*radius,z=volcano.z+Math.sin(baseAngle+offset)*radius,y=safeSavePoint(x,z);if(y!==null&&Math.abs(ground(x+3,z)-ground(x-3,z))<3&&Math.abs(ground(x,z+3)-ground(x,z-3))<3){impact=new T.Vector3(x,y+.25,z);break searchVolcanoLanding;}}if(!impact)impact=new T.Vector3(volcano.x,volcanoTop+.35,volcano.z);}
+ if(!impact)findLanding:for(const d of [16,12,21,9])for(const side of [0,.6,-.6,1.25,-1.25]){const angle=yaw+side,x=p.x-Math.sin(angle)*d,z=p.z-Math.cos(angle)*d,y=safeSavePoint(x,z);if(y!==null&&Math.abs(y-p.y)<12){impact=new T.Vector3(x,y+.15,z);break findLanding;}}
+ if(!impact)impact=new T.Vector3(p.x+forward.x*10,volcanoVisualFloor(p.x+forward.x*10,p.z+forward.z*10)+.25,p.z+forward.z*10);
  const [primary,secondary,deep,highlight]=auraPalette(a),root=new T.Group();root.position.copy(impact);scene.add(root);
  const makeMat=(color,opacity=0)=>new T.MeshBasicMaterial({color,transparent:true,opacity,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending,fog:false});
  const beams=[primary,secondary,highlight].map((color,i)=>{const mat=makeMat(color),m=mesh(new T.CylinderGeometry(spec.width*(1.22-i*.37),spec.width*(.92-i*.27),1,32,1,true),mat,root);m.castShadow=false;m.receiveShadow=false;return m;});
@@ -9825,7 +9860,7 @@ function beginSkyfall(a,rolledOdds,isNew,isBest){
  const impactFlare=mesh(new T.SphereGeometry(1,16,10),makeMat(highlight),root,0,1,0);impactFlare.castShadow=false;impactFlare.visible=false;
  const fxDummy=new T.Object3D();
  const light=new T.PointLight(primary,0,70,2);light.position.y=6;root.add(light);
- skyfallReveal={a,rolledOdds,isNew,isBest,spec,root,beams,rings,arrival,core,sigils,shards,gate,portals,meteor,meteorCore,shell,meteorRings,trails,groundSeal,sealRings,markerMat,burst,dust,impactFlare,fxDummy,light,impact,elapsed:0,landed:false,revealed:false,camera:camera.position.clone(),quaternion:camera.quaternion.clone(),fov:camera.fov,exposure:renderer.toneMappingExposure,heading:Math.atan2(p.x-impact.x,p.z-impact.z),identity:auraIdentity(a).word||0};
+ skyfallReveal={a,rolledOdds,isNew,isBest,spec,root,beams,rings,arrival,core,sigils,shards,gate,portals,meteor,meteorCore,shell,meteorRings,trails,groundSeal,sealRings,markerMat,burst,dust,impactFlare,fxDummy,light,impact,elapsed:0,landed:false,revealed:false,camera:camera.position.clone(),quaternion:camera.quaternion.clone(),fov:camera.fov,exposure:renderer.toneMappingExposure,heading:nearVolcano?Math.atan2(impact.x-volcano.x,impact.z-volcano.z):Math.atan2(p.x-impact.x,p.z-impact.z),volcanoShot:nearVolcano,identity:auraIdentity(a).word||0};
  clearGameKeys();$("travelChoices").hidden=true;document.body.classList.add("skyfall-active");skyfallOverlay.hidden=false;skyfallOverlay.style.setProperty("--skyfall",hex(primary));$("skyfallTier").textContent=spec.label+" AURA";$("skyfallTitle").textContent="SOMETHING IS COMING";$("skyfallDetail").textContent="Energy is gathering in the sky";gameSound("celestial");return true;
 }
 function updateSkyfall(dt,t){
@@ -9850,9 +9885,9 @@ function updateSkyfall(dt,t){
  v.light.intensity=impact>=0?Math.min(24,7+spec.width*3)*Math.exp(-impact*1.5):charge*1.6;
  const dummy=v.fxDummy;
  v.burst.visible=impact>=0&&impact<1.8;v.burst.material.opacity=.95*(1-ease((impact-.45)/1.35));
- if(v.burst.visible){for(let i=0;i<v.burst.count;i++){const a=i*2.399963,age=Math.max(0,impact-(i%4)*.025),speed=spec.width*(2.7+(i%7)*.45),r=age*speed,h=Math.max(.08,.4+age*(7+i%6*2)-age*age*9);const x=Math.cos(a)*r,z=Math.sin(a)*r;dummy.position.set(x,Math.max(h,ground(v.impact.x+x,v.impact.z+z)-v.impact.y+.15),z);dummy.rotation.set(a+age*2,age*3,a*.7);const size=(.42+(i%5)*.15)*(1-.55*ease(age/1.8));dummy.scale.set(size,size*(1.5+i%3*.4),size);dummy.updateMatrix();v.burst.setMatrixAt(i,dummy.matrix);}v.burst.instanceMatrix.needsUpdate=true;}
+ if(v.burst.visible){for(let i=0;i<v.burst.count;i++){const a=i*2.399963,age=Math.max(0,impact-(i%4)*.025),speed=spec.width*(2.7+(i%7)*.45),r=age*speed,h=Math.max(.08,.4+age*(7+i%6*2)-age*age*9);const x=Math.cos(a)*r,z=Math.sin(a)*r;dummy.position.set(x,Math.max(h,volcanoVisualFloor(v.impact.x+x,v.impact.z+z)-v.impact.y+.15),z);dummy.rotation.set(a+age*2,age*3,a*.7);const size=(.42+(i%5)*.15)*(1-.55*ease(age/1.8));dummy.scale.set(size,size*(1.5+i%3*.4),size);dummy.updateMatrix();v.burst.setMatrixAt(i,dummy.matrix);}v.burst.instanceMatrix.needsUpdate=true;}
  v.dust.visible=impact>=0&&impact<1.9;v.dust.material.opacity=.14*ease(impact/.2)*(1-ease((impact-.6)/1.3));
- if(v.dust.visible){for(let i=0;i<v.dust.count;i++){const a=i*2.399963,r=spec.width*(1+(i%6)*.28+impact*2.1),x=Math.cos(a)*r,z=Math.sin(a)*r;dummy.position.set(x,Math.max(.25,ground(v.impact.x+x,v.impact.z+z)-v.impact.y)+.3+(i%3)*.2+impact*.7,z);dummy.rotation.set(0,a,0);dummy.scale.set(1+impact*1.5,.5+impact*.6,1+impact*1.5);dummy.updateMatrix();v.dust.setMatrixAt(i,dummy.matrix);}v.dust.instanceMatrix.needsUpdate=true;}
+ if(v.dust.visible){for(let i=0;i<v.dust.count;i++){const a=i*2.399963,r=spec.width*(1+(i%6)*.28+impact*2.1),x=Math.cos(a)*r,z=Math.sin(a)*r;dummy.position.set(x,Math.max(.25,volcanoVisualFloor(v.impact.x+x,v.impact.z+z)-v.impact.y)+.3+(i%3)*.2+impact*.7,z);dummy.rotation.set(0,a,0);dummy.scale.set(1+impact*1.5,.5+impact*.6,1+impact*1.5);dummy.updateMatrix();v.dust.setMatrixAt(i,dummy.matrix);}v.dust.instanceMatrix.needsUpdate=true;}
  // The arriving aura rises from the blast and stays framed above its own seal.
  v.arrival.visible=s>=showAt;const reveal=ease((s-showAt)/.55);v.arrival.scale.setScalar(Math.max(.001,reveal));v.core.rotation.set(.18*Math.sin(s),s*.8,.2);v.core.position.y=3.1+.32*Math.sin(s*2);
  for(let i=0;i<v.sigils.length;i++){const m=v.sigils[i];m.rotation.set(Math.PI/2+i*.38+Math.sin(s*.9+v.identity)*.25,s*(.2+i*.12),s*(i%2?-.45:.45));m.material.opacity=.75*fade;}
@@ -9860,9 +9895,9 @@ function updateSkyfall(dt,t){
  if(s>=showAt&&!v.revealed){v.revealed=true;$("skyfallTitle").textContent=auraDisplayName(v.a).toUpperCase();$("skyfallDetail").textContent="1 IN "+archiveOdds(v.a).toLocaleString()+(v.isBest?" · NEW PERSONAL BEST":v.isNew?" · NEW DISCOVERY":"");gameSound(revealGrade(archiveOdds(v.a)));}
  const angle=v.heading+.34*ease((s-1.9)/3.2),radius=19+spec.width*2+11*(1-ease((s-1.5)/1.4));
  const target=new T.Vector3(v.impact.x+Math.sin(angle)*radius,v.impact.y+9+Math.min(26,height*.19)*(1-ease((impact+.1)/.5)),v.impact.z+Math.cos(angle)*radius);
- target.y=Math.max(target.y,ground(target.x,target.z)+3);
- camera.position.lerpVectors(v.camera,target,ease(s/.42));
- const shake=impact>=0&&impact<.5?(1-impact/.5)*.24:0;camera.position.x+=Math.sin(s*39)*shake;camera.position.y+=Math.cos(s*47)*shake*.65;
+ target.y=Math.max(target.y,volcanoVisualFloor(target.x,target.z)+3);
+ if(v.volcanoShot){camera.position.copy(target);}else camera.position.lerpVectors(v.camera,target,ease(s/.42));
+ const shake=impact>=0&&impact<.5?(1-impact/.5)*.24:0;camera.position.x+=Math.sin(s*39)*shake;camera.position.y+=Math.cos(s*47)*shake*.65;camera.position.y=Math.max(camera.position.y,volcanoVisualFloor(camera.position.x,camera.position.z)+2.5);
  const aimY=s<strike?Math.max(5,height*.81):5;
  camera.lookAt(v.impact.x,v.impact.y+aimY,v.impact.z);camera.fov=64+12*(1-ease((s-1.4)/.8));camera.updateProjectionMatrix();skySphere.position.copy(camera.position);animatePlayerAura(t,dt,false,onGround,false);renderer.render(scene,camera);
  if(s>=spec.duration)endSkyfall();
