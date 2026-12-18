@@ -10232,7 +10232,7 @@ function animateOpeningInfinity(v,s){
 }
 // Shards originate at the shattered core, collect above the Null's palms, then
 // fly in two outward volleys. Each trail and impact follows that shard's own path.
-function openingShardTiming(f){const side=f.t.site.z<0?1:-1,release=side<0?20.08:20.77;return {side,release,land:release+2.12+(f.i%3)*.13};}
+function openingShardTiming(f){const side=(f.impact||f.t.site).z<0?1:-1,release=side<0?20.08:20.77;return {side,release,land:release+2.12+(f.i%3)*.13};}
 function openingThrowHand(v,side,s){
  const core=v.corePoint,which=side<0?20.08:20.77,pull=natureEase((s-15.8)/3.6),cock=natureEase((s-(which-.60))/.36),snap=natureEase((s-(which-.15))/.28),settle=natureEase((s-(which+.15))/1.05);
  const from=side<0?new T.Vector3(-575,99,-455):core.clone().add(new T.Vector3(-34,19,-8));
@@ -10242,7 +10242,7 @@ function openingThrowHand(v,side,s){
  return {pos,rot:new T.Euler(-.70-cock*.35+snap*2.1-settle*.50,.15+side*.32,side*(.35+cock*.52-snap*.90)),grip:.55+.32*cock-.83*snap+.12*settle,size:side<0?3.0:1.25+pull*1.75};
 }
 function openingShardPoint(v,f,s){
- const timing=openingShardTiming(f),core=v.corePoint,site=f.t.site,groundY=ground(site.x,site.z),angle=f.i*2.399963,scatter=natureEase((s-13.9)/1.9);
+ const timing=openingShardTiming(f),core=v.corePoint,site=f.impact||f.t.site,groundY=ground(site.x,site.z),angle=f.i*2.399963,scatter=natureEase((s-13.9)/1.9);
  const origin=core.clone().add(new T.Vector3(Math.cos(angle)*16*scatter,(15+(f.i%3)*7)*scatter,Math.sin(angle)*16*scatter));
  const handAt=(at)=>openingThrowHand(v,timing.side,at).pos.add(new T.Vector3(Math.cos(angle)*15,22+(f.i%3)*8,Math.sin(angle)*16));
  if(s<timing.release){const pull=natureEase((s-15.8)/(timing.release-16.15));return origin.lerp(handAt(s),pull);}
@@ -10863,7 +10863,7 @@ function beginOpeningCinematic(){
  v.rabbit=makeAuraAnimal(root,0,0);v.rabbit.root.position.set(rabbitHome.x,rabbitHome.y+.10,rabbitHome.z);v.rabbit.root.scale.setScalar(1.65);v.rabbit.root.visible=false;
  const energy=(color,opacity=.8)=>new T.MeshBasicMaterial({color,transparent:true,opacity,side:T.DoubleSide,depthWrite:false,blending:T.NormalBlending,fog:false,toneMapped:false});
  const crystalGeo=new T.OctahedronGeometry(1,0);
- v.fragments=v.towers.map((t,i)=>{const color=realmShardColor(t.site.id),m=makeRealmShard(root,t.site.id);m.visible=false;return {m,t,i,color};});
+ v.fragments=v.towers.map((t,i)=>{const color=realmShardColor(t.site.id),m=makeRealmShard(root,t.site.id),impact=t.site.id==="forest"&&hollowEntrance?{x:hollowEntrance.x,z:hollowEntrance.z}:guardianShrines.find(g=>g.spec.id===t.site.id)?.site||t.site;m.visible=false;return {m,t,i,color,impact};});
  spawnHub.crystal.updateWorldMatrix(true,false);const corePoint=spawnHub.crystal.localToWorld(new T.Vector3(0,9,0));v.corePoint=corePoint;
  v.attack=mesh(new T.CylinderGeometry(1.4,5,1,24,1,true),energy(0xff253c,.65),root);v.attack.visible=false;v.attack.castShadow=false;
  v.blast=torus(1,.13,energy(0xff4054,0),root,0,spawnHub.topY+.6,ORIGIN_Z-6);v.blast.castShadow=false;
@@ -10890,7 +10890,7 @@ function beginOpeningCinematic(){
  v.escapeMotes=new T.InstancedMesh(new T.OctahedronGeometry(1,0),energy(0xa569ed,.82),32);v.escapeMotes.frustumCulled=false;v.escapeMotes.visible=false;root.add(v.escapeMotes);
  v.forceLines=v.fragments.map(f=>{const m=mesh(new T.CylinderGeometry(.10,.22,1,6,1,true),energy(0xff284c,0),root);m.visible=false;m.castShadow=false;return m;});
  v.shardTrails=v.fragments.map(f=>{const group=new T.Group();root.add(group);group.visible=false;for(let i=0;i<12;i++){const m=mesh(crystalGeo,energy(f.color,0),group);m.castShadow=false;}return group;});
- v.groundWaves=v.fragments.map(f=>{const m=torus(1,.09,energy(f.color,0),root,f.t.site.x,ground(f.t.site.x,f.t.site.z)+.7,f.t.site.z);m.castShadow=false;return m;});
+ v.groundWaves=v.fragments.map(f=>{const m=torus(1,.09,energy(f.color,0),root,f.impact.x,ground(f.impact.x,f.impact.z)+.7,f.impact.z);m.castShadow=false;return m;});
  v.sparkLight=new T.PointLight(0xb8baff,0,22,1.5);root.add(v.sparkLight);
  openingInfinity(v,energy);v.guardianBattle=buildOpeningGuardians(v,energy);v.history=buildOpeningHistorySurface(v);fractureScars.visible=false;
  const theftRoute=new T.CatmullRomCurve3([new T.Vector3(-400,250,-490),new T.Vector3(380,500,-160),new T.Vector3(citadelSite.x+112.5,750,citadelSite.z)]);
@@ -10985,12 +10985,12 @@ function updateOpeningCinematic(dt,t){
   poseOpeningArm(v,left,lh.pos,lh.rot,lh.grip,lh.size);poseOpeningArm(v,right,rh.pos,rh.rot,rh.grip,rh.size);
   animateOpeningShards(v,s);
   for(const f of v.fragments){
-   const site=f.t.site,gy=ground(site.x,site.z),timing=openingShardTiming(f),delay=f.i*.10,b=e((s-24-delay)/3.8);
+   const site=f.t.site,impact=f.impact||site,gy=ground(impact.x,impact.z),timing=openingShardTiming(f),delay=f.i*.10,b=e((s-24-delay)/3.8);
    const crash=s-timing.land,burst=v.towerDebris[f.i],blastAge=Math.max(0,crash);burst.visible=crash>=0&&crash<5.2;
-   if(burst.visible){for(let k=0;k<burst.count;k++){const a=k*2.399963,vel=7+(k%7)*2.4,r=7+Math.min(blastAge,2.8)*vel,xx=site.x+Math.cos(a)*r,zz=site.z+Math.sin(a)*r;v.dummy.position.set(xx,Math.max(ground(xx,zz)+.5,gy+3+blastAge*(12+k%5*3)-blastAge*blastAge*9),zz);v.dummy.rotation.set(blastAge*1.7+k,k*.8,blastAge*2.4);v.dummy.scale.setScalar(1.1+k%4*.45);v.dummy.updateMatrix();burst.setMatrixAt(k,v.dummy.matrix);}burst.instanceMatrix.needsUpdate=true;}
+   if(burst.visible){for(let k=0;k<burst.count;k++){const a=k*2.399963,vel=7+(k%7)*2.4,r=7+Math.min(blastAge,2.8)*vel,xx=impact.x+Math.cos(a)*r,zz=impact.z+Math.sin(a)*r;v.dummy.position.set(xx,Math.max(ground(xx,zz)+.5,gy+3+blastAge*(12+k%5*3)-blastAge*blastAge*9),zz);v.dummy.rotation.set(blastAge*1.7+k,k*.8,blastAge*2.4);v.dummy.scale.setScalar(1.1+k%4*.45);v.dummy.updateMatrix();burst.setMatrixAt(k,v.dummy.matrix);}burst.instanceMatrix.needsUpdate=true;}
    const scar=fractureScars.children.find(g=>g.userData.site===site.id);if(scar)scar.visible=crash>=0;
    site.towerRoot.visible=b>0;site.towerRoot.position.y=f.t.pos.y-(1-b)*(site.towerHeight+45);
-   const wave=v.groundWaves[f.i],age2=s-24-delay;wave.scale.setScalar(1+Math.max(0,age2>0?age2:crash)*26);wave.material.opacity=age2>0?.7*(1-e(age2/3.8)):crash>0?.95*(1-e(crash/1.2)):0;
+   const wave=v.groundWaves[f.i],age2=s-24-delay;wave.position.set(age2>0?site.x:impact.x,(age2>0?ground(site.x,site.z):gy)+.7,age2>0?site.z:impact.z);wave.scale.setScalar(1+Math.max(0,age2>0?age2:crash)*26);wave.material.opacity=age2>0?.7*(1-e(age2/3.8)):crash>0?.95*(1-e(crash/1.2)):0;
    if(crash>=0&&!f.landed){f.landed=true;fractureScars.visible=true;if(!v.lastImpact||s-v.lastImpact>.24){v.lastImpact=s;gameSound("originBoom");}}
   }
   if(s>=20.08&&!v.flickSound){v.flickSound=true;gameSound("originBoom");}
@@ -10998,7 +10998,7 @@ function updateOpeningCinematic(dt,t){
   if(s>=24&&!v.raiseSound){v.raiseSound=true;gameSound("originBoom");}
   // Side angle frames the Origin, both hands, and the shards' outbound direction.
   if(s<18.5){const q=e((s-15.8)/2.7),focus=v.infinity.position.clone();openingOrbit(v,focus,.55,.22,155,110,25,38,q,49);}else if(s<19.9){const q=e((s-18.5)/1.4);openingOrbit(v,v.infinity.position.clone(),-1.35,-1.15,190,255,45,65,q,51);}else if(s<20.92){const q=e((s-18.5)/2.42);openingOrbit(v,vec(-105,110,-590),1.46,1.14,235,250,65,87,q,54);}
-  else if(s<23.7){const f=v.fragments.find(f=>f.t.site.id==="forest")||v.fragments[0],site=f.t.site,gy=ground(site.x,site.z),q=e((s-20.92)/2.78),focus=f.m.visible?f.m.position.clone():vec(site.x,gy+5,site.z);openingOrbit(v,focus,2.2,1.62,135,85,36,20,q,56);}
+  else if(s<23.7){const f=v.fragments.find(f=>f.t.site.id==="forest")||v.fragments[0],site=f.impact||f.t.site,gy=ground(site.x,site.z),q=e((s-20.92)/2.78),focus=f.m.visible?f.m.position.clone():vec(site.x,gy+5,site.z);openingOrbit(v,focus,2.2,1.62,135,85,36,20,q,56);}
   else {const q=e((s-23.7)/5.1);const f=v.fragments[Math.min(v.fragments.length-1,Math.floor(q*v.fragments.length))],site=f.t.site;openingOrbit(v,vec(site.x,ground(site.x,site.z)+site.towerHeight*.35,site.z),.8,.4,155,135,65,90,q,62);}
  }else if(s<33.5){
   for(const f of v.fragments){f.m.visible=false;f.t.site.towerRoot.position.copy(f.t.pos);f.t.site.towerRoot.visible=f.t.visible;}for(const line of v.forceLines)line.visible=false;for(const trail of v.shardTrails)trail.visible=false;for(const wave of v.groundWaves)wave.material.opacity=0;
